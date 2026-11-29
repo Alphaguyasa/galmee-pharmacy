@@ -37,7 +37,7 @@
 
 ## M3: Notifications
 
-- [ ] Evening Telegram summary to owner: sales, cash vs Telebirr, expiring items, low stock
+- [x] Evening Telegram summary to owner: sales, cash vs Telebirr, expiring items, low stock (owners and managers connect their Telegram from the Telegram screen)
 - [x] Edge Function reads `notifications` queue and sends (Telegram live; SMS switches on when AfroMessage credit is added)
 
 ## M4: Demo ready
@@ -50,7 +50,7 @@
 ## M5: Client ready
 
 - [x] Receipt printing (58/80 mm thermal) and Telegram receipt (see M-next)
-- [ ] Data import from Excel/CSV (see M-after)
+- [x] Data import from Excel/CSV (see M-after)
 - [x] Export all tenant data to Excel (see M-after)
 
 ## Later (after the first paying pharmacy)
