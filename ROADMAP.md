@@ -55,7 +55,7 @@
 
 ## Later (after the first paying pharmacy)
 
-- [ ] Error monitoring hook (Sentry, DSN via env)
+- [x] Error monitoring hook (Sentry, DSN via env): server errors from pages, routes and actions
 - [x] README: setup, env vars, deploy steps
 
 ## M-next: close out the essentials
