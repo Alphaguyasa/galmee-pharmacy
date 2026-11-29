@@ -1,16 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { Receipt } from "@/components/galmee/receipt";
 import { PrintReceiptButton } from "@/components/galmee/print-receipt-button";
 import { buttonVariants } from "@/components/ui/button";
-import type { Locale } from "@/i18n/config";
-import { saleReceiptData } from "@/lib/sale-receipt";
+import { TelegramReceipt } from "@/components/receipts/telegram-receipt";
 import { cn } from "@/lib/utils";
-import { getSaleReceipt } from "@/server/dal/receipts";
-import { getSession } from "@/server/dal/session";
-import { signedReceiptQr } from "@/server/signed-receipt-qr";
+import { TELEGRAM_SEND_LIMIT } from "@/server/dal/receipts";
+import { saleReceiptView } from "@/server/sale-receipt-view";
 
 const RECEIPT_ID = "sale-receipt";
 
@@ -26,19 +24,9 @@ export default async function SaleReceiptPage({
   if (!parsed.success) notFound();
   const width = (await searchParams).w === "80" ? 80 : 58;
 
-  const [session, sale, t, locale] = await Promise.all([
-    getSession(),
-    getSaleReceipt(parsed.data),
-    getTranslations("receipt"),
-    getLocale() as Promise<Locale>,
-  ]);
-  if (!sale) notFound();
-  // The signed code needs the server-issued number; signing the same sale again gives the same code on a reprint.
-  const qr = sale.receiptNo ? await signedReceiptQr("sale", sale.saleId) : null;
-  const data = {
-    ...saleReceiptData(sale, { name: session.tenant.name }, locale),
-    ...(qr ? { qr, qrPurpose: "verify" as const } : {}),
-  };
+  const [view, t] = await Promise.all([saleReceiptView(parsed.data), getTranslations("receipt")]);
+  if (!view) notFound();
+  const { sale, data, role } = view;
 
   return (
     <div className="grid max-w-md gap-5">
@@ -71,6 +59,17 @@ export default async function SaleReceiptPage({
           {t("newSale")}
         </Link>
       </div>
+
+      {sale.receiptNo && sale.customerId && sale.customerName ? (
+        <TelegramReceipt
+          saleId={sale.saleId}
+          customerName={sale.customerName}
+          onTelegram={sale.customerOnTelegram}
+          sends={sale.telegramSends}
+          limit={TELEGRAM_SEND_LIMIT}
+          canInvite={role === "owner" || role === "manager"}
+        />
+      ) : null}
     </div>
   );
 }

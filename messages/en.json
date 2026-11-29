@@ -401,7 +401,32 @@
     "widthLabel": "Paper width",
     "newSale": "New sale",
     "noNumber": "This sale was recorded before receipt numbers started, so it prints without a number.",
-    "openReceipt": "Receipt"
+    "openReceipt": "Receipt",
+    "telegram": {
+      "title": "Telegram receipt",
+      "bound": "{name} gets receipts on Telegram.",
+      "sentBefore": "{count, plural, one {Sent once already.} other {Sent # times already.}}",
+      "limitReached": "Already sent {limit} times, the most for one receipt.",
+      "send": "Send to Telegram",
+      "sending": "Sending…",
+      "sent": "Queued for {name}'s Telegram. It arrives in a minute or two.",
+      "notBound": "{name} is not on Telegram receipts yet. Make a link for them to open.",
+      "notBoundStaff": "{name} is not on Telegram receipts yet. The owner or a manager can make the link.",
+      "invite": "Make a Telegram link",
+      "making": "Making the link…",
+      "qrLabel": "Telegram link for receipts",
+      "inviteSteps": "{name} scans this or opens the link, then taps Start in Telegram. Come back and send the receipt.",
+      "inviteExpiry": "The link works once and for 15 minutes.",
+      "errors": {
+        "not_bound": "This customer is not on Telegram yet.",
+        "no_number": "This sale has no receipt number, so it cannot be sent.",
+        "limit": "This receipt was already sent 3 times.",
+        "not_found": "This sale was not found.",
+        "generic": "Could not send. Try again.",
+        "invite": "Could not make the link. Try again.",
+        "offline": "No connection. Try again when you are online."
+      }
+    }
   },
   "itemImport": {
     "title": "Import drugs from a spreadsheet",

@@ -401,7 +401,32 @@
     "widthLabel": "Bal'ina waraqaa",
     "newSale": "Gurgurtaa haaraa",
     "noNumber": "Gurgurtaan kun osoo lakkoofsi nagahee hin jalqabin galmaa'e, kanaaf lakkoofsa malee maxxanfama.",
-    "openReceipt": "Nagahee"
+    "openReceipt": "Nagahee",
+    "telegram": {
+      "title": "Nagahee Telegiraamii",
+      "bound": "{name} nagahee Telegiraamiin argatu.",
+      "sentBefore": "{count, plural, one {Al tokko ergameera.} other {Al # ergameera.}}",
+      "limitReached": "Al {limit} ergameera, nagahee tokkoof kan caalu kana.",
+      "send": "Telegiraamiin ergi",
+      "sending": "Ergaa jira…",
+      "sent": "Telegiraamii {name}tti erguuf tarreeffameera. Daqiiqaa tokko lamaan ni ga'a.",
+      "notBound": "{name} ammaaf nagahee Telegiraamii hin jalqabne. Liinkii isaan banan qopheessi.",
+      "notBoundStaff": "{name} ammaaf nagahee Telegiraamii hin jalqabne. Liinkii abbaan qabeenyaa ykn hoggantaan qopheessuu danda'a.",
+      "invite": "Liinkii Telegiraamii qopheessi",
+      "making": "Liinkiin qophaa'aa jira…",
+      "qrLabel": "Liinkii Telegiraamii nagaheef",
+      "inviteSteps": "{name} kana iskaan godhu ykn liinkii banu, achii Telegiraamii keessatti Start tuqu. Deebi'ii nagahee ergi.",
+      "inviteExpiry": "Liinkiin al tokkoo fi daqiiqaa 15 qofaaf hojjeta.",
+      "errors": {
+        "not_bound": "Maamilli kun ammaaf Telegiraamiin hin walqabanne.",
+        "no_number": "Gurgurtaan kun lakkoofsa nagahee hin qabu, kanaaf erguun hin danda'amu.",
+        "limit": "Nagaheen kun duraan al 3 ergameera.",
+        "not_found": "Gurgurtaan kun hin argamne.",
+        "generic": "Erguun hin danda'amne. Irra deebi'ii yaali.",
+        "invite": "Liinkii qopheessuun hin danda'amne. Irra deebi'ii yaali.",
+        "offline": "Walqunnamtiin hin jiru. Yeroo interneetiin jiru irra deebi'ii yaali."
+      }
+    }
   },
   "itemImport": {
     "title": "Qorichoota gabatee irraa galchuu",
