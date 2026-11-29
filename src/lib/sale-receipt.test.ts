@@ -46,4 +46,17 @@ describe("saleReceiptData", () => {
     expect(text).not.toMatch(/Galmee · $/m);
     expect(layoutText({ ...d, no: "PS-000001" }).join("\n")).toContain("PS-000001");
   });
+
+  it("the Telegram text always passes the database send check: names the number, at most 3500 characters", () => {
+    const lines = Array.from({ length: 120 }, (_, i) => ({
+      names: { en: `Amoxicillin 500mg capsule batch ${i}`, am: null, om: null },
+      unit: "strip",
+      qty: 2,
+      price: 45.5,
+    }));
+    const d = saleReceiptData({ ...sale, lines, customerName: "Customer One" }, { name: "Test Pharmacy" }, "am");
+    const text = renderTelegramText(d);
+    expect(text).toContain("PS-000042");
+    expect(text.length).toBeLessThanOrEqual(3500);
+  });
 });

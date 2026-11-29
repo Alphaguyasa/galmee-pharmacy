@@ -818,6 +818,19 @@ export type Database = {
         }
         Relationships: []
       }
+      ph_receipt_sends: {
+        Row: {
+          created_at: string
+          id: string
+          notification_id: string
+          sale_id: string
+          sent_by: string
+          tenant_id: string
+        }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
       ph_sale_receipts: {
         Row: {
           created_at: string
@@ -1154,6 +1167,14 @@ export type Database = {
         }[]
       }
       ph_load_demo_data: { Args: never; Returns: number }
+      ph_queue_sale_receipt: {
+        Args: { p_body: string; p_sale: string }
+        Returns: string
+      }
+      bot_create_link_code: {
+        Args: { p_customer?: string; p_kind: string; p_user?: string }
+        Returns: string
+      }
       ph_receive_delivery: {
         Args: { p_client_ref: string; p_lines: Json; p_supplier: string }
         Returns: string
