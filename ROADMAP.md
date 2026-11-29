@@ -49,7 +49,7 @@
 
 ## M5: Client ready
 
-- [ ] Receipt printing (58/80 mm thermal) and Telegram receipt (see M-next)
+- [x] Receipt printing (58/80 mm thermal) and Telegram receipt (see M-next)
 - [ ] Data import from Excel/CSV (see M-after)
 - [x] Export all tenant data to Excel (see M-after)
 
@@ -64,7 +64,7 @@
 - [x] Credit limit at the till: owners and managers can go over it with a reason; each one is listed on the daily closing
 - [x] Receipt layout component (58 mm CSS print) for one sale, EN/AM (also Afaan Oromo and 80 mm)
 - [x] Print flow from sale success screen + reprint from sale detail (any day's sales on the daily closing)
-- [ ] Telegram receipt: queue `notifications` row with receipt text on sale
+- [x] Telegram receipt: queue `notifications` row with receipt text on sale ("Send to Telegram" on the receipt screen, up to 3 sends; one-time Telegram link and QR for customers not on Telegram yet)
 
 ## M-after: keep them paying, then grow
 
