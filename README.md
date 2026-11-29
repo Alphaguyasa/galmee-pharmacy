@@ -46,6 +46,7 @@ Sign up, then create your pharmacy on the onboarding screen. Each business only 
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `.env.local`, Vercel | Supabase publishable (anon) key. Safe in the browser: row-level security protects the data |
 | `GALMEE_SIGNED_RECEIPTS` | Vercel (server) | `on` prints a signed check code (QR) on every receipt. Leave unset until `/verify` is live |
 | `GALMEE_VERIFY_BASE` | Vercel (server, optional) | Address printed in the receipt QR. Default `https://galmee-pharmacy.vercel.app/verify` |
+| `SENTRY_DSN` | Vercel (server, optional) | Sends server errors to Sentry (`src/instrumentation.ts`): error, stack, route and path only, never cookies, query strings or form data. Unset means nothing is sent |
 
 Secret keys (Telegram bot token, AfroMessage, Chapa) live only in Supabase Edge Function secrets. Never put them in `.env.local`, Vercel or the repo.
 
