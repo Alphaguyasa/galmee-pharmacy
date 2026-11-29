@@ -818,6 +818,24 @@ export type Database = {
         }
         Relationships: []
       }
+      bot_links: {
+        Row: {
+          active: boolean
+          chat_id: string
+          created_at: string
+          customer_id: string | null
+          id: string
+          kind: string
+          lang: string
+          revoked_at: string | null
+          summary_day: string | null
+          tenant_id: string
+          user_id: string | null
+        }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
       ph_receipt_sends: {
         Row: {
           created_at: string
@@ -1170,6 +1188,10 @@ export type Database = {
       ph_queue_sale_receipt: {
         Args: { p_body: string; p_sale: string }
         Returns: string
+      }
+      bot_revoke_link: {
+        Args: { p_link: string }
+        Returns: undefined
       }
       bot_create_link_code: {
         Args: { p_customer?: string; p_kind: string; p_user?: string }

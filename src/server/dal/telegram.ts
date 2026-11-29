@@ -1,0 +1,64 @@
+import "server-only";
+import { createClient } from "@/lib/supabase/server";
+import { getSession } from "./session";
+
+export type TelegramLinkDTO = { id: string; kind: "owner" | "staff"; lang: string; createdAt: string };
+
+export type TelegramOverviewDTO = {
+  /** This person's active Telegram connections to this pharmacy (one per chat). */
+  mine: TelegramLinkDTO[];
+  /** Customers who get receipts on Telegram; owners and managers only, null for staff. */
+  customersOnTelegram: number | null;
+};
+
+/** Owners and managers connect as "owner" (evening summary, /today, /owed); staff as "staff". */
+export function linkKindFor(role: string): "owner" | "staff" {
+  return role === "owner" || role === "manager" ? "owner" : "staff";
+}
+
+export async function getTelegramOverview(): Promise<TelegramOverviewDTO> {
+  const session = await getSession();
+  const supabase = await createClient();
+  const canSeeAll = session.profile.role === "owner" || session.profile.role === "manager";
+  const [mine, customers] = await Promise.all([
+    supabase
+      .from("bot_links")
+      .select("id, kind, lang, created_at")
+      .eq("user_id", session.userId)
+      .eq("active", true)
+      .in("kind", ["owner", "staff"])
+      .order("created_at", { ascending: false }),
+    canSeeAll
+      ? supabase.from("bot_links").select("id", { count: "exact", head: true }).eq("kind", "customer").eq("active", true)
+      : null,
+  ]);
+  if (mine.error) throw new Error("telegram_links_failed");
+  return {
+    mine: mine.data.map((l) => ({ id: l.id, kind: l.kind === "owner" ? "owner" : "staff", lang: l.lang, createdAt: l.created_at })),
+    customersOnTelegram: customers && !customers.error ? (customers.count ?? 0) : null,
+  };
+}
+
+export type TelegramLinkResult = { ok: true; url: string } | { ok: false; code: "too_many" | "not_ready" | "generic" };
+
+/** A one-time link (15 minutes) that connects the caller's own Telegram to this pharmacy. */
+export async function createMyTelegramLink(): Promise<TelegramLinkResult> {
+  const session = await getSession();
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("bot_create_link_code", { p_kind: linkKindFor(session.profile.role) });
+  if (error) {
+    if (error.message.includes("too_many_codes")) return { ok: false, code: "too_many" };
+    if (error.message.includes("bot_not_configured")) return { ok: false, code: "not_ready" };
+    return { ok: false, code: "generic" };
+  }
+  if (typeof data !== "string" || !data.startsWith("https://t.me/")) return { ok: false, code: "generic" };
+  return { ok: true, url: data };
+}
+
+/** Disconnects one Telegram chat; the database allows the person themselves or an owner/manager. */
+export async function revokeTelegramLink(id: string): Promise<boolean> {
+  await getSession();
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("bot_revoke_link", { p_link: id });
+  return !error;
+}
