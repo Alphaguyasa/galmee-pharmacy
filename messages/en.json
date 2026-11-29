@@ -58,7 +58,9 @@
     "lowStock": "Below reorder level",
     "salesToday": "Sales today",
     "salesSub": "{sales} · cash {amount}",
-    "staffLink": "Staff and invites"
+    "staffLink": "Staff and invites",
+    "telegramLink": "Telegram: evening summary",
+    "telegramLinkStaff": "Telegram"
   },
   "roles": {
     "owner": "Owner",
@@ -586,5 +588,30 @@
     "buyQty": "Qty to buy",
     "cappedNote": "Too many sales this week to read them all; the fast-seller list counts the newest {count} sales.",
     "allClear": "Nothing to buy this week."
+  },
+  "telegram": {
+    "title": "Telegram",
+    "introOwner": "Connect your Telegram to get the evening summary (sales, cash and Telebirr, drugs expiring, low stock) and ask the bot /today, /owed or /stock any time.",
+    "introStaff": "Connect your Telegram to ask the bot /stock any time.",
+    "connected": "Telegram connected",
+    "notConnected": "Telegram not connected",
+    "notConnectedHint": "Nothing is sent to Telegram until you connect.",
+    "since": "Connected on {date}",
+    "disconnect": "Disconnect",
+    "connect": "Connect Telegram",
+    "connectAnother": "Connect another phone",
+    "making": "Making the link…",
+    "linkTitle": "Open on the phone with Telegram",
+    "qrLabel": "Telegram link to connect",
+    "steps": "Scan this or open the link, then tap Start in Telegram. Come back and refresh this page.",
+    "open": "Open in Telegram",
+    "expiry": "The link works once and for 15 minutes.",
+    "customersCount": "{count, plural, =0 {No customers get receipts on Telegram yet.} one {# customer gets receipts on Telegram.} other {# customers get receipts on Telegram.}}",
+    "errors": {
+      "too_many": "Too many open links. Wait 15 minutes and try again.",
+      "not_ready": "Telegram is not set up for Galmee yet.",
+      "generic": "Something went wrong. Try again.",
+      "offline": "No connection. Try again when you are online."
+    }
   }
 }

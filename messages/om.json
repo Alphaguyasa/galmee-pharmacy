@@ -58,7 +58,9 @@
     "lowStock": "Sadarkaa ajajaa gadi",
     "salesToday": "Gurgurtaa har'aa",
     "salesSub": "{sales} · maallaqa callaa {amount}",
-    "staffLink": "Hojjettootaa fi affeerraa"
+    "staffLink": "Hojjettootaa fi affeerraa",
+    "telegramLink": "Telegiraamii: cuunfaa galgalaa",
+    "telegramLinkStaff": "Telegiraamii"
   },
   "roles": {
     "owner": "Abbaa qabeenyaa",
@@ -586,5 +588,30 @@
     "buyQty": "Baay'ina bitamu",
     "cappedNote": "Gurgurtaan torban kanaa baay'ee dha; tarreen gurgurtaa ariifataa gurgurtaa haaraa {count} qofa lakkaa'a.",
     "allClear": "Torban kana kan bitamu hin jiru."
+  },
+  "telegram": {
+    "title": "Telegiraamii",
+    "introOwner": "Cuunfaa galgalaa (gurgurtaa, maallaqa callaa fi Telebirr, qorichoota yeroon isaanii darbu, kuusaa xiqqaate) argachuu fi yeroo kamiyyuu bootii /today, /owed ykn /stock gaafachuuf Telegiraamii kee walqabsiisi.",
+    "introStaff": "Yeroo kamiyyuu bootii /stock gaafachuuf Telegiraamii kee walqabsiisi.",
+    "connected": "Telegiraamiin walqabateera",
+    "notConnected": "Telegiraamiin hin walqabanne",
+    "notConnectedHint": "Hanga walqabsiiftutti Telegiraamiitti wanti ergamu hin jiru.",
+    "since": "{date} walqabate",
+    "disconnect": "Addaan kuti",
+    "connect": "Telegiraamii walqabsiisi",
+    "connectAnother": "Bilbila biraa walqabsiisi",
+    "making": "Liinkiin qophaa'aa jira…",
+    "linkTitle": "Bilbila Telegiraamii qabu irratti bani",
+    "qrLabel": "Liinkii Telegiraamii walqabsiisuuf",
+    "steps": "Kana iskaan godhi ykn liinkii bani, achii Telegiraamii keessatti Start tuqi. Deebi'ii fuula kana haaromsi.",
+    "open": "Telegiraamii keessatti bani",
+    "expiry": "Liinkiin al tokkoo fi daqiiqaa 15 qofaaf hojjeta.",
+    "customersCount": "{count, plural, =0 {Ammaaf maamilli nagahee Telegiraamiin argatu hin jiru.} one {Maamilli # nagahee Telegiraamiin argata.} other {Maamiltoonni # nagahee Telegiraamiin argatu.}}",
+    "errors": {
+      "too_many": "Liinkiiwwan banaa baay'eetu jira. Daqiiqaa 15 eegii irra deebi'ii yaali.",
+      "not_ready": "Telegiraamiin Galmeef ammaaf hin qophoofne.",
+      "generic": "Rakkoon uumame. Irra deebi'ii yaali.",
+      "offline": "Walqunnamtiin hin jiru. Yeroo interneetiin jiru irra deebi'ii yaali."
+    }
   }
 }
