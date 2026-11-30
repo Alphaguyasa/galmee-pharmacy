@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
-import { ClipboardList, PackagePlus, PackageX, Search } from "lucide-react";
+import { ClipboardList, PackagePlus, PackageX, Search, Truck } from "lucide-react";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ExpiryLabel } from "@/components/stock/expiry-label";
@@ -55,6 +55,10 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
           </Link>
           {canReceive ? (
             <>
+              <Link href="/stock/orders" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
+                <Truck className="size-5" aria-hidden />
+                {t("orders")}
+              </Link>
               <Link href="/stock/new" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
                 {t("newItem")}
               </Link>

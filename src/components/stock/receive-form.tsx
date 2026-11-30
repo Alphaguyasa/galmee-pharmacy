@@ -2,9 +2,10 @@
 
 import { useMemo, useState, useTransition } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Trash2 } from "lucide-react";
-import { addSupplier, receiveDelivery } from "@/actions/stock";
+import { addSupplier, placeOrder, receiveDelivery } from "@/actions/stock";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -27,14 +28,24 @@ const BLANK = { qty: "", cost: "", batchNo: "", expiryDate: "" };
 const selectClass =
   "flex h-12 w-full rounded-md border border-input bg-transparent px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
+/**
+ * "delivery": the goods are here now, so batch and expiry are asked per line and stock goes up.
+ * "order": the goods are ordered from the supplier; batch and expiry are entered when they arrive.
+ */
 export function ReceiveForm({
   suppliers: initialSuppliers,
   items,
+  mode = "delivery",
 }: {
   suppliers: SupplierDTO[];
   items: ReceivableItemDTO[];
+  mode?: "delivery" | "order";
 }) {
   const t = useTranslations("receive");
+  const tOrders = useTranslations("orders");
+  const router = useRouter();
+  const ordering = mode === "order";
+  const [expectedDate, setExpectedDate] = useState("");
   const tStock = useTranslations("stock");
   const locale = useLocale() as Locale;
   const [suppliers, setSuppliers] = useState(initialSuppliers);
@@ -105,8 +116,8 @@ export function ReceiveForm({
     if (!item) return setError(t("errorItem"));
     if (!Number.isFinite(qty) || qty <= 0) return setError(t("errorQty"));
     if (draft.cost.trim() === "" || !Number.isFinite(unitCost) || unitCost < 0) return setError(t("errorCost"));
-    if (item.tracksExpiry && !draft.expiryDate) return setError(t("errorExpiryRequired"));
-    if (draft.expiryDate && expiryDays !== null && expiryDays <= 0) return setError(t("errorExpired"));
+    if (!ordering && item.tracksExpiry && !draft.expiryDate) return setError(t("errorExpiryRequired"));
+    if (!ordering && draft.expiryDate && expiryDays !== null && expiryDays <= 0) return setError(t("errorExpired"));
     setLines((list) => [
       ...list,
       { key: crypto.randomUUID(), item, qty, unitCost, batchNo: draft.batchNo.trim(), expiryDate: draft.expiryDate },
@@ -118,7 +129,24 @@ export function ReceiveForm({
   function submit() {
     setError(null);
     if (!supplierId) return setError(t("errorSupplier"));
-    if (lines.length === 0) return setError(t("errorNoLines"));
+    if (lines.length === 0) return setError(ordering ? tOrders("errorNoLines") : t("errorNoLines"));
+    if (ordering) {
+      startTransition(async () => {
+        const result = await placeOrder({
+          supplierId,
+          clientRef,
+          expectedDate: expectedDate || undefined,
+          lines: lines.map((line) => ({ itemId: line.item.id, qty: line.qty, unitCost: line.unitCost })),
+        });
+        if (result.ok) {
+          router.push(`/stock/orders/${result.orderId}`);
+        } else {
+          const key = { forbidden: "errorForbidden", notFound: "errorNotFound", generic: "errorGeneric" } as const;
+          setError(tOrders(key[result.code]));
+        }
+      });
+      return;
+    }
     startTransition(async () => {
       const result = await receiveDelivery({
         supplierId,
@@ -301,49 +329,53 @@ export function ReceiveForm({
           </div>
         </div>
 
-        <div className="grid gap-1.5">
-          <Label htmlFor="batch">{t("batch")}</Label>
-          <Input
-            id="batch"
-            className="num"
-            maxLength={60}
-            autoComplete="off"
-            autoCapitalize="characters"
-            spellCheck={false}
-            value={draft.batchNo}
-            onChange={(e) => setDraft((d) => ({ ...d, batchNo: e.target.value }))}
-          />
-        </div>
+        {ordering ? null : (
+          <>
+            <div className="grid gap-1.5">
+              <Label htmlFor="batch">{t("batch")}</Label>
+              <Input
+                id="batch"
+                className="num"
+                maxLength={60}
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                value={draft.batchNo}
+                onChange={(e) => setDraft((d) => ({ ...d, batchNo: e.target.value }))}
+              />
+            </div>
 
-        <div className="grid gap-1.5">
-          <Label htmlFor="expiry">{t("expiry")}</Label>
-          <Input
-            id="expiry"
-            type="date"
-            className="num"
-            min={today}
-            aria-describedby="expiry-note"
-            value={draft.expiryDate}
-            onChange={(e) => setDraft((d) => ({ ...d, expiryDate: e.target.value }))}
-          />
-          <p id="expiry-note" className="num text-sm text-muted-foreground">
-            {draft.expiryDate && expiryDays !== null
-              ? t("expiryPreview", {
-                  date: formatEthiopianDate(draft.expiryDate, locale),
-                  days: expiryDays,
-                })
-              : t("expiryHint")}
-          </p>
-        </div>
+            <div className="grid gap-1.5">
+              <Label htmlFor="expiry">{t("expiry")}</Label>
+              <Input
+                id="expiry"
+                type="date"
+                className="num"
+                min={today}
+                aria-describedby="expiry-note"
+                value={draft.expiryDate}
+                onChange={(e) => setDraft((d) => ({ ...d, expiryDate: e.target.value }))}
+              />
+              <p id="expiry-note" className="num text-sm text-muted-foreground">
+                {draft.expiryDate && expiryDays !== null
+                  ? t("expiryPreview", {
+                      date: formatEthiopianDate(draft.expiryDate, locale),
+                      days: expiryDays,
+                    })
+                  : t("expiryHint")}
+              </p>
+            </div>
+          </>
+        )}
 
         <Button type="button" size="lg" variant="outline" onClick={addLine}>
-          {t("addLine")}
+          {ordering ? tOrders("addLine") : t("addLine")}
         </Button>
       </section>
 
       {lines.length > 0 ? (
         <section className="grid gap-2">
-          <h2 className="font-semibold">{t("linesHeading")}</h2>
+          <h2 className="font-semibold">{ordering ? tOrders("linesHeading") : t("linesHeading")}</h2>
           <ul className="divide-y rounded-md border bg-card">
             {lines.map((line) => (
               <li key={line.key} className="flex items-center justify-between gap-3 p-3">
@@ -375,12 +407,30 @@ export function ReceiveForm({
         </section>
       ) : null}
 
+      {ordering ? (
+        <div className="grid gap-1.5">
+          <Label htmlFor="expected">{tOrders("expected")}</Label>
+          <Input
+            id="expected"
+            type="date"
+            className="num"
+            min={today}
+            aria-describedby="expected-note"
+            value={expectedDate}
+            onChange={(e) => setExpectedDate(e.target.value)}
+          />
+          <p id="expected-note" className="num text-sm text-muted-foreground">
+            {expectedDate ? formatEthiopianDate(expectedDate, locale) : tOrders("expectedHint")}
+          </p>
+        </div>
+      ) : null}
+
       <p aria-live="polite" className={cn("text-sm font-semibold text-expiry-red", !error && "sr-only")}>
         {error}
       </p>
 
       <Button type="button" size="lg" className="w-full" disabled={pending} aria-busy={pending} onClick={submit}>
-        {t("submit")}
+        {ordering ? tOrders("submit") : t("submit")}
       </Button>
     </div>
   );
