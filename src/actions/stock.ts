@@ -2,11 +2,30 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createItem, createItems, createSupplier, listItemSkus, recordDelivery, type DeliveryResult, type SupplierDTO } from "@/server/dal/purchasing";
+import {
+  createItem,
+  createItems,
+  createPurchaseOrder,
+  createSupplier,
+  listItemSkus,
+  receivePurchaseOrder,
+  recordDelivery,
+  type DeliveryResult,
+  type PlaceOrderResult,
+  type ReceiveOrderResult,
+  type SupplierDTO,
+} from "@/server/dal/purchasing";
 import { getSession } from "@/server/dal/session";
 import { writeOffExpiredStock } from "@/server/dal/stock";
 import { previewItemImport, type ImportPreview } from "@/lib/item-import";
-import { deliverySchema, itemSchema, supplierSchema, writeOffSchema } from "@/server/validation";
+import {
+  deliverySchema,
+  itemSchema,
+  purchaseOrderSchema,
+  receiveOrderSchema,
+  supplierSchema,
+  writeOffSchema,
+} from "@/server/validation";
 
 async function canManageStock() {
   const { profile } = await getSession();
@@ -28,6 +47,30 @@ export async function receiveDelivery(input: unknown): Promise<DeliveryResult> {
   if (!(await canManageStock())) return { ok: false, code: "forbidden" };
   const result = await recordDelivery(parsed.data);
   if (result.ok) revalidatePath("/stock");
+  return result;
+}
+
+/** Records an order to a supplier; no stock changes until the goods are received. */
+export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
+  const parsed = purchaseOrderSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "generic" };
+  if (!(await canManageStock())) return { ok: false, code: "forbidden" };
+  const result = await createPurchaseOrder(parsed.data);
+  if (result.ok) revalidatePath("/stock/orders");
+  return result;
+}
+
+/** Receives what arrived of an order: each line becomes a stock batch. */
+export async function receiveOrder(input: unknown): Promise<ReceiveOrderResult> {
+  const parsed = receiveOrderSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "generic" };
+  if (!(await canManageStock())) return { ok: false, code: "forbidden" };
+  const result = await receivePurchaseOrder(parsed.data);
+  if (result.ok) {
+    revalidatePath("/stock");
+    revalidatePath("/stock/orders");
+    revalidatePath(`/stock/orders/${parsed.data.orderId}`);
+  }
   return result;
 }
 

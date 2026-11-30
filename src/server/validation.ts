@@ -53,6 +53,39 @@ export const deliverySchema = z.object({
     .max(200),
 });
 
+export const purchaseOrderSchema = z.object({
+  supplierId: z.uuid(),
+  clientRef: z.uuid(),
+  expectedDate: isoDate.optional(),
+  lines: z
+    .array(
+      z.object({
+        itemId: z.uuid(),
+        qty: positiveNumber,
+        unitCost: z.number().finite().min(0).max(10_000_000),
+      }),
+    )
+    .min(1)
+    .max(200),
+});
+
+export const receiveOrderSchema = z.object({
+  orderId: z.uuid(),
+  seen: z.record(z.uuid(), z.number().finite().min(0).max(10_000_000)),
+  lines: z
+    .array(
+      z.object({
+        lineId: z.uuid(),
+        qty: positiveNumber,
+        unitCost: z.number().finite().min(0).max(10_000_000),
+        batchNo: z.string().trim().max(60).optional(),
+        expiryDate: isoDate.optional(),
+      }),
+    )
+    .min(1)
+    .max(200),
+});
+
 const moneyField = z.coerce.number().finite().min(0).max(10_000_000);
 const optionalName = z
   .string()
