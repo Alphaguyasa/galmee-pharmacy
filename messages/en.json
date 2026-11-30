@@ -668,6 +668,12 @@
     "errorForbidden": "Only the owner or a manager can order or receive stock.",
     "errorNotFound": "A drug or supplier in this order no longer exists. Check the list and try again.",
     "errorGeneric": "Could not save the order. Check your connection and try again. It will not be saved twice.",
-    "errorReceiveGeneric": "Could not receive the goods. Check your connection and try again."
+    "errorReceiveGeneric": "Could not receive the goods. Check your connection and try again.",
+    "cancel": "Cancel this order",
+    "cancelConfirm": "Cancel this order? It stays in the list as cancelled and cannot be received.",
+    "cancelYes": "Yes, cancel it",
+    "cancelNo": "Keep the order",
+    "cancelNotOpen": "Goods for this order have already been received, so it can no longer be cancelled.",
+    "cancelError": "Could not cancel the order. Check your connection and try again."
   }
 }

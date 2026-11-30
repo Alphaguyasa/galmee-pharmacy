@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import {
+  cancelPurchaseOrder,
   createItem,
   createItems,
   createPurchaseOrder,
@@ -21,6 +22,7 @@ import { previewItemImport, type ImportPreview } from "@/lib/item-import";
 import {
   deliverySchema,
   itemSchema,
+  orderIdSchema,
   purchaseOrderSchema,
   receiveOrderSchema,
   supplierSchema,
@@ -68,6 +70,19 @@ export async function receiveOrder(input: unknown): Promise<ReceiveOrderResult> 
   const result = await receivePurchaseOrder(parsed.data);
   if (result.ok) {
     revalidatePath("/stock");
+    revalidatePath("/stock/orders");
+    revalidatePath(`/stock/orders/${parsed.data.orderId}`);
+  }
+  return result;
+}
+
+/** Cancels an order that nothing has arrived for yet. */
+export async function cancelOrder(input: unknown): Promise<{ ok: boolean; code?: "forbidden" | "notOpen" | "generic" }> {
+  const parsed = orderIdSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "generic" };
+  if (!(await canManageStock())) return { ok: false, code: "forbidden" };
+  const result = await cancelPurchaseOrder(parsed.data.orderId);
+  if (result.ok) {
     revalidatePath("/stock/orders");
     revalidatePath(`/stock/orders/${parsed.data.orderId}`);
   }

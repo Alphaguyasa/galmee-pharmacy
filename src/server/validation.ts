@@ -69,6 +69,8 @@ export const purchaseOrderSchema = z.object({
     .max(200),
 });
 
+export const orderIdSchema = z.object({ orderId: z.uuid() });
+
 export const receiveOrderSchema = z.object({
   orderId: z.uuid(),
   seen: z.record(z.uuid(), z.number().finite().min(0).max(10_000_000)),

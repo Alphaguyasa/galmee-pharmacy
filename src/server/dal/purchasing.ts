@@ -382,3 +382,19 @@ export async function receivePurchaseOrder(input: {
   if (!error) return { ok: true, received: data ?? 0 };
   return { ok: false, code: ORDER_ERRORS[error.message] ?? "generic" };
 }
+
+/**
+ * Cancels an order nothing has arrived for yet. An order with goods already received keeps
+ * its record (those batches are real stock), so only status "ordered" can be cancelled.
+ */
+export async function cancelPurchaseOrder(id: string): Promise<{ ok: true } | { ok: false; code: "notOpen" | "generic" }> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("ph_purchase_orders")
+    .update({ status: "cancelled" })
+    .eq("id", id)
+    .eq("status", "ordered")
+    .select("id");
+  if (error) return { ok: false, code: "generic" };
+  return data.length === 1 ? { ok: true } : { ok: false, code: "notOpen" };
+}

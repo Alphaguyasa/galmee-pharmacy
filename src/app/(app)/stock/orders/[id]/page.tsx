@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
+import { CancelOrderButton } from "@/components/orders/cancel-order-button";
 import { OrderStatusBadge } from "@/components/orders/order-status";
 import { ReceiveOrderForm } from "@/components/orders/receive-order-form";
 import type { Locale } from "@/i18n/config";
@@ -102,6 +103,8 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
           lines={order.lines}
         />
       ) : null}
+
+      {order.status === "ordered" ? <CancelOrderButton orderId={order.id} /> : null}
     </div>
   );
 }

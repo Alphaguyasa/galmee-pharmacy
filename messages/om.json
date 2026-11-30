@@ -668,6 +668,12 @@
     "errorForbidden": "Kan ajajuu ykn fudhachuu danda'u abbaa qabeenyaa ykn hoogganaa qofa.",
     "errorNotFound": "Qorichi ykn dhiyeessaan ajaja kana keessa jiru hin jiru. Tarree mirkaneessaatii irra deebi'aa yaalaa.",
     "errorGeneric": "Ajaja olkaa'uun hin danda'amne. Walqunnamtii keessan mirkaneessaatii irra deebi'aa yaalaa. Lama hin olkaa'amu.",
-    "errorReceiveGeneric": "Meeshaa fudhachuun hin danda'amne. Walqunnamtii keessan mirkaneessaatii irra deebi'aa yaalaa."
+    "errorReceiveGeneric": "Meeshaa fudhachuun hin danda'amne. Walqunnamtii keessan mirkaneessaatii irra deebi'aa yaalaa.",
+    "cancel": "Ajaja kana haqi",
+    "cancelConfirm": "Ajajni kun haqamu? Tarree keessatti akka haqameetti hafa, fudhatamuus hin danda'u.",
+    "cancelYes": "Eeyyee, haqi",
+    "cancelNo": "Ajaja eegi",
+    "cancelNotOpen": "Meeshaan ajaja kanaa duraan fudhatameera, kanaaf haqamuu hin danda'u.",
+    "cancelError": "Ajaja haquun hin danda'amne. Walqunnamtii keessan mirkaneessaatii irra deebi'aa yaalaa."
   }
 }
