@@ -182,3 +182,21 @@ export function samePeriodLastYear(
 export function upcomingHolidays(today: string, leadDays = 21): Holiday[] {
   return holidaysBetween(today, addDays(today, leadDays), today);
 }
+
+export const HOLIDAY_STRINGS: Record<EthLang, { title: string; today: string; tomorrow: string; inDays: string; moon: string }> = {
+  en: { title: "Holidays ahead", today: "Today", tomorrow: "Tomorrow", inDays: "In {n} days", moon: "Day depends on the moon" },
+  am: { title: "የሚመጡ በዓላት", today: "ዛሬ", tomorrow: "ነገ", inDays: "ከ{n} ቀን በኋላ", moon: "ቀኑ በጨረቃ ይወሰናል" },
+  om: { title: "Ayyaanota dhufan", today: "Har'a", tomorrow: "Boru", inDays: "Guyyaa {n} booda", moon: "Guyyaan ji'aan murtaa'a" },
+};
+
+export type HolidayAheadItem = Holiday & { name: string; daysAway: number; when: string };
+
+/** What the "holidays ahead" card shows: upcoming holidays with their name and "in N days" in the owner's language. */
+export function holidayAheadItems(today: string, lang: EthLang, leadDays = 21): HolidayAheadItem[] {
+  const s = HOLIDAY_STRINGS[lang];
+  return upcomingHolidays(today, leadDays).map((h) => {
+    const daysAway = isoToJdn(h.day) - isoToJdn(today);
+    const when = daysAway === 0 ? s.today : daysAway === 1 ? s.tomorrow : s.inDays.replace("{n}", String(daysAway));
+    return { ...h, name: HOLIDAY_NAMES[h.code][lang], daysAway, when };
+  });
+}

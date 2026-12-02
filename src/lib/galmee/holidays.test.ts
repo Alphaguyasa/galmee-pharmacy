@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   HOLIDAY_NAMES,
+  holidayAheadItems,
   MUSLIM_HOLIDAYS,
   fasikaDay,
   holidayDay,
@@ -120,5 +121,19 @@ describe("holidaysBetween / upcomingHolidays", () => {
       ["fasika", "2027-05-02"],
       ["patriots_day", "2027-05-05"],
     ]);
+  });
+});
+
+describe("holidayAheadItems", () => {
+  it("names the holiday and counts the days in the owner's language", () => {
+    expect(holidayAheadItems("2027-01-06", "en").map((h) => [h.name, h.when])).toEqual([
+      ["Christmas (Genna)", "Tomorrow"],
+      ["Epiphany (Timket)", "In 13 days"],
+    ]);
+    expect(holidayAheadItems("2027-01-07", "am")[0]).toMatchObject({ name: "ገና", when: "ዛሬ", daysAway: 0 });
+    expect(holidayAheadItems("2027-01-10", "om")[0]).toMatchObject({ name: "Cuuphaa", when: "Guyyaa 9 booda" });
+  });
+  it("is empty in a quiet stretch", () => {
+    expect(holidayAheadItems("2026-10-01", "en")).toEqual([]);
   });
 });

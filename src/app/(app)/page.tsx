@@ -1,7 +1,9 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { CalendarDays, ChevronRight, Send, Users } from "lucide-react";
+import { HolidayAhead } from "@/components/galmee/holiday-ahead";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
+import { addisDay } from "@/lib/galmee/eth-calendar";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/format";
@@ -67,6 +69,8 @@ export default async function HomePage() {
           figure={formatBirr(today.owed, locale)}
         />
       </div>
+
+      <HolidayAhead today={addisDay()} lang={locale} />
 
       {profile.role === "owner" || profile.role === "manager" ? (
         <Link
