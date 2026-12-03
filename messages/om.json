@@ -21,7 +21,8 @@
     "skipToContent": "Gara qabiyyee ijootti darbi",
     "notFoundTitle": "Fuulli hin argamne",
     "notFoundBody": "Fuulli kun hin jiru ykn kan farmaasii keetii miti.",
-    "notFoundHome": "Gara fuula duraatti deemi"
+    "notFoundHome": "Gara fuula duraatti deemi",
+    "screenError": "Fuula kana irratti rakkoon uumame. Gurgurtaan fi kuusaan keessan nagaa dha."
   },
   "auth": {
     "loginTitle": "Seeni",

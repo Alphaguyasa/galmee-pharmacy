@@ -61,7 +61,7 @@ function frames(stack: string | undefined) {
 export function buildErrorEnvelope(
   err: unknown,
   ctx: ErrorContext,
-  opts: { dsn: Dsn; eventId: string; now: Date; release?: string; environment?: string },
+  opts: { dsn: Dsn; eventId: string; now: Date; release?: string; environment?: string; platform?: "node" | "javascript" },
 ): string {
   const e = err instanceof Error ? err : new Error(typeof err === "string" ? err : "Non-error thrown");
   const digest =
@@ -70,7 +70,7 @@ export function buildErrorEnvelope(
   const event = {
     event_id: opts.eventId,
     timestamp: opts.now.getTime() / 1000,
-    platform: "node",
+    platform: opts.platform ?? "node",
     level: "error",
     logger: "galmee-pharmacy",
     release: opts.release,

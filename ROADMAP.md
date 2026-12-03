@@ -56,6 +56,7 @@
 ## Later (after the first paying pharmacy)
 
 - [x] Error monitoring hook (Sentry, DSN via env): server errors from pages, routes and actions
+- [x] Screens that crash in the browser are reported too (signed-in users only, ids stripped from the path, rate-limited), and every logged-in screen has an error screen with a retry button
 - [x] README: setup, env vars, deploy steps
 
 ## M-next: close out the essentials

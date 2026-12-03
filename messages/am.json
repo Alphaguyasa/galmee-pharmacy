@@ -21,7 +21,8 @@
     "skipToContent": "ወደ ዋናው ይዘት ይዝለሉ",
     "notFoundTitle": "ገጹ አልተገኘም",
     "notFoundBody": "ይህ ገጽ የለም ወይም የእርስዎ መድኃኒት ቤት አካል አይደለም።",
-    "notFoundHome": "ወደ መነሻ ሂድ"
+    "notFoundHome": "ወደ መነሻ ሂድ",
+    "screenError": "በዚህ ገጽ ላይ ችግር ተፈጥሯል። ሽያጭዎና ክምችትዎ ደህና ናቸው።"
   },
   "auth": {
     "loginTitle": "ይግቡ",
