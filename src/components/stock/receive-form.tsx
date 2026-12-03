@@ -36,10 +36,13 @@ export function ReceiveForm({
   suppliers: initialSuppliers,
   items,
   mode = "delivery",
+  initialLines = [],
 }: {
   suppliers: SupplierDTO[];
   items: ReceivableItemDTO[];
   mode?: "delivery" | "order";
+  /** A draft to start from (an order drafted from the buy list); each line stays editable. */
+  initialLines?: { item: ReceivableItemDTO; qty: number }[];
 }) {
   const t = useTranslations("receive");
   const tOrders = useTranslations("orders");
@@ -55,7 +58,16 @@ export function ReceiveForm({
   const [query, setQuery] = useState("");
   const [item, setItem] = useState<ReceivableItemDTO | null>(null);
   const [draft, setDraft] = useState(BLANK);
-  const [lines, setLines] = useState<Line[]>([]);
+  const [lines, setLines] = useState<Line[]>(() =>
+    initialLines.map((l) => ({
+      key: crypto.randomUUID(),
+      item: l.item,
+      qty: l.qty,
+      unitCost: l.item.cost,
+      batchNo: "",
+      expiryDate: "",
+    })),
+  );
   // Stays the same across retries so a repeated tap or lost reply cannot add stock twice.
   const [clientRef, setClientRef] = useState(() => crypto.randomUUID());
   const [error, setError] = useState<string | null>(null);
@@ -130,6 +142,7 @@ export function ReceiveForm({
     setError(null);
     if (!supplierId) return setError(t("errorSupplier"));
     if (lines.length === 0) return setError(ordering ? tOrders("errorNoLines") : t("errorNoLines"));
+    if (lines.some((line) => !Number.isFinite(line.qty) || line.qty <= 0)) return setError(t("errorQty"));
     if (ordering) {
       startTransition(async () => {
         const result = await placeOrder({
@@ -388,6 +401,21 @@ export function ReceiveForm({
                       cost: formatBirr(line.unitCost, locale),
                     })}
                   </p>
+                  {ordering ? (
+                    <Input
+                      type="number"
+                      inputMode="decimal"
+                      min={0}
+                      step="any"
+                      className="num mt-1 h-11 w-28"
+                      aria-label={t("qtyFor", { name: itemName(line.item.names, locale) })}
+                      defaultValue={line.qty}
+                      onChange={(e) => {
+                        const qty = Number(e.target.value.replace(",", "."));
+                        setLines((list) => list.map((l) => (l.key === line.key ? { ...l, qty } : l)));
+                      }}
+                    />
+                  ) : null}
                   {line.expiryDate ? (
                     <p className="num text-sm text-muted-foreground">{formatEthiopianDate(line.expiryDate, locale)}</p>
                   ) : null}

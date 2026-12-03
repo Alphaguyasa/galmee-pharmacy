@@ -15,7 +15,7 @@ const searchSchema = z.object({ paper: z.enum(PAPERS).catch("a4") });
 
 export default async function BuyListPage({ searchParams }: { searchParams: Promise<Record<string, unknown>> }) {
   const { paper } = searchSchema.parse(await searchParams);
-  const [{ tenant }, list, t, locale] = await Promise.all([
+  const [{ tenant, profile }, list, t, locale] = await Promise.all([
     getSession(),
     getBuyList(),
     getTranslations("buyList"),
@@ -53,6 +53,14 @@ export default async function BuyListPage({ searchParams }: { searchParams: Prom
           ))}
         </nav>
         <BuyListPrintButton label={t("print")} />
+        {(profile.role === "owner" || profile.role === "manager") && (list.walkouts.length > 0 || list.fastMovers.length > 0) ? (
+          <Link
+            href="/stock/orders/new?from=buy-list"
+            className="inline-flex min-h-11 items-center rounded-md border px-4 text-sm font-semibold hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+          >
+            {t("startOrder")}
+          </Link>
+        ) : null}
       </div>
 
       <article

@@ -162,7 +162,8 @@
     "errorSupplierDuplicate": "That supplier is already on your list.",
     "errorForbidden": "Only the owner or a manager can receive stock.",
     "errorNotFound": "A drug or supplier in this delivery no longer exists. Check the list and try again.",
-    "errorGeneric": "Could not record the delivery. Check your connection and try again. It will not be counted twice."
+    "errorGeneric": "Could not record the delivery. Check your connection and try again. It will not be counted twice.",
+    "qtyFor": "Quantity of {name}"
   },
   "newItem": {
     "title": "Add a drug",
@@ -589,7 +590,8 @@
     "daysLeft": "{days, plural, one {# day left} other {# days left}}",
     "buyQty": "Qty to buy",
     "cappedNote": "Too many sales this week to read them all; the fast-seller list counts the newest {count} sales.",
-    "allClear": "Nothing to buy this week."
+    "allClear": "Nothing to buy this week.",
+    "startOrder": "Start an order from this list"
   },
   "telegram": {
     "title": "Telegram",
@@ -675,6 +677,9 @@
     "cancelYes": "Yes, cancel it",
     "cancelNo": "Keep the order",
     "cancelNotOpen": "Goods for this order have already been received, so it can no longer be cancelled.",
-    "cancelError": "Could not cancel the order. Check your connection and try again."
+    "cancelError": "Could not cancel the order. Check your connection and try again.",
+    "fromBuyListIntro": "Drafted from this week's buy list: {count, plural, one {# medicine} other {# medicines}}. Change the quantities, remove what you do not need, then choose the supplier.",
+    "fromBuyListSkipped": "{count, plural, one {# medicine customers asked for is} other {# medicines customers asked for are}} not on your medicine list yet, so not in this order.",
+    "fromBuyListEmpty": "The buy list has nothing to order this week. Add medicines one by one below."
   }
 }

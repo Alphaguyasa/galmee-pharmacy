@@ -162,7 +162,8 @@
     "errorSupplierDuplicate": "Dhiyeessaan kun tarreeffama kee keessa jira.",
     "errorForbidden": "Meeshaa fudhachuu kan danda'an abbaa qabeenyaa ykn hoggantoota qofa.",
     "errorNotFound": "Qorichi ykn dhiyeessaan galmee kana keessaa hin argamne. Tarreeffama mirkaneessii irra deebi'ii yaali.",
-    "errorGeneric": "Galmeessuun hin danda'amne. Quunnamtii kee mirkaneessii irra deebi'ii yaali. Yeroo lama hin lakkaa'amu."
+    "errorGeneric": "Galmeessuun hin danda'amne. Quunnamtii kee mirkaneessii irra deebi'ii yaali. Yeroo lama hin lakkaa'amu.",
+    "qtyFor": "Baay'ina {name}"
   },
   "newItem": {
     "title": "Qoricha dabali",
@@ -589,7 +590,8 @@
     "daysLeft": "{days, plural, one {Guyyaa # hafe} other {Guyyoota # hafan}}",
     "buyQty": "Baay'ina bitamu",
     "cappedNote": "Gurgurtaan torban kanaa baay'ee dha; tarreen gurgurtaa ariifataa gurgurtaa haaraa {count} qofa lakkaa'a.",
-    "allClear": "Torban kana kan bitamu hin jiru."
+    "allClear": "Torban kana kan bitamu hin jiru.",
+    "startOrder": "Tarree kana irraa ajaja jalqabi"
   },
   "telegram": {
     "title": "Telegiraamii",
@@ -675,6 +677,9 @@
     "cancelYes": "Eeyyee, haqi",
     "cancelNo": "Ajaja eegi",
     "cancelNotOpen": "Meeshaan ajaja kanaa duraan fudhatameera, kanaaf haqamuu hin danda'u.",
-    "cancelError": "Ajaja haquun hin danda'amne. Walqunnamtii keessan mirkaneessaatii irra deebi'aa yaalaa."
+    "cancelError": "Ajaja haquun hin danda'amne. Walqunnamtii keessan mirkaneessaatii irra deebi'aa yaalaa.",
+    "fromBuyListIntro": "Tarree bittaa torban kanaa irraa qophaa'e: qorichoota {count}. Baay'ina jijjiiri, kan hin barbaachifne haqi, achiis dhiyeessaa filadhu.",
+    "fromBuyListSkipped": "Qorichoonni {count} maamiltoonni gaafatan tarree qoricha keessanii keessa ammallee hin jiran, kanaaf ajaja kana keessa hin jiran.",
+    "fromBuyListEmpty": "Torban kana tarree bittaa keessa wanti ajajamu hin jiru. Armaan gaditti qorichoota tokko tokkoon dabali."
   }
 }

@@ -89,6 +89,13 @@
 - [x] Holidays ahead: the next feasts on the home screen (Ethiopian dates, moon note for Eid), and for the nearest one a "getting ready" card with the medicines that sold most around the same feast last year (owners and managers; says so plainly when last year has no records)
 - [ ] Holiday checklist on Telegram three weeks before each feast (message builder done; the daily sender comes next)
 
+## M-buying: ordering from suppliers, end to end
+
+- [x] Start a supplier order from the weekly buy list: walk-outs and fast sellers become draft lines with suggested quantities (two weeks of sales or the reorder level, minus the shelf), each quantity editable before the order is placed
+- [ ] Suppliers screen: phone numbers, edit, and hide suppliers no longer used
+- [ ] Send an order to the supplier as a message (Telegram or SMS text to copy), in the supplier's language
+- [ ] Supplier history: what was ordered, what arrived late or short, and money spent per supplier this month
+
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 
 - [x] `docs/DESIGN.md` written per the frontend guidelines (palette, type with Ethiopic support, layout wireframes, reviewed against generic defaults)
