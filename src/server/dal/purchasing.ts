@@ -86,6 +86,45 @@ export async function createSupplier(input: {
   return { ok: true, supplier: data };
 }
 
+export type SupplierDetailDTO = { id: string; name: string; phone: string | null; notes: string | null; active: boolean };
+
+/** Every supplier, hidden ones too, for the suppliers screen. */
+export async function listAllSuppliers(): Promise<SupplierDetailDTO[]> {
+  await getSession();
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("ph_suppliers")
+    .select("id, name, phone, notes, active")
+    .order("name")
+    .limit(500);
+  if (error) throw new Error("suppliers_failed");
+  return data;
+}
+
+/**
+ * Edits a supplier or hides it from the order and delivery forms. Suppliers are never deleted:
+ * old orders and deliveries still point at them. Row-level security lets only owners and
+ * managers of this business change the row; zero rows back means it is not theirs or gone.
+ */
+export async function updateSupplier(input: {
+  id: string;
+  name: string;
+  phone?: string;
+  notes?: string;
+  active: boolean;
+}): Promise<{ ok: true; supplier: SupplierDetailDTO } | { ok: false; code: "duplicate" | "notFound" | "generic" }> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("ph_suppliers")
+    .update({ name: input.name, phone: input.phone || null, notes: input.notes || null, active: input.active })
+    .eq("id", input.id)
+    .select("id, name, phone, notes, active")
+    .maybeSingle();
+  if (error) return { ok: false, code: error.code === "23505" ? "duplicate" : "generic" };
+  if (!data) return { ok: false, code: "notFound" };
+  return { ok: true, supplier: data };
+}
+
 export async function createItem(input: {
   nameEn: string;
   nameAm?: string;

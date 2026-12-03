@@ -15,6 +15,8 @@ import {
   type PlaceOrderResult,
   type ReceiveOrderResult,
   type SupplierDTO,
+  type SupplierDetailDTO,
+  updateSupplier,
 } from "@/server/dal/purchasing";
 import { getSession } from "@/server/dal/session";
 import { writeOffExpiredStock } from "@/server/dal/stock";
@@ -26,6 +28,7 @@ import {
   purchaseOrderSchema,
   receiveOrderSchema,
   supplierSchema,
+  supplierUpdateSchema,
   writeOffSchema,
 } from "@/server/validation";
 
@@ -41,6 +44,23 @@ export async function addSupplier(
   if (!parsed.success) return { ok: false, code: "invalid" };
   if (!(await canManageStock())) return { ok: false, code: "forbidden" };
   return createSupplier(parsed.data);
+}
+
+/** Owner or manager edits a supplier's name, phone or notes, or hides / shows it again. */
+export async function saveSupplier(
+  input: unknown,
+): Promise<
+  { ok: true; supplier: SupplierDetailDTO } | { ok: false; code: "invalid" | "forbidden" | "duplicate" | "notFound" | "generic" }
+> {
+  const parsed = supplierUpdateSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "invalid" };
+  if (!(await canManageStock())) return { ok: false, code: "forbidden" };
+  const result = await updateSupplier(parsed.data);
+  if (result.ok) {
+    revalidatePath("/stock/suppliers");
+    revalidatePath("/stock/orders");
+  }
+  return result;
 }
 
 export async function receiveDelivery(input: unknown): Promise<DeliveryResult> {

@@ -36,6 +36,14 @@ export const supplierSchema = z.object({
   phone: z.string().trim().max(20).optional(),
 });
 
+export const supplierUpdateSchema = z.object({
+  id: z.uuid(),
+  name: z.string().trim().min(1).max(120),
+  phone: z.string().trim().max(20).optional(),
+  notes: z.string().trim().max(300).optional(),
+  active: z.boolean(),
+});
+
 export const deliverySchema = z.object({
   supplierId: z.uuid(),
   clientRef: z.uuid(),

@@ -120,7 +120,8 @@
     "writeOffError": "Could not remove the stock. Try again.",
     "walkouts": "Asked, not in stock",
     "buyList": "Buy list",
-    "orders": "Orders"
+    "orders": "Orders",
+    "suppliers": "Suppliers"
   },
   "receive": {
     "title": "Receive stock",
@@ -681,5 +682,29 @@
     "fromBuyListIntro": "Drafted from this week's buy list: {count, plural, one {# medicine} other {# medicines}}. Change the quantities, remove what you do not need, then choose the supplier.",
     "fromBuyListSkipped": "{count, plural, one {# medicine customers asked for is} other {# medicines customers asked for are}} not on your medicine list yet, so not in this order.",
     "fromBuyListEmpty": "The buy list has nothing to order this week. Add medicines one by one below."
+  },
+  "suppliers": {
+    "title": "Suppliers",
+    "intro": "The wholesalers you buy from. Hidden suppliers stay on old orders but are no longer offered when you order or receive.",
+    "back": "Back to stock",
+    "add": "Add a supplier",
+    "name": "Name",
+    "phone": "Phone",
+    "notes": "Notes",
+    "notesHint": "For example: delivers on Tuesdays, call before 10.",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit {name}",
+    "hide": "Hide",
+    "show": "Use again",
+    "call": "Call {name}",
+    "hiddenHeading": "Hidden suppliers",
+    "empty": "No suppliers yet. Add the wholesalers you buy from.",
+    "saved": "Saved.",
+    "errorName": "Enter the supplier name.",
+    "errorDuplicate": "Another supplier already has that name.",
+    "errorForbidden": "Only the owner or a manager can change suppliers.",
+    "errorNotFound": "This supplier no longer exists. Reload the page.",
+    "errorGeneric": "Could not save. Check your connection and try again."
   }
 }

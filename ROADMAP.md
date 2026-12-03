@@ -92,7 +92,7 @@
 ## M-buying: ordering from suppliers, end to end
 
 - [x] Start a supplier order from the weekly buy list: walk-outs and fast sellers become draft lines with suggested quantities (two weeks of sales or the reorder level, minus the shelf), each quantity editable before the order is placed
-- [ ] Suppliers screen: phone numbers, edit, and hide suppliers no longer used
+- [x] Suppliers screen: phone numbers (tap to call), notes, edit, and hide suppliers no longer used (they stay on old orders)
 - [ ] Send an order to the supplier as a message (Telegram or SMS text to copy), in the supplier's language
 - [ ] Supplier history: what was ordered, what arrived late or short, and money spent per supplier this month
 

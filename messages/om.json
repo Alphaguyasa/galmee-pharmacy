@@ -120,7 +120,8 @@
     "writeOffError": "Baasuun hin danda'amne. Irra deebi'ii yaali.",
     "walkouts": "Gaafatame, hin jiru",
     "buyList": "Tarree bittaa",
-    "orders": "Ajajawwan"
+    "orders": "Ajajawwan",
+    "suppliers": "Dhiyeessitoota"
   },
   "receive": {
     "title": "Meeshaa fudhachuu",
@@ -681,5 +682,29 @@
     "fromBuyListIntro": "Tarree bittaa torban kanaa irraa qophaa'e: qorichoota {count}. Baay'ina jijjiiri, kan hin barbaachifne haqi, achiis dhiyeessaa filadhu.",
     "fromBuyListSkipped": "Qorichoonni {count} maamiltoonni gaafatan tarree qoricha keessanii keessa ammallee hin jiran, kanaaf ajaja kana keessa hin jiran.",
     "fromBuyListEmpty": "Torban kana tarree bittaa keessa wanti ajajamu hin jiru. Armaan gaditti qorichoota tokko tokkoon dabali."
+  },
+  "suppliers": {
+    "title": "Dhiyeessitoota",
+    "intro": "Daldaltoota jumlaa irraa bittan. Dhiyeessitoonni dhokfaman ajajoota duraanii irratti ni hafu, garuu yeroo ajajattan ykn fudhattan hin dhiyaatan.",
+    "back": "Gara kuusaatti deebi’i",
+    "add": "Dhiyeessaa dabali",
+    "name": "Maqaa",
+    "phone": "Bilbila",
+    "notes": "Yaadannoo",
+    "notesHint": "Fakkeenyaaf: Kibxata fida, sa'aatii 4 dura bilbili.",
+    "save": "Olkaa'i",
+    "cancel": "Dhiisi",
+    "edit": "{name} sirreessi",
+    "hide": "Dhoksi",
+    "show": "Ammas fayyadami",
+    "call": "{name} bilbili",
+    "hiddenHeading": "Dhiyeessitoota dhokfaman",
+    "empty": "Ammaaf dhiyeessaan hin jiru. Daldaltoota jumlaa irraa bittan dabali.",
+    "saved": "Olkaa'ameera.",
+    "errorName": "Maqaa dhiyeessaa galchi.",
+    "errorDuplicate": "Dhiyeessaan biraa maqaa kana qaba.",
+    "errorForbidden": "Dhiyeessitoota jijjiiruu kan danda’u abbaa qabeenyaa ykn hoogganaa qofa.",
+    "errorNotFound": "Dhiyeessaan kun hin jiru. Fuula irra deebi’ii fe’i.",
+    "errorGeneric": "Olkaa'uun hin danda'amne. Walqunnamtii keessan mirkaneessaa irra deebi'aa yaalaa."
   }
 }

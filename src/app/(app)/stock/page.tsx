@@ -59,6 +59,9 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
                 <Truck className="size-5" aria-hidden />
                 {t("orders")}
               </Link>
+              <Link href="/stock/suppliers" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
+                {t("suppliers")}
+              </Link>
               <Link href="/stock/new" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
                 {t("newItem")}
               </Link>
