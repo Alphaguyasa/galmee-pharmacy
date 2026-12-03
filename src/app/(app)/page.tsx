@@ -2,17 +2,21 @@ import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { CalendarDays, ChevronRight, Send, Users } from "lucide-react";
 import { HolidayAhead } from "@/components/galmee/holiday-ahead";
+import { HolidayLastYear } from "@/components/galmee/holiday-last-year";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { addisDay } from "@/lib/galmee/eth-calendar";
+import { buildHolidayChecklist, nextHolidayToPlan } from "@/lib/galmee/holiday-checklist";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/format";
 import { getSession } from "@/server/dal/session";
+import { getHolidayHistory } from "@/server/dal/holiday-history";
 import { getTodaySummary } from "@/server/dal/reports";
 import { getExpiryTotals } from "@/server/dal/stock";
 
 export default async function HomePage() {
-  const [{ profile }, totals, today, t, tCommon, tStock, tReports, tCustomers, locale] = await Promise.all([
+  const addisToday = addisDay();
+  const [{ profile, tenant }, totals, today, t, tCommon, tStock, tReports, tCustomers, locale] = await Promise.all([
     getSession(),
     getExpiryTotals(),
     getTodaySummary(),
@@ -23,6 +27,12 @@ export default async function HomePage() {
     getTranslations("customers"),
     getLocale() as Promise<Locale>,
   ]);
+  const plan = nextHolidayToPlan(addisToday);
+  const history = plan ? await getHolidayHistory(plan.window, locale) : null;
+  const checklist =
+    plan && history
+      ? buildHolidayChecklist({ window: plan.window, today: addisToday, lang: locale, tenantName: tenant.name, rows: history.rows, maxItems: 5 })
+      : null;
 
   return (
     <div className="grid gap-6">
@@ -70,7 +80,8 @@ export default async function HomePage() {
         />
       </div>
 
-      <HolidayAhead today={addisDay()} lang={locale} />
+      <HolidayAhead today={addisToday} lang={locale} />
+      {plan && checklist ? <HolidayLastYear checklist={checklist} window={plan.window} lang={locale} /> : null}
 
       {profile.role === "owner" || profile.role === "manager" ? (
         <Link

@@ -15,7 +15,7 @@
  * Self-contained (only ./eth-calendar and ./holidays), so every Galmee app copies src/lib/galmee unchanged.
  */
 import { formatEthDay, formatEthRange, isoToJdn, type EthLang } from "./eth-calendar";
-import { HOLIDAY_NAMES, HOLIDAY_STRINGS, holidaysBetween, upcomingHolidays, type Holiday, type HolidayCode, type HolidayWindow } from "./holidays";
+import { HOLIDAY_NAMES, HOLIDAY_STRINGS, holidaysBetween, samePeriodLastYear, upcomingHolidays, type Holiday, type HolidayCode, type HolidayWindow } from "./holidays";
 
 /** One item's total in last year's window, as an app adapter reads it (sum of quantity sold). */
 export type HolidayHistoryRow = { name: string; qty: number; unit?: string };
@@ -42,6 +42,8 @@ const MAX_UNIT = 12;
 export const MAX_TEXT = 3500;
 
 type Strings = {
+  /** Heading of the on-screen card. */
+  cardTitle: string;
   title: string;
   intro: string;
   more: string;
@@ -53,15 +55,17 @@ type Strings = {
 
 export const CHECKLIST_STRINGS: Record<EthLang, Strings> = {
   en: {
+    cardTitle: "Getting ready for {holiday}",
     title: "{holiday} is in {n} days ({date})",
     intro: "Around last year's {holiday} ({range}) these sold most:",
-    more: "+ {n} more items",
+    more: "+ {n} more",
     tail: "Check stock and prices for these before the rush.",
     noHistory: "No sales are recorded around last year's {holiday} yet. Next year this message will show your own numbers.",
     noHistoryTail: "Check your usual holiday stock early.",
     brand: "Galmee",
   },
   am: {
+    cardTitle: "ለ{holiday} ዝግጅት",
     title: "{holiday} ከ{n} ቀን በኋላ ነው ({date})",
     intro: "ባለፈው ዓመት {holiday} አካባቢ ({range}) በብዛት የተሸጡት፦",
     more: "+ ሌሎች {n} ዕቃዎች",
@@ -71,6 +75,7 @@ export const CHECKLIST_STRINGS: Record<EthLang, Strings> = {
     brand: "ገልሜ",
   },
   om: {
+    cardTitle: "Qophii {holiday}",
     title: "{holiday} guyyaa {n} booda ({date})",
     intro: "Bara darbe naannoo {holiday} ({range}) kanneen baay'inaan gurguraman:",
     more: "+ meeshaalee biroo {n}",
@@ -83,6 +88,10 @@ export const CHECKLIST_STRINGS: Record<EthLang, Strings> = {
 
 function fill(template: string, vars: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+}
+
+export function fillChecklist(template: string, vars: Record<string, string | number>): string {
+  return fill(template, vars);
 }
 
 export function escapeHtml(s: string): string {
@@ -178,4 +187,16 @@ export function checklistNotification(toAddr: string, checklist: HolidayChecklis
   const addr = toAddr.trim();
   if (!/^-?\d{1,20}$/.test(addr)) throw new Error("invalid_chat_id");
   return { channel: "telegram", to_addr: addr, body: checklist.text };
+}
+
+/**
+ * The holiday an owner should be planning for now: the nearest one within `leadDays` whose date last year
+ * is known (so "last year" can be read). Season markers count too: the start of the Great Lent changes what sells.
+ */
+export function nextHolidayToPlan(today: string, leadDays = DEFAULT_LEAD_DAYS): { holiday: Holiday; window: HolidayWindow } | null {
+  for (const holiday of upcomingHolidays(today, leadDays)) {
+    const window = samePeriodLastYear(holiday.code, Number(holiday.day.slice(0, 4)));
+    if (window && window.holidayDay === holiday.day) return { holiday, window };
+  }
+  return null;
 }

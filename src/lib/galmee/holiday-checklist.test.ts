@@ -4,6 +4,7 @@ import {
   buildHolidayChecklist,
   checklistNotification,
   holidaysDueForChecklist,
+  nextHolidayToPlan,
   summarizeHistory,
 } from "./holiday-checklist";
 import { samePeriodLastYear } from "./holidays";
@@ -116,7 +117,7 @@ describe("buildHolidayChecklist", () => {
     const c = buildHolidayChecklist({ window: fasika2026, today: "2026-03-22", lang: "en", tenantName: "Shop", rows: many });
     expect(c.items).toHaveLength(8);
     expect(c.more).toBe(22);
-    expect(c.text).toContain("+ 22 more items");
+    expect(c.text).toContain("+ 22 more");
   });
 
   it("stays under the message limit with long names", () => {
@@ -137,5 +138,22 @@ describe("checklistNotification", () => {
     expect(checklistNotification(" 123456789 ", c)).toEqual({ channel: "telegram", to_addr: "123456789", body: c.text });
     expect(checklistNotification("-1001234", c).to_addr).toBe("-1001234");
     expect(() => checklistNotification("@someone", c)).toThrow("invalid_chat_id");
+  });
+});
+
+describe("nextHolidayToPlan", () => {
+  it("returns the nearest holiday with last year's window", () => {
+    const p = nextHolidayToPlan("2026-04-11")!;
+    expect(p.holiday.code).toBe("fasika");
+    expect(p.window).toEqual(samePeriodLastYear("fasika", 2026));
+    expect(nextHolidayToPlan("2026-03-25")!.holiday.code).toBe("siklet");
+  });
+  it("returns null when nothing is near", () => {
+    expect(nextHolidayToPlan("2026-06-10")).toBeNull();
+  });
+  it("skips a moon holiday whose last-year date is not in the table", () => {
+    // Eid al-Fitr 2025 is the first listed year, so 2025's has no "last year".
+    const p = nextHolidayToPlan("2025-03-20", 12);
+    expect(p?.holiday.code).not.toBe("eid_al_fitr");
   });
 });
