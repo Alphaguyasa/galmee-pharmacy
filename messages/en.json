@@ -684,7 +684,21 @@
     "cancelError": "Could not cancel the order. Check your connection and try again.",
     "fromBuyListIntro": "Drafted from this week's buy list: {count, plural, one {# medicine} other {# medicines}}. Change the quantities, remove what you do not need, then choose the supplier.",
     "fromBuyListSkipped": "{count, plural, one {# medicine customers asked for is} other {# medicines customers asked for are}} not on your medicine list yet, so not in this order.",
-    "fromBuyListEmpty": "The buy list has nothing to order this week. Add medicines one by one below."
+    "fromBuyListEmpty": "The buy list has nothing to order this week. Add medicines one by one below.",
+    "messageHeading": "Send the order to the supplier",
+    "messageLanguage": "Language the supplier reads",
+    "messageLang": {
+      "am": "አማርኛ",
+      "om": "Afaan Oromoo",
+      "en": "English"
+    },
+    "messageCopy": "Copy",
+    "messageSms": "SMS",
+    "messageTelegram": "Telegram",
+    "messageCopied": "Copied. Paste it into any chat.",
+    "messageCopyFailed": "Could not copy. Select the text and copy it by hand.",
+    "messageNoPhone": "No mobile number saved for this supplier, so SMS is not offered. Add it on the suppliers screen.",
+    "messageLong": "This order is long for one SMS; Telegram or copy works better."
   },
   "suppliers": {
     "title": "Suppliers",

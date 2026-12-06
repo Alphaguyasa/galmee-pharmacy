@@ -229,6 +229,8 @@ export type OrderLineDTO = {
 
 export type OrderDetailDTO = Omit<OrderSummaryDTO, "totals"> & {
   notes: string | null;
+  /** The supplier's phone as saved on the suppliers screen, for the "send the order" links. */
+  supplierPhone: string | null;
   totals: OrderTotals;
   lines: OrderLineDTO[];
 };
@@ -335,7 +337,10 @@ export async function getPurchaseOrder(id: string): Promise<OrderDetailDTO | nul
     : { data: [], error: null };
   if (itemsError) throw new Error("items_failed");
   const itemById = new Map(items.map((i) => [i.id, i]));
-  const names = await supplierNames([order.supplier_id]);
+  const [names, { data: supplier }] = await Promise.all([
+    supplierNames([order.supplier_id]),
+    supabase.from("ph_suppliers").select("phone").eq("id", order.supplier_id).maybeSingle(),
+  ]);
 
   const detailLines: OrderLineDTO[] = lines.map((l) => {
     const item = itemById.get(l.item_id);
@@ -356,6 +361,7 @@ export async function getPurchaseOrder(id: string): Promise<OrderDetailDTO | nul
   return {
     id: order.id,
     supplierName: names.get(order.supplier_id) ?? "",
+    supplierPhone: supplier?.phone ?? null,
     status: order.status as OrderStatus,
     expectedDate: order.expected_date,
     notes: order.notes,

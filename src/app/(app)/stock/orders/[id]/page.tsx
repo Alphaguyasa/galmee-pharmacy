@@ -5,7 +5,10 @@ import { z } from "zod";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { CancelOrderButton } from "@/components/orders/cancel-order-button";
 import { OrderStatusBadge } from "@/components/orders/order-status";
+import { OrderMessage } from "@/components/orders/order-message";
 import { ReceiveOrderForm } from "@/components/orders/receive-order-form";
+import { remainingQty } from "@/lib/purchase-orders";
+import type { MessageLang } from "@/lib/supplier-order-message";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr, formatQty, itemName } from "@/lib/format";
@@ -13,18 +16,39 @@ import { getPurchaseOrder } from "@/server/dal/purchasing";
 import { getSession } from "@/server/dal/session";
 
 export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {
-  const { profile } = await getSession();
+  const { profile, tenant } = await getSession();
   if (profile.role !== "owner" && profile.role !== "manager") redirect("/stock");
   const parsed = z.uuid().safeParse((await params).id);
   if (!parsed.success) notFound();
 
-  const [order, t, tStock, locale] = await Promise.all([
+  const [order, t, tStock, locale, stockAm, stockOm, stockEn] = await Promise.all([
     getPurchaseOrder(parsed.data),
     getTranslations("orders"),
     getTranslations("stock"),
     getLocale() as Promise<Locale>,
+    getTranslations({ locale: "am", namespace: "stock" }),
+    getTranslations({ locale: "om", namespace: "stock" }),
+    getTranslations({ locale: "en", namespace: "stock" }),
   ]);
   if (!order) notFound();
+  // The order text in each language, built here so the supplier's language can be picked on the phone.
+  // A part-delivered order lists only what is still to come.
+  const stillToCome = order.status === "partial" ? order.lines.filter((l) => remainingQty(l) > 0) : order.lines;
+  const unitIn = { am: stockAm, om: stockOm, en: stockEn };
+  const perLang = Object.fromEntries(
+    (["am", "om", "en"] as const).map((l) => [
+      l,
+      {
+        date: formatEthiopianDate(order.createdAt.slice(0, 10), l),
+        expected: order.expectedDate ? formatEthiopianDate(order.expectedDate, l) : null,
+        lines: stillToCome.map((line) => ({
+          name: itemName(line.names, l),
+          qty: order.status === "partial" ? remainingQty(line) : line.qty,
+          unit: unitIn[l].has(`units.${line.unit}`) ? unitIn[l](`units.${line.unit}`) : line.unit,
+        })),
+      },
+    ]),
+  ) as Record<MessageLang, { date: string; expected: string | null; lines: { name: string; qty: number; unit: string }[] }>;
   const unitLabel = (unit: string) => (tStock.has(`units.${unit}`) ? tStock(`units.${unit}`) : unit);
   const canReceive = order.status === "ordered" || order.status === "partial";
 
@@ -95,6 +119,17 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
           ))}
         </ListSheet>
       </section>
+
+      {canReceive && stillToCome.length > 0 ? (
+        <OrderMessage
+          defaultLang={locale}
+          pharmacyName={tenant.name}
+          supplierName={order.supplierName}
+          supplierPhone={order.supplierPhone}
+          perLang={perLang}
+          notes={order.notes}
+        />
+      ) : null}
 
       {canReceive ? (
         <ReceiveOrderForm

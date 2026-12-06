@@ -684,7 +684,21 @@
     "cancelError": "Ajaja haquun hin danda'amne. Walqunnamtii keessan mirkaneessaatii irra deebi'aa yaalaa.",
     "fromBuyListIntro": "Tarree bittaa torban kanaa irraa qophaa'e: qorichoota {count}. Baay'ina jijjiiri, kan hin barbaachifne haqi, achiis dhiyeessaa filadhu.",
     "fromBuyListSkipped": "Qorichoonni {count} maamiltoonni gaafatan tarree qoricha keessanii keessa ammallee hin jiran, kanaaf ajaja kana keessa hin jiran.",
-    "fromBuyListEmpty": "Torban kana tarree bittaa keessa wanti ajajamu hin jiru. Armaan gaditti qorichoota tokko tokkoon dabali."
+    "fromBuyListEmpty": "Torban kana tarree bittaa keessa wanti ajajamu hin jiru. Armaan gaditti qorichoota tokko tokkoon dabali.",
+    "messageHeading": "Ajaja dhiyeessaaf ergi",
+    "messageLanguage": "Afaan dhiyeessaan dubbisu",
+    "messageLang": {
+      "am": "አማርኛ",
+      "om": "Afaan Oromoo",
+      "en": "English"
+    },
+    "messageCopy": "Garagalchi",
+    "messageSms": "SMS",
+    "messageTelegram": "Telegram",
+    "messageCopied": "Garagalfameera. Haasawa kamiyyuu keessatti maxxansaa.",
+    "messageCopyFailed": "Garagalchuun hin danda'amne. Barreeffama filachuun harkaan garagalchaa.",
+    "messageNoPhone": "Dhiyeessaa kanaaf lakkoofsi moobaayilaa hin olkaa'amne, kanaaf SMS hin dhiyaatu. Fuula dhiyeessitootaa irratti galchaa.",
+    "messageLong": "Ajajni kun SMS tokkoof dheeraa dha; Telegram ykn garagalchuu fayyadamaa."
   },
   "suppliers": {
     "title": "Dhiyeessitoota",
