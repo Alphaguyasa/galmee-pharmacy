@@ -98,6 +98,13 @@ export type ReadStrings = {
   reviewIntro: string;
   confirming: string;
   anotherPage: string;
+  waitingTitle: string;
+  waitingUploaded: string;
+  waitingExtracted: (lines: number) => string;
+  readNow: string;
+  checkLines: string;
+  remove: string;
+  removeFailed: string;
   failures: Record<ReadFailure | "reading_off", string>;
 };
 
@@ -111,6 +118,13 @@ const READ_STRINGS: Record<"en" | "am" | "om", ReadStrings> = {
     reviewIntro: "Compare each line with the photo. Fix what is wrong, leave out what does not belong, and tick the rest.",
     confirming: "Saving balances…",
     anotherPage: "Photograph the next page",
+    waitingTitle: "Pages waiting",
+    waitingUploaded: "Not read yet",
+    waitingExtracted: (n) => `Read: ${n} ${n === 1 ? "line" : "lines"} to check`,
+    readNow: "Read",
+    checkLines: "Check lines",
+    remove: "Remove",
+    removeFailed: "The page could not be removed. Try again.",
     failures: {
       reading_off: "Reading notebook photos is not switched on for this pharmacy yet. Your page is saved and can be read later.",
       not_allowed: "Only the owner or a manager can read notebook pages.",
@@ -133,6 +147,13 @@ const READ_STRINGS: Record<"en" | "am" | "om", ReadStrings> = {
     reviewIntro: "እያንዳንዱን መስመር ከፎቶው ጋር ያወዳድሩ። የተሳሳተውን ያስተካክሉ፣ የማይገባውን ያውጡ፣ የቀረውን ምልክት ያድርጉ።",
     confirming: "ዕዳዎቹ እየተመዘገቡ ነው…",
     anotherPage: "ቀጣዩን ገጽ ፎቶ አንሳ",
+    waitingTitle: "የሚጠብቁ ገጾች",
+    waitingUploaded: "ገና አልተነበበም",
+    waitingExtracted: (n) => `ተነቧል፤ የሚረጋገጡ ${n} መስመሮች`,
+    readNow: "አንብብ",
+    checkLines: "መስመሮቹን አረጋግጥ",
+    remove: "አስወግድ",
+    removeFailed: "ገጹ ሊወገድ አልቻለም። እንደገና ይሞክሩ።",
     failures: {
       reading_off: "የደብተር ፎቶ ማንበብ ለዚህ ፋርማሲ ገና አልበራም። ገጹ ተቀምጧል፤ በኋላ ሊነበብ ይችላል።",
       not_allowed: "የደብተር ገጽ ማስነበብ የሚችሉት ባለቤቱ ወይም ሥራ አስኪያጅ ብቻ ናቸው።",
@@ -155,6 +176,13 @@ const READ_STRINGS: Record<"en" | "am" | "om", ReadStrings> = {
     reviewIntro: "Sarara tokkoon tokkoon suuraa wajjin wal bira qabaa. Kan dogoggore sirreessaa, kan hin barbaachifne baasaa, kan hafe mallattoo godhaa.",
     confirming: "Liqiin galmaa'aa jira…",
     anotherPage: "Fuula itti aanu suuraa kaasi",
+    waitingTitle: "Fuulota eegaa jiran",
+    waitingUploaded: "Ammallee hin dubbifamne",
+    waitingExtracted: (n) => `Dubbifameera: sarara ${n} mirkanaa'uu qaba`,
+    readNow: "Dubbisi",
+    checkLines: "Sararoota mirkaneessi",
+    remove: "Haqi",
+    removeFailed: "Fuulli haqamuu hin dandeenye. Irra deebi'aa yaalaa.",
     failures: {
       reading_off: "Suuraa galmee dubbisuun faarmaasii kanaaf ammallee hin banamne. Fuulli olkaa'ameera, booda dubbifamuu danda'a.",
       not_allowed: "Fuula galmee kan dubbisiisuu danda'an abbaa qabeenyaa ykn hoggantoota qofa.",
@@ -177,4 +205,38 @@ export function readStrings(lang: string): ReadStrings {
 /** Whether pressing "read again" can help (as opposed to taking a new photo or waiting a day). */
 export function canRetryRead(reason: ReadFailure | "reading_off"): boolean {
   return reason === "reader_failed" || reason === "save_failed";
+}
+
+/** A photographed page not confirmed or removed yet, as listed for the owner. */
+export type WaitingPage = { id: string; photoPath: string; createdAt: string; rows: ExtractedRow[] | null };
+
+const FLAGS = new Set(["low_confidence", "amount_unreadable", "name_missing", "phone_unreadable", "duplicate_name"]);
+
+/**
+ * Rows stored on a draft by `import_draft_save_reading` (they went through `parseExtraction` first), checked
+ * again on the way out: anything not in the expected shape makes the whole page "read again" instead.
+ */
+export function storedRows(value: unknown): ExtractedRow[] | null {
+  if (!Array.isArray(value) || value.length === 0 || value.length > 120) return null;
+  const rows: ExtractedRow[] = [];
+  for (const v of value) {
+    if (!v || typeof v !== "object") return null;
+    const o = v as Record<string, unknown>;
+    const okNum = (x: unknown) => typeof x === "number" && Number.isFinite(x);
+    const okStr = (x: unknown) => x === null || typeof x === "string";
+    if (!Number.isInteger(o.line) || (o.line as number) < 1 || typeof o.name !== "string") return null;
+    if (!(o.value === null || (okNum(o.value) && Number.isInteger(o.value) && (o.value as number) >= 0))) return null;
+    if (!okStr(o.phone) || !okStr(o.dateText) || !okNum(o.confidence)) return null;
+    if (!Array.isArray(o.flags) || !o.flags.every((f) => typeof f === "string" && FLAGS.has(f))) return null;
+    rows.push({
+      line: o.line as number,
+      name: o.name,
+      value: o.value as number | null,
+      phone: o.phone as string | null,
+      dateText: o.dateText as string | null,
+      confidence: o.confidence as number,
+      flags: o.flags as ExtractedRow["flags"],
+    });
+  }
+  return rows;
 }

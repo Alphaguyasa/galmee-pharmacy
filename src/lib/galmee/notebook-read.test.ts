@@ -98,3 +98,15 @@ describe("readStrings", () => {
     expect(canRetryRead("unreadable")).toBe(false);
   });
 });
+
+describe("storedRows", () => {
+  it("returns the saved rows in shape and refuses anything else", async () => {
+    const { storedRows } = await import("./notebook-read");
+    const good = [{ line: 1, name: "አበበ", value: 125000, phone: null, dateText: null, confidence: 0.9, flags: [] }];
+    expect(storedRows(good)).toEqual(good);
+    expect(storedRows([{ ...good[0], value: null, flags: ["amount_unreadable"] }])?.[0].value).toBeNull();
+    for (const bad of [null, [], "x", [{ ...good[0], line: 0 }], [{ ...good[0], value: -1 }], [{ ...good[0], value: 1.5 }], [{ ...good[0], flags: ["hack"] }], [{ ...good[0], name: 3 }], [{ ...good[0], confidence: "1" }]]) {
+      expect(storedRows(bad)).toBeNull();
+    }
+  });
+});
