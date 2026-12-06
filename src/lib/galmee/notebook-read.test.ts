@@ -83,3 +83,18 @@ describe("readDraft", () => {
     expect(beginReadFailure({ message: "boom" })).toBe("reader_failed");
   });
 });
+
+describe("readStrings", () => {
+  it("has a message for every failure in every language", async () => {
+    const { readStrings, canRetryRead } = await import("./notebook-read");
+    const reasons = ["reading_off", "not_allowed", "not_found", "closed", "too_many_reads", "daily_cap", "photo_missing", "reader_failed", "unreadable", "save_failed"] as const;
+    for (const lang of ["en", "am", "om", "fr"]) {
+      const t = readStrings(lang);
+      for (const r of reasons) expect(t.failures[r].length).toBeGreaterThan(10);
+    }
+    expect(readStrings("fr")).toBe(readStrings("en"));
+    expect(canRetryRead("reader_failed")).toBe(true);
+    expect(canRetryRead("daily_cap")).toBe(false);
+    expect(canRetryRead("unreadable")).toBe(false);
+  });
+});

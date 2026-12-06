@@ -88,3 +88,93 @@ export async function readDraft(opts: {
   if (saved.error || saved.data !== true) return { ok: false, reason: "save_failed" };
   return parsed;
 }
+
+export type ReadStrings = {
+  reading: string;
+  readingHint: string;
+  tryAgain: string;
+  photoFailed: string;
+  reviewTitle: string;
+  reviewIntro: string;
+  confirming: string;
+  anotherPage: string;
+  failures: Record<ReadFailure | "reading_off", string>;
+};
+
+const READ_STRINGS: Record<"en" | "am" | "om", ReadStrings> = {
+  en: {
+    reading: "Reading the page…",
+    readingHint: "This takes up to a minute. Keep this screen open.",
+    tryAgain: "Read again",
+    photoFailed: "The photo could not be shown. Read the page again.",
+    reviewTitle: "Check every line",
+    reviewIntro: "Compare each line with the photo. Fix what is wrong, leave out what does not belong, and tick the rest.",
+    confirming: "Saving balances…",
+    anotherPage: "Photograph the next page",
+    failures: {
+      reading_off: "Reading notebook photos is not switched on for this pharmacy yet. Your page is saved and can be read later.",
+      not_allowed: "Only the owner or a manager can read notebook pages.",
+      not_found: "This page was not found.",
+      closed: "This page is already confirmed or was removed.",
+      too_many_reads: "This page was read 3 times already. Take a clearer photo of it.",
+      daily_cap: "Your pharmacy has read 60 pages today. Continue tomorrow.",
+      photo_missing: "The photo of this page is missing. Take it again.",
+      reader_failed: "The page could not be read just now. Try again.",
+      unreadable: "No lines could be read on this photo. Take it again, flat and in good light.",
+      save_failed: "The lines could not be saved. Try again.",
+    },
+  },
+  am: {
+    reading: "ገጹ እየተነበበ ነው…",
+    readingHint: "እስከ አንድ ደቂቃ ሊወስድ ይችላል። ይህን ገጽ ክፍት ያድርጉት።",
+    tryAgain: "እንደገና አንብብ",
+    photoFailed: "ፎቶው ሊታይ አልቻለም። ገጹን እንደገና ያስነብቡ።",
+    reviewTitle: "እያንዳንዱን መስመር ያረጋግጡ",
+    reviewIntro: "እያንዳንዱን መስመር ከፎቶው ጋር ያወዳድሩ። የተሳሳተውን ያስተካክሉ፣ የማይገባውን ያውጡ፣ የቀረውን ምልክት ያድርጉ።",
+    confirming: "ዕዳዎቹ እየተመዘገቡ ነው…",
+    anotherPage: "ቀጣዩን ገጽ ፎቶ አንሳ",
+    failures: {
+      reading_off: "የደብተር ፎቶ ማንበብ ለዚህ ፋርማሲ ገና አልበራም። ገጹ ተቀምጧል፤ በኋላ ሊነበብ ይችላል።",
+      not_allowed: "የደብተር ገጽ ማስነበብ የሚችሉት ባለቤቱ ወይም ሥራ አስኪያጅ ብቻ ናቸው።",
+      not_found: "ይህ ገጽ አልተገኘም።",
+      closed: "ይህ ገጽ ቀድሞ ተረጋግጧል ወይም ተሰርዟል።",
+      too_many_reads: "ይህ ገጽ 3 ጊዜ ተነቧል። የበለጠ ግልጽ ፎቶ ያንሱ።",
+      daily_cap: "ፋርማሲዎ ዛሬ 60 ገጾች አስነብቧል። ነገ ይቀጥሉ።",
+      photo_missing: "የዚህ ገጽ ፎቶ አልተገኘም። እንደገና ያንሱ።",
+      reader_failed: "ገጹ አሁን ሊነበብ አልቻለም። እንደገና ይሞክሩ።",
+      unreadable: "በዚህ ፎቶ ላይ ምንም መስመር ሊነበብ አልቻለም። ጠፍጣፋ አድርገው በጥሩ ብርሃን እንደገና ያንሱ።",
+      save_failed: "መስመሮቹ ሊቀመጡ አልቻሉም። እንደገና ይሞክሩ።",
+    },
+  },
+  om: {
+    reading: "Fuulli dubbifamaa jira…",
+    readingHint: "Hanga daqiiqaa tokkoo fudhachuu danda'a. Fuula kana banaa godhaa.",
+    tryAgain: "Irra deebi'i dubbisi",
+    photoFailed: "Suuraan argisiifamuu hin dandeenye. Fuula irra deebi'aa dubbisaa.",
+    reviewTitle: "Sarara hunda mirkaneessaa",
+    reviewIntro: "Sarara tokkoon tokkoon suuraa wajjin wal bira qabaa. Kan dogoggore sirreessaa, kan hin barbaachifne baasaa, kan hafe mallattoo godhaa.",
+    confirming: "Liqiin galmaa'aa jira…",
+    anotherPage: "Fuula itti aanu suuraa kaasi",
+    failures: {
+      reading_off: "Suuraa galmee dubbisuun faarmaasii kanaaf ammallee hin banamne. Fuulli olkaa'ameera, booda dubbifamuu danda'a.",
+      not_allowed: "Fuula galmee kan dubbisiisuu danda'an abbaa qabeenyaa ykn hoggantoota qofa.",
+      not_found: "Fuulli kun hin argamne.",
+      closed: "Fuulli kun duraan mirkanaa'eera ykn haqameera.",
+      too_many_reads: "Fuulli kun yeroo 3 dubbifameera. Suuraa caalaa ifa ta'e kaasaa.",
+      daily_cap: "Faarmaasiin keessan har'a fuula 60 dubbisiiseera. Boru itti fufaa.",
+      photo_missing: "Suuraan fuula kanaa hin argamne. Irra deebi'aa kaasaa.",
+      reader_failed: "Fuulli amma dubbifamuu hin dandeenye. Irra deebi'aa yaalaa.",
+      unreadable: "Suuraa kana irratti sararri tokkollee hin dubbifamne. Diriirsaa ifa gaarii keessatti irra deebi'aa kaasaa.",
+      save_failed: "Sararoonni olkaa'amuu hin dandeenye. Irra deebi'aa yaalaa.",
+    },
+  },
+};
+
+export function readStrings(lang: string): ReadStrings {
+  return READ_STRINGS[lang === "am" || lang === "om" ? lang : "en"];
+}
+
+/** Whether pressing "read again" can help (as opposed to taking a new photo or waiting a day). */
+export function canRetryRead(reason: ReadFailure | "reading_off"): boolean {
+  return reason === "reader_failed" || reason === "save_failed";
+}

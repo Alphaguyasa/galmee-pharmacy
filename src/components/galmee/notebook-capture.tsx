@@ -36,6 +36,7 @@ export function NotebookCapture({
   tenantId,
   client,
   defaultKind = "customer_balances",
+  kinds = KINDS,
   onSent,
 }: {
   lang: string;
@@ -43,7 +44,9 @@ export function NotebookCapture({
   tenantId: string;
   client: ImportClient;
   defaultKind?: ImportKind;
-  onSent?: (draftId: string) => void;
+  /** Which page kinds to offer; with one kind the choice is not shown. */
+  kinds?: ImportKind[];
+  onSent?: (draftId: string, photoPath: string) => void;
 }) {
   const t = importStrings(lang);
   const [kind, setKind] = useState<ImportKind>(defaultKind);
@@ -80,7 +83,7 @@ export function NotebookCapture({
     if (r.ok) {
       URL.revokeObjectURL(keep);
       setPhase({ at: "sent" });
-      onSent?.(r.draftId);
+      onSent?.(r.draftId, r.path);
     } else {
       setPhase({ at: "error", reason: r.reason, blob, type, url: keep });
     }
@@ -102,21 +105,23 @@ export function NotebookCapture({
         <p className="text-muted-foreground">{t.intro}</p>
       </div>
 
-      <fieldset className="grid gap-2" disabled={busy}>
-        <legend className="mb-1 font-medium">{t.kindLabel}</legend>
-        {KINDS.map((k) => (
-          <label
-            key={k}
-            className={cn(
-              "flex min-h-12 cursor-pointer items-center gap-3 rounded-md border px-3",
-              kind === k && "border-primary bg-band",
-            )}
-          >
-            <input type="radio" name="notebook-kind" value={k} checked={kind === k} onChange={() => setKind(k)} className="size-5" />
-            <span>{t.kinds[k]}</span>
-          </label>
-        ))}
-      </fieldset>
+      {kinds.length > 1 ? (
+        <fieldset className="grid gap-2" disabled={busy}>
+          <legend className="mb-1 font-medium">{t.kindLabel}</legend>
+          {kinds.map((k) => (
+            <label
+              key={k}
+              className={cn(
+                "flex min-h-12 cursor-pointer items-center gap-3 rounded-md border px-3",
+                kind === k && "border-primary bg-band",
+              )}
+            >
+              <input type="radio" name="notebook-kind" value={k} checked={kind === k} onChange={() => setKind(k)} className="size-5" />
+              <span>{t.kinds[k]}</span>
+            </label>
+          ))}
+        </fieldset>
+      ) : null}
 
       <input
         ref={input}
