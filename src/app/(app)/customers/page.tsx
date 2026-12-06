@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
-import { HandCoins, Search, UserPlus } from "lucide-react";
+import { Camera, HandCoins, Search, UserPlus } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
@@ -11,7 +11,9 @@ import type { Locale } from "@/i18n/config";
 import { daysBetween } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { canImport } from "@/lib/galmee/notebook-import";
 import { CUSTOMER_PAGE_LIMIT, getCreditTotals, listCustomers } from "@/server/dal/customers";
+import { getSession } from "@/server/dal/session";
 
 const searchSchema = z.object({
   q: z.string().trim().max(80).optional().catch(undefined),
@@ -20,11 +22,12 @@ const searchSchema = z.object({
 
 export default async function CustomersPage({ searchParams }: { searchParams: Promise<Record<string, unknown>> }) {
   const { q, filter } = searchSchema.parse({ filter: "all", ...(await searchParams) });
-  const [rows, totals, t, locale] = await Promise.all([
+  const [rows, totals, t, locale, session] = await Promise.all([
     listCustomers({ q: q || undefined, owing: filter === "owing" }),
     getCreditTotals(),
     getTranslations("customers"),
     getLocale() as Promise<Locale>,
+    getSession(),
   ]);
   const nothingAtAll = rows.length === 0 && !q && filter === "all";
   const href = (next: "all" | "owing") => {
@@ -51,6 +54,13 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
         figure={formatBirr(totals.totalOwed, locale)}
         sub={t("owingCount", { count: totals.customersOwing })}
       />
+
+      {canImport(session.profile.role) ? (
+        <Link href="/customers/notebook" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full sm:w-fit")}>
+          <Camera className="size-5" aria-hidden />
+          {t("notebookLink")}
+        </Link>
+      ) : null}
 
       <form action="/customers" className="flex gap-2" role="search">
         {filter !== "all" ? <input type="hidden" name="filter" value={filter} /> : null}

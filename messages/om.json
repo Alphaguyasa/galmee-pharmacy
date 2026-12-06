@@ -234,7 +234,10 @@
     "noEntries": "Ammaaf seenaan liqii hin jiru.",
     "debt": "Gurgurtaa liqii",
     "repayment": "Kaffaltii",
-    "balanceAfter": "Hafe {amount}"
+    "balanceAfter": "Hafe {amount}",
+    "notebookLink": "Galmee keessan suuraa kaasaa",
+    "notebookTitle": "Galmee liqii keessanii galchaa",
+    "notebookIntro": "Fuula galmee eenyu hammam liqii akka qabu itti barreessitan hunda suuraa kaasaa. Liqiin tokkollee osoo hin dabalamin sarara hunda ni mirkaneessitu."
   },
   "sell": {
     "title": "Gurgurtaa",

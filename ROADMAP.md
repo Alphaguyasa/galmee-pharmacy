@@ -87,7 +87,9 @@
 - [x] Receipts that cannot be forged, part 3: public `/verify` page that checks a scanned code on the phone (am/om/en): real, changed or fake, key withdrawn, unknown business; only the key id is looked up, and keys saved on the phone allow offline checks
 - [x] Weekly buy list: one printable page (A4 or 80 mm roll) for the wholesaler trip: the week's walk-outs ranked by asks, fast sellers that will not last another week, and stock expiring within 90 days, with a blank to write the quantity
 - [x] Holidays ahead: the next feasts on the home screen (Ethiopian dates, moon note for Eid), and for the nearest one a "getting ready" card with the medicines that sold most around the same feast last year (owners and managers; says so plainly when last year has no records)
-- [ ] Holiday checklist on Telegram three weeks before each feast (message builder done; the daily sender comes next)
+- [x] Holiday checklist on Telegram three weeks before each feast: owners get last year's top medicines around the same feast, in their language, every morning a feast is exactly three weeks away
+- [ ] Credit notebook by camera: photograph each page, the lines are read on the server, the owner checks every line beside the photo and confirms the opening balances (screen, reading and confirm built; reading switches on once the reading key is set for the deployment)
+- [ ] Pages waiting: list of photographed pages not yet confirmed, to read again or remove
 
 ## M-buying: ordering from suppliers, end to end
 

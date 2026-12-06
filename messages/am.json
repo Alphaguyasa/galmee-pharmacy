@@ -234,7 +234,10 @@
     "noEntries": "እስካሁን የዱቤ ታሪክ የለም።",
     "debt": "የዱቤ ሽያጭ",
     "repayment": "ክፍያ",
-    "balanceAfter": "ቀሪ {amount}"
+    "balanceAfter": "ቀሪ {amount}",
+    "notebookLink": "ደብተርዎን ፎቶ ያንሱ",
+    "notebookTitle": "የዱቤ ደብተርዎን ያስገቡ",
+    "notebookIntro": "ማን ምን ያህል ዕዳ እንዳለበት የሚጽፉበትን ደብተር እያንዳንዱን ገጽ ፎቶ ያንሱ። ማንኛውም ዕዳ ከመጨመሩ በፊት እያንዳንዱን መስመር ያረጋግጣሉ።"
   },
   "sell": {
     "title": "ሽያጭ",

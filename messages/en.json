@@ -234,7 +234,10 @@
     "noEntries": "No credit history yet.",
     "debt": "Credit sale",
     "repayment": "Payment",
-    "balanceAfter": "Balance {amount}"
+    "balanceAfter": "Balance {amount}",
+    "notebookLink": "Photograph your notebook",
+    "notebookTitle": "Bring in your credit notebook",
+    "notebookIntro": "Photograph each page of the notebook where you write who owes what. You check every line before any balance is added."
   },
   "sell": {
     "title": "Sell",
