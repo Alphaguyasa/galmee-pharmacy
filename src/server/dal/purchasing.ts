@@ -2,6 +2,7 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "./session";
 import type { ImportItem } from "@/lib/item-import";
+import type { HistoryOrder } from "@/lib/supplier-history";
 import {
   orderTotals,
   sortOrders,
@@ -268,15 +269,25 @@ async function supplierNames(ids: string[]): Promise<Map<string, string>> {
   return new Map(data.map((s) => [s.id, s.name]));
 }
 
-/** The 100 latest orders with their money totals; waiting orders first. */
-export async function listPurchaseOrders(): Promise<OrderSummaryDTO[]> {
-  await getSession();
+type OrderRow = {
+  id: string;
+  supplier_id: string;
+  status: string;
+  expected_date: string | null;
+  created_at: string;
+  received_at: string | null;
+};
+
+/** Orders (newest first, at most `limit`) with their money totals, optionally for one supplier. */
+async function loadOrders(limit: number, supplierId?: string): Promise<{ order: OrderRow; totals: OrderTotals }[]> {
   const supabase = await createClient();
-  const { data: orders, error } = await supabase
+  let query = supabase
     .from("ph_purchase_orders")
     .select("id, supplier_id, status, expected_date, created_at, received_at")
     .order("created_at", { ascending: false })
-    .limit(100);
+    .limit(limit);
+  if (supplierId) query = query.eq("supplier_id", supplierId);
+  const { data: orders, error } = await query;
   if (error) throw new Error("orders_failed");
   if (orders.length === 0) return [];
 
@@ -287,7 +298,7 @@ export async function listPurchaseOrders(): Promise<OrderSummaryDTO[]> {
       "po_id",
       orders.map((o) => o.id),
     )
-    .limit(20000);
+    .limit(50000);
   if (linesError) throw new Error("order_lines_failed");
 
   const byOrder = new Map<string, OrderLineFigures[]>();
@@ -296,19 +307,42 @@ export async function listPurchaseOrders(): Promise<OrderSummaryDTO[]> {
     list.push({ qty: Number(line.qty), receivedQty: Number(line.received_qty), unitCost: Number(line.unit_cost) });
     byOrder.set(line.po_id, list);
   }
-  const names = await supplierNames([...new Set(orders.map((o) => o.supplier_id))]);
+  return orders.map((o) => ({ order: o, totals: orderTotals(byOrder.get(o.id) ?? []) }));
+}
+
+/** The 100 latest orders with their money totals; waiting orders first. */
+export async function listPurchaseOrders(): Promise<OrderSummaryDTO[]> {
+  await getSession();
+  const rows = await loadOrders(100);
+  if (rows.length === 0) return [];
+  const names = await supplierNames([...new Set(rows.map((r) => r.order.supplier_id))]);
 
   return sortOrders(
-    orders.map((o) => ({
+    rows.map(({ order: o, totals }) => ({
       id: o.id,
       supplierName: names.get(o.supplier_id) ?? "",
       status: o.status as OrderStatus,
       expectedDate: o.expected_date,
       createdAt: o.created_at,
       receivedAt: o.received_at,
-      totals: orderTotals(byOrder.get(o.id) ?? []),
+      totals,
     })),
   );
+}
+
+/** Orders for the supplier history (the 1000 latest, or one supplier's 300 latest), newest first. */
+export async function listHistoryOrders(supplierId?: string): Promise<HistoryOrder[]> {
+  await getSession();
+  const rows = await loadOrders(supplierId ? 300 : 1000, supplierId);
+  return rows.map(({ order: o, totals }) => ({
+    id: o.id,
+    supplierId: o.supplier_id,
+    status: o.status as OrderStatus,
+    expectedDate: o.expected_date,
+    createdAt: o.created_at,
+    receivedAt: o.received_at,
+    totals,
+  }));
 }
 
 /** One order with its lines, or null when it does not exist in this business. */
