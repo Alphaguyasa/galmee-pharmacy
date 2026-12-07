@@ -96,7 +96,7 @@
 - [x] Start a supplier order from the weekly buy list: walk-outs and fast sellers become draft lines with suggested quantities (two weeks of sales or the reorder level, minus the shelf), each quantity editable before the order is placed
 - [x] Suppliers screen: phone numbers (tap to call), notes, edit, and hide suppliers no longer used (they stay on old orders)
 - [x] Send an order to the supplier as a message: on the order page, the order as text in the language the supplier reads (am/om/en), with copy, SMS to the saved mobile number and Telegram share; a part-delivered order lists only what is still to come
-- [ ] Supplier history: what was ordered, what arrived late or short, and money spent per supplier this month
+- [x] Supplier history: what was ordered, what arrived late or short, and money spent per supplier this month (suppliers screen, and a page per supplier with its orders)
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 

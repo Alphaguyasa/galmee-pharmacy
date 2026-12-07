@@ -723,5 +723,23 @@
     "errorForbidden": "Dhiyeessitoota jijjiiruu kan danda’u abbaa qabeenyaa ykn hoogganaa qofa.",
     "errorNotFound": "Dhiyeessaan kun hin jiru. Fuula irra deebi’ii fe’i.",
     "errorGeneric": "Olkaa'uun hin danda'amne. Walqunnamtii keessan mirkaneessaa irra deebi'aa yaalaa."
+  },
+  "supplierHistory": {
+    "back": "Dhiyeessitoota",
+    "heading": "Dhiyeessitoonni akkamitti geessu",
+    "thisMonth": "ji'a kana",
+    "rowOrders": "ajajawwan {count}",
+    "rowLate": "{count} turan",
+    "rowShort": "{count} hir'atan",
+    "spentThisMonth": "Ji'a kana kan bahe",
+    "orders": "Ajajawwan",
+    "open": "{count} ammallee eegamu",
+    "late": "Kan turan",
+    "short": "Kan hir'atan",
+    "explain": "Kan ture: guyyaa eegamee booda kan ga'e, ykn guyyaan darbee ammallee kan eegamu. Kan hir'ate: gariin ga'ee kan hafe hin dhufne. Ji'a kana kan bahe: ajajawwan ji'a Itoophiyaa kana guutummaatti ga'an.",
+    "empty": "Dhiyeessaa kana irraa ammallee ajajni hin jiru.",
+    "arrivedLate": "Turee ga'e",
+    "overdue": "Guyyaan darbe, ammallee eegama",
+    "shortBadge": "Hir'ate: {value} hin dhufne"
   }
 }

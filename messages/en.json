@@ -723,5 +723,23 @@
     "errorForbidden": "Only the owner or a manager can change suppliers.",
     "errorNotFound": "This supplier no longer exists. Reload the page.",
     "errorGeneric": "Could not save. Check your connection and try again."
+  },
+  "supplierHistory": {
+    "back": "Suppliers",
+    "heading": "How suppliers deliver",
+    "thisMonth": "this month",
+    "rowOrders": "{count, plural, one {# order} other {# orders}}",
+    "rowLate": "{count} late",
+    "rowShort": "{count} short",
+    "spentThisMonth": "Spent this month",
+    "orders": "Orders",
+    "open": "{count} still waiting",
+    "late": "Late",
+    "short": "Short",
+    "explain": "Late: arrived after the expected day, or the expected day has passed and it is still waiting. Short: part arrived and the rest is missing. Spent this month: orders received in full this Ethiopian month.",
+    "empty": "No orders from this supplier yet.",
+    "arrivedLate": "Arrived late",
+    "overdue": "Overdue, still waiting",
+    "shortBadge": "Short: {value} missing"
   }
 }
