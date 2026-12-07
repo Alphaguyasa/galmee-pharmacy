@@ -90,6 +90,8 @@
 - [x] Holiday checklist on Telegram three weeks before each feast: owners get last year's top medicines around the same feast, in their language, every morning a feast is exactly three weeks away
 - [ ] Credit notebook by camera: photograph each page, the lines are read on the server, the owner checks every line beside the photo and confirms the opening balances (screen, reading and confirm built; reading switches on once the reading key is set for the deployment)
 - [x] Pages waiting: photographed credit pages not yet confirmed (Ethiopian date), to read, check the lines of, or remove (the photo is deleted too)
+- [x] Dose stickers, part 1: the instruction sentence built from structured fields (how much, unit, times a day, food, days) with fixed am/om/en wording, never typed at the counter, and a 58 mm sticker (pharmacy, big instruction, patient, medicine, note, Ethiopian date) that prints alone like a receipt
+- [ ] Dose stickers, part 2: after a sale, a Label button under each medicine opens a sheet (patient, one-tap common regimens, the five fields, note, language) that saves and prints the sticker; reprint and edit from the sale; owners and managers keep the list of common regimens
 
 ## M-buying: ordering from suppliers, end to end
 
