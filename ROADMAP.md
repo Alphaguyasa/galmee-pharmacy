@@ -100,6 +100,11 @@
 - [x] Send an order to the supplier as a message: on the order page, the order as text in the language the supplier reads (am/om/en), with copy, SMS to the saved mobile number and Telegram share; a part-delivered order lists only what is still to come
 - [x] Supplier history: what was ordered, what arrived late or short, and money spent per supplier this month (suppliers screen, and a page per supplier with its orders)
 
+## M-counter: less arithmetic at the till
+
+- [x] Course calculator on each sale line: each time, times a day and days give the quantity to sell (half tablets allowed); medicines sold by the strip or pack round up to whole strips and show the tablets left over; capped at the stock on hand
+- [ ] Shelf price labels from the receipt printer: pick medicines (or all with a price) and print small labels with name, unit and price on the 58/80 mm roll
+
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 
 - [x] `docs/DESIGN.md` written per the frontend guidelines (palette, type with Ethiopic support, layout wireframes, reviewed against generic defaults)

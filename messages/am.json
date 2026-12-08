@@ -293,7 +293,27 @@
     "queuedSale": "ሽያጭ፣ {count} ዕቃ",
     "queuedCreditSale": "የዱቤ ሽያጭ፣ {count} ዕቃ",
     "queueRefused": "ሰርቨሩ ይህን ሽያጭ አልተቀበለውም።",
-    "offlineSearch": "ኔትወርክ የለም፦ በዚህ ስልክ {time} ላይ የተቀመጠውን ዝርዝር እየፈለገ ነው። ክምችቱ ተቀይሮ ሊሆን ይችላል።"
+    "offlineSearch": "ኔትወርክ የለም፦ በዚህ ስልክ {time} ላይ የተቀመጠውን ዝርዝር እየፈለገ ነው። ክምችቱ ተቀይሮ ሊሆን ይችላል።",
+    "course": {
+      "open": "ለሙሉ ሕክምናው አስላ",
+      "close": "ዝጋ",
+      "perDose": "በአንድ ጊዜ ({unit})",
+      "perDoseHint": "ግማሽ ለማለት 0.5 ይጻፉ",
+      "times": "በቀን ስንት ጊዜ",
+      "days": "ስንት ቀን",
+      "packSize_strip": "በአንድ ስትሪፕ ውስጥ ስንት ኪኒን",
+      "packSize_pack": "በአንድ ፓኬት ውስጥ ስንት ኪኒን",
+      "formula": "{perDose} × {times} × {days} = {doses}",
+      "sellSingle": "{qty} {unit} ይሽጡ",
+      "sellPacks": "{qty} {unit} ይሽጡ፤ {spare, plural, =0 {ምንም አይተርፍም} other {# ኪኒን ይተርፋል}}",
+      "short": "በክምችት ያለው {qty} ብቻ ነው፤ ብዛቱ እዚያ ይቆማል።",
+      "use": "ይህን ብዛት ተጠቀም",
+      "used": "ብዛቱ {qty} ሆኗል።",
+      "errorperDose": "በአንድ ጊዜ፡ ከ0 በላይ እስከ 20።",
+      "errortimes": "በቀን ከ1 እስከ 6 ጊዜ።",
+      "errordays": "ከ1 እስከ 90 ቀን።",
+      "errorpackSize": "በአንድ ስትሪፕ ወይም ፓኬት ውስጥ ያሉ ኪኒኖች፡ ከ1 እስከ 1000 ሙሉ ቁጥር።"
+    }
   },
   "reports": {
     "title": "የዕለት መዝጊያ",

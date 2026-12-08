@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { BarcodeScanner } from "./barcode-scanner";
+import { CourseCalculator } from "./course-calculator";
 import { WalkoutButton } from "@/components/walkouts/walkout-button";
 import type { Locale } from "@/i18n/config";
 import { formatBirr, formatQty, itemName } from "@/lib/format";
@@ -409,6 +410,14 @@ export function SellForm({
                       <Trash2 className="size-5" aria-hidden />
                     </Button>
                   </div>
+                  <CourseCalculator
+                    unit={line.item.unit}
+                    unitLabel={unitLabel(line.item.unit)}
+                    tabletLabel={unitLabel("tablet")}
+                    qtyOnHand={line.item.qtyOnHand}
+                    disabled={locked}
+                    onUse={(qty) => setQty(line.item.itemId, qty)}
+                  />
                 </li>
               );
             })}

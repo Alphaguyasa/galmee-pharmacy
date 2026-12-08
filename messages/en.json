@@ -293,7 +293,27 @@
     "queuedSale": "Sale, {count, plural, one {# item} other {# items}}",
     "queuedCreditSale": "Credit sale, {count, plural, one {# item} other {# items}}",
     "queueRefused": "The server did not accept this sale.",
-    "offlineSearch": "No network: searching the list saved on this phone at {time}. Stock may have changed."
+    "offlineSearch": "No network: searching the list saved on this phone at {time}. Stock may have changed.",
+    "course": {
+      "open": "Work out the course",
+      "close": "Close",
+      "perDose": "Each time ({unit})",
+      "perDoseHint": "Half: type 0.5",
+      "times": "Times a day",
+      "days": "Days",
+      "packSize_strip": "Tablets in one strip",
+      "packSize_pack": "Tablets in one pack",
+      "formula": "{perDose} × {times} × {days} = {doses}",
+      "sellSingle": "Sell {qty} {unit}",
+      "sellPacks": "Sell {qty} {unit}, {spare, plural, =0 {nothing left over} one {# tablet left over} other {# tablets left over}}",
+      "short": "Only {qty} in stock: the quantity will stop there.",
+      "use": "Use this quantity",
+      "used": "Quantity set to {qty}.",
+      "errorperDose": "Each time: more than 0 and at most 20.",
+      "errortimes": "1 to 6 times a day.",
+      "errordays": "1 to 90 days.",
+      "errorpackSize": "Tablets in one strip or pack: a whole number from 1 to 1000."
+    }
   },
   "reports": {
     "title": "Daily closing",

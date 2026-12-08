@@ -293,7 +293,27 @@
     "queuedSale": "Gurgurtaa, meeshaa {count}",
     "queuedCreditSale": "Gurgurtaa liqii, meeshaa {count}",
     "queueRefused": "Sarvarichi gurgurtaa kana hin fudhanne.",
-    "offlineSearch": "Neetworkiin hin jiru: tarree bilbila kana irratti sa'aatii {time} olkaa'ame barbaadaa jira. Kuusaan jijjiiramee ta'uu danda'a."
+    "offlineSearch": "Neetworkiin hin jiru: tarree bilbila kana irratti sa'aatii {time} olkaa'ame barbaadaa jira. Kuusaan jijjiiramee ta'uu danda'a.",
+    "course": {
+      "open": "Yaalii guutuu herregi",
+      "close": "Cufi",
+      "perDose": "Al tokkotti ({unit})",
+      "perDoseHint": "Walakkaaf 0.5 barreessi",
+      "times": "Guyyaatti si'a meeqa",
+      "days": "Guyyoota meeqa",
+      "packSize_strip": "Istiriippii tokko keessa kiniinii meeqa",
+      "packSize_pack": "Paakii tokko keessa kiniinii meeqa",
+      "formula": "{perDose} × {times} × {days} = {doses}",
+      "sellSingle": "{qty} {unit} gurguri",
+      "sellPacks": "{qty} {unit} gurguri; {spare, plural, =0 {homtuu hin hafu} other {kiniiniin # ni hafa}}",
+      "short": "Kuusaa keessa {qty} qofatu jira; baay'inni achitti dhaabata.",
+      "use": "Baay'ina kana fayyadami",
+      "used": "Baay'inni {qty} ta'eera.",
+      "errorperDose": "Al tokkotti: 0 ol, hanga 20.",
+      "errortimes": "Guyyaatti si'a 1 hanga 6.",
+      "errordays": "Guyyaa 1 hanga 90.",
+      "errorpackSize": "Kiniinii istiriippii ykn paakii tokko keessa: lakkoofsa guutuu 1 hanga 1000."
+    }
   },
   "reports": {
     "title": "Cufiinsa guyyaa",
