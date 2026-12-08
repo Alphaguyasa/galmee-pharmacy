@@ -121,7 +121,8 @@
     "walkouts": "Asked, not in stock",
     "buyList": "Buy list",
     "orders": "Orders",
-    "suppliers": "Suppliers"
+    "suppliers": "Suppliers",
+    "shelfLabels": "Shelf labels"
   },
   "receive": {
     "title": "Receive stock",
@@ -761,5 +762,26 @@
     "arrivedLate": "Arrived late",
     "overdue": "Overdue, still waiting",
     "shortBadge": "Short: {value} missing"
+  },
+  "shelfLabels": {
+    "title": "Shelf price labels",
+    "back": "Back to stock",
+    "intro": "Pick medicines and print small price labels on the receipt roll. Prices are the ones the till sells at today.",
+    "paperLabel": "Roll width",
+    "paper58": "58 mm roll",
+    "paper80": "80 mm roll",
+    "langLabel": "Language on the labels",
+    "search": "Find a medicine",
+    "searchPlaceholder": "Name or code",
+    "pickShown": "Pick all shown",
+    "clear": "Clear",
+    "picked": "{count, plural, =0 {No labels picked} one {# label picked} other {# labels picked}}",
+    "unpriced": "{count, plural, one {# medicine has no price and gets no label.} other {# medicines have no price and get no label.}}",
+    "empty": "No medicines with a price yet. Set prices on the stock screen first.",
+    "noMatch": "Nothing found.",
+    "preview": "Labels to print",
+    "previewEmpty": "Pick medicines above to see their labels here.",
+    "print": "Print labels",
+    "error": "Could not load the medicines. Check your connection and try again."
   }
 }

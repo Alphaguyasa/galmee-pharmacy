@@ -211,3 +211,10 @@
     padding: 2mm;
   }
 }
+
+/* Shelf labels: never cut a label across two print pages. */
+@media print {
+  .galmee-shelf-labels .shelf-label {
+    break-inside: avoid;
+  }
+}

@@ -121,7 +121,8 @@
     "walkouts": "Gaafatame, hin jiru",
     "buyList": "Tarree bittaa",
     "orders": "Ajajawwan",
-    "suppliers": "Dhiyeessitoota"
+    "suppliers": "Dhiyeessitoota",
+    "shelfLabels": "Mallattoo gatii"
   },
   "receive": {
     "title": "Meeshaa fudhachuu",
@@ -761,5 +762,26 @@
     "arrivedLate": "Turee ga'e",
     "overdue": "Guyyaan darbe, ammallee eegama",
     "shortBadge": "Hir'ate: {value} hin dhufne"
+  },
+  "shelfLabels": {
+    "title": "Mallattoo gatii shelfii",
+    "back": "Gara kuusaatti deebi'i",
+    "intro": "Qorichoota filadhuu waraqaa nagahee irratti mallattoo gatii xixiqqaa maxxansi. Gatiin isaa kan har'a ittiin gurguramu dha.",
+    "paperLabel": "Bal'ina waraqaa",
+    "paper58": "Waraqaa 58 mm",
+    "paper80": "Waraqaa 80 mm",
+    "langLabel": "Afaan mallattoo irratti",
+    "search": "Qoricha barbaadi",
+    "searchPlaceholder": "Maqaa yookaan koodii",
+    "pickShown": "Kan mul'atan hunda filadhu",
+    "clear": "Qulqulleessi",
+    "picked": "{count, plural, =0 {Mallattoon hin filatamne} one {Mallattoo # filatame} other {Mallattoo # filataman}}",
+    "unpriced": "{count, plural, one {Qorichi # gatii hin qabu, mallattoo hin argatu.} other {Qorichoonni # gatii hin qaban, mallattoo hin argatan.}}",
+    "empty": "Qorichi gatii qabu ammaaf hin jiru. Dura fuula kuusaa irratti gatii galchi.",
+    "noMatch": "Homtuu hin argamne.",
+    "preview": "Mallattoo maxxanfaman",
+    "previewEmpty": "Mallattoo isaanii asitti arguuf olitti qorichoota filadhu.",
+    "print": "Mallattoo maxxansi",
+    "error": "Qorichoota fe'uun hin danda'amne. Walqunnamtii mirkaneessiitii irra deebi'ii yaali."
   }
 }

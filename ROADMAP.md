@@ -103,7 +103,7 @@
 ## M-counter: less arithmetic at the till
 
 - [x] Course calculator on each sale line: each time, times a day and days give the quantity to sell (half tablets allowed); medicines sold by the strip or pack round up to whole strips and show the tablets left over; capped at the stock on hand
-- [ ] Shelf price labels from the receipt printer: pick medicines (or all with a price) and print small labels with name, unit and price on the 58/80 mm roll
+- [x] Shelf price labels from the receipt printer: pick medicines (or all shown by a search) and print labels with name (English name under a local one), price per unit and code on the 58 or 80 mm roll, in the language chosen for the labels; medicines without a price are left out and counted
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 
