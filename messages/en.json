@@ -783,5 +783,43 @@
     "previewEmpty": "Pick medicines above to see their labels here.",
     "print": "Print labels",
     "error": "Could not load the medicines. Check your connection and try again."
+  },
+  "doseLabel": {
+    "sectionTitle": "Dose labels",
+    "none": "No label yet",
+    "add": "Label",
+    "edit": "Edit label",
+    "print": "Print label",
+    "title": "Dose label",
+    "back": "Back to the receipt",
+    "regimens": "Common regimens",
+    "patient": "Patient",
+    "qty": "How much each time",
+    "qtyHint": "Half: type 0.5",
+    "unit": "Unit",
+    "times": "Times a day",
+    "food": "Food",
+    "foodAny": "Any time",
+    "days": "Days",
+    "daysHint": "Leave empty for a medicine taken with no end date.",
+    "note": "Note (optional)",
+    "noteHint": "Printed as typed, under the instruction. Up to 120 characters.",
+    "lang": "Language on the label",
+    "preview": "The label",
+    "save": "Save and print",
+    "saving": "Saving…",
+    "saved": "Label saved.",
+    "errors": {
+      "patient": "Write the patient's name (up to 60 characters).",
+      "qty": "How much each time: more than 0 and at most 20.",
+      "unit": "Choose a unit.",
+      "times": "Choose 1 to 6 times a day.",
+      "food": "Choose when to take it.",
+      "days": "Days: a whole number from 1 to 90, or leave it empty.",
+      "note": "The note can have up to 120 characters.",
+      "lang": "Choose a language.",
+      "notFound": "This sale line was not found.",
+      "generic": "The label was not saved. Check your connection and try again."
+    }
   }
 }

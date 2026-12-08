@@ -783,5 +783,43 @@
     "previewEmpty": "Mallattoo isaanii asitti arguuf olitti qorichoota filadhu.",
     "print": "Mallattoo maxxansi",
     "error": "Qorichoota fe'uun hin danda'amne. Walqunnamtii mirkaneessiitii irra deebi'ii yaali."
+  },
+  "doseLabel": {
+    "sectionTitle": "Mallattoo itti fayyadama qorichaa",
+    "none": "Mallattoon hin jiru",
+    "add": "Mallattoo",
+    "edit": "Mallattoo sirreessi",
+    "print": "Mallattoo maxxansi",
+    "title": "Mallattoo itti fayyadamaa",
+    "back": "Gara nagaheetti deebi'i",
+    "regimens": "Akkaataa beekamoo",
+    "patient": "Dhukkubsataa",
+    "qty": "Al tokkotti hammam",
+    "qtyHint": "Walakkaaf 0.5 barreessi",
+    "unit": "Safartuu",
+    "times": "Guyyaatti si'a meeqa",
+    "food": "Nyaata ilaalchisee",
+    "foodAny": "Yeroo kamiyyuu",
+    "days": "Guyyoota",
+    "daysHint": "Qoricha xumura malee fudhatamuuf duwwaa dhiisi.",
+    "note": "Yaadannoo (filannoo)",
+    "noteHint": "Akkuma barreeffametti qajeelfama jalatti maxxanfama. Hanga qubee 120.",
+    "lang": "Afaan mallattoo irratti",
+    "preview": "Mallattoo",
+    "save": "Olkaa'iitii maxxansi",
+    "saving": "Olkaa'aa jira…",
+    "saved": "Mallattoon olkaa'ameera.",
+    "errors": {
+      "patient": "Maqaa dhukkubsataa barreessi (hanga qubee 60).",
+      "qty": "Al tokkotti: 0 ol, hanga 20.",
+      "unit": "Safartuu filadhu.",
+      "times": "Guyyaatti si'a 1 hanga 6 filadhu.",
+      "food": "Yeroo itti fudhatamu filadhu.",
+      "days": "Guyyoota: lakkoofsa guutuu 1 hanga 90, yookaan duwwaa dhiisi.",
+      "note": "Yaadannoon hanga qubee 120 qabaachuu danda'a.",
+      "lang": "Afaan filadhu.",
+      "notFound": "Sarariin gurgurtaa kun hin argamne.",
+      "generic": "Mallattoon hin olkaa'amne. Walqunnamtii mirkaneessiitii irra deebi'ii yaali."
+    }
   }
 }

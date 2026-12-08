@@ -1,12 +1,18 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
+import { DoseLabel } from "@/components/galmee/dose-label";
 import { Receipt } from "@/components/galmee/receipt";
 import { PrintReceiptButton } from "@/components/galmee/print-receipt-button";
 import { buttonVariants } from "@/components/ui/button";
 import { TelegramReceipt } from "@/components/receipts/telegram-receipt";
+import type { Locale } from "@/i18n/config";
+import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { formatQty, itemName } from "@/lib/format";
+import { doseSentence } from "@/lib/galmee/dose-label";
 import { cn } from "@/lib/utils";
+import { listSaleDoseLabels } from "@/server/dal/dose-labels";
 import { TELEGRAM_SEND_LIMIT } from "@/server/dal/receipts";
 import { saleReceiptView } from "@/server/sale-receipt-view";
 
@@ -24,7 +30,13 @@ export default async function SaleReceiptPage({
   if (!parsed.success) notFound();
   const width = (await searchParams).w === "80" ? 80 : 58;
 
-  const [view, t] = await Promise.all([saleReceiptView(parsed.data), getTranslations("receipt")]);
+  const [view, labels, t, tLabel, locale] = await Promise.all([
+    saleReceiptView(parsed.data),
+    listSaleDoseLabels(parsed.data),
+    getTranslations("receipt"),
+    getTranslations("doseLabel"),
+    getLocale() as Promise<Locale>,
+  ]);
   if (!view) notFound();
   const { sale, data, role } = view;
 
@@ -59,6 +71,57 @@ export default async function SaleReceiptPage({
           {t("newSale")}
         </Link>
       </div>
+
+      <section aria-labelledby="dose-labels" className="grid gap-3">
+        <h2 id="dose-labels" className="text-lg font-bold">
+          {tLabel("sectionTitle")}
+        </h2>
+        <ul className="grid gap-4">
+          {sale.lines.map((line) => {
+            const saved = labels.get(line.lineId);
+            const name = itemName(line.names, locale);
+            const labelId = `dose-${line.lineId}`;
+            return (
+              <li key={line.lineId} className="grid gap-2 border-b pb-4 last:border-b-0">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="font-semibold break-words">{name}</span>
+                  <span className="num shrink-0 text-sm text-muted-foreground">× {formatQty(line.qty)}</span>
+                </div>
+                {saved ? (
+                  <>
+                    <p className="text-sm" lang={saved.lang}>
+                      {doseSentence(saved, saved.lang)}
+                    </p>
+                    <DoseLabel
+                      id={labelId}
+                      className="sr-only print:not-sr-only"
+                      data={{
+                        ...saved,
+                        tenantName: data.tenant.name,
+                        drug: itemName(line.names, saved.lang),
+                        ethDate: formatEthiopianDate(sale.createdAt, saved.lang),
+                      }}
+                    />
+                    <div className="grid grid-cols-2 gap-2">
+                      <PrintReceiptButton targetId={labelId} label={tLabel("print")} />
+                      <Link href={`/sales/${sale.saleId}/label/${line.lineId}`} className={cn(buttonVariants({ variant: "ghost" }))}>
+                        {tLabel("edit")}
+                      </Link>
+                    </div>
+                  </>
+                ) : (
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-sm text-muted-foreground">{tLabel("none")}</span>
+                    <Link href={`/sales/${sale.saleId}/label/${line.lineId}`} className={cn(buttonVariants({ variant: "outline" }))}>
+                      {tLabel("add")}
+                    </Link>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       {sale.receiptNo && sale.customerId && sale.customerName ? (
         <TelegramReceipt
