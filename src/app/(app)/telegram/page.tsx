@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { TeamTelegram } from "@/components/telegram/team-telegram";
 import { TelegramConnect } from "@/components/telegram/telegram-connect";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
@@ -24,6 +25,17 @@ export default async function TelegramPage() {
       <TelegramConnect
         links={overview.mine.map((l) => ({ id: l.id, since: formatEthiopianDate(new Date(l.createdAt), locale) }))}
       />
+      {overview.team !== null ? (
+        <TeamTelegram
+          team={overview.team.map((m) => ({
+            userId: m.userId,
+            name: m.name,
+            role: m.role,
+            inactive: m.inactive,
+            links: m.links.map((l) => ({ id: l.id, kind: l.kind, since: formatEthiopianDate(new Date(l.createdAt), locale) })),
+          }))}
+        />
+      ) : null}
       {overview.customersOnTelegram !== null ? (
         <p className="text-sm text-muted-foreground">{t("customersCount", { count: overview.customersOnTelegram })}</p>
       ) : null}

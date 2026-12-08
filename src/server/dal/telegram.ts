@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { groupTeamLinks, type TeamMember } from "@/lib/galmee/team-telegram";
 import { getSession } from "./session";
 
 export type TelegramLinkDTO = { id: string; kind: "owner" | "staff"; lang: string; createdAt: string };
@@ -9,6 +10,8 @@ export type TelegramOverviewDTO = {
   mine: TelegramLinkDTO[];
   /** Customers who get receipts on Telegram; owners and managers only, null for staff. */
   customersOnTelegram: number | null;
+  /** Everyone else's staff and owner connections, per person; owners and managers only, null for staff. */
+  team: TeamMember[] | null;
 };
 
 /** Owners and managers connect as "owner" (evening summary, /today, /owed); staff as "staff". */
@@ -20,7 +23,7 @@ export async function getTelegramOverview(): Promise<TelegramOverviewDTO> {
   const session = await getSession();
   const supabase = await createClient();
   const canSeeAll = session.profile.role === "owner" || session.profile.role === "manager";
-  const [mine, customers] = await Promise.all([
+  const [mine, customers, teamLinks, profiles] = await Promise.all([
     supabase
       .from("bot_links")
       .select("id, kind, lang, created_at")
@@ -31,11 +34,28 @@ export async function getTelegramOverview(): Promise<TelegramOverviewDTO> {
     canSeeAll
       ? supabase.from("bot_links").select("id", { count: "exact", head: true }).eq("kind", "customer").eq("active", true)
       : null,
+    canSeeAll
+      ? supabase
+          .from("bot_links")
+          .select("id, user_id, kind, lang, created_at")
+          .eq("active", true)
+          .in("kind", ["owner", "staff"])
+          .neq("user_id", session.userId)
+      : null,
+    canSeeAll ? supabase.from("profiles").select("user_id, full_name, role, active") : null,
   ]);
   if (mine.error) throw new Error("telegram_links_failed");
   return {
     mine: mine.data.map((l) => ({ id: l.id, kind: l.kind === "owner" ? "owner" : "staff", lang: l.lang, createdAt: l.created_at })),
     customersOnTelegram: customers && !customers.error ? (customers.count ?? 0) : null,
+    team:
+      teamLinks && profiles && !teamLinks.error && !profiles.error
+        ? groupTeamLinks(
+            teamLinks.data.map((l) => ({ id: l.id, userId: l.user_id, kind: l.kind, lang: l.lang, createdAt: l.created_at })),
+            profiles.data.map((p) => ({ userId: p.user_id, name: p.full_name ?? "", role: String(p.role), active: p.active })),
+            session.userId,
+          )
+        : null,
   };
 }
 

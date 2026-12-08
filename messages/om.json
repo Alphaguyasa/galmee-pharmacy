@@ -641,7 +641,15 @@
       "not_ready": "Telegiraamiin Galmeef ammaaf hin qophoofne.",
       "generic": "Rakkoon uumame. Irra deebi'ii yaali.",
       "offline": "Walqunnamtiin hin jiru. Yeroo interneetiin jiru irra deebi'ii yaali."
-    }
+    },
+    "teamTitle": "Gareen kee Telegram irratti",
+    "teamIntro": "Bilbilota namoota biroo faarmaasii keessaa kanneen bootii irraa ergaa argatan. Bilbila ergaa argachuu hin qabne kamiyyuu addaan kuti, fakkeenyaaf namni tokko yeroo hojii gadhiisu.",
+    "teamEmpty": "Namni biraa Telegram ammaaf hin walqabsiisne.",
+    "formerMember": "Hojjetaa duraanii",
+    "left": "Asitti hin hojjetu",
+    "asOwner": "Gabaasa galgalaa argata",
+    "asStaff": "/stock qofa gaafata",
+    "disconnectFor": "Bilbila {name} kan {date} walqabate addaan kuti"
   },
   "orders": {
     "title": "Ajaja dhiyeessitootaaf",

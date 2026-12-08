@@ -641,7 +641,15 @@
       "not_ready": "Telegram is not set up for Galmee yet.",
       "generic": "Something went wrong. Try again.",
       "offline": "No connection. Try again when you are online."
-    }
+    },
+    "teamTitle": "Your team on Telegram",
+    "teamIntro": "Phones of other people in the pharmacy that get messages from the bot. Disconnect any phone that should not, for example when someone leaves.",
+    "teamEmpty": "No one else has connected Telegram yet.",
+    "formerMember": "Former staff member",
+    "left": "No longer active here",
+    "asOwner": "Gets the evening summary",
+    "asStaff": "Asks /stock only",
+    "disconnectFor": "Disconnect {name}'s phone connected on {date}"
   },
   "orders": {
     "title": "Orders to suppliers",
