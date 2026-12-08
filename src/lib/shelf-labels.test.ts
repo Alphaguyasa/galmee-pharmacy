@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchLabelItems, shelfLabels, splitPriced, type LabelItem } from "./shelf-labels";
+import { matchLabelItems, perUnitText, shelfLabels, splitPriced, type LabelItem } from "./shelf-labels";
 
 const items: LabelItem[] = [
   { itemId: "p", names: { en: "Paracetamol 500mg", am: "ፓራሲታሞል 500", om: null }, sku: "PCM500", unit: "strip", price: 25 },
@@ -31,13 +31,13 @@ describe("shelfLabels", () => {
   it("labels only picked, priced items, sorted by name", () => {
     const labels = shelfLabels(items, new Set(["p", "a", "o"]), "en");
     expect(labels.map((l) => l.itemId)).toEqual(["a", "p"]);
-    expect(labels[0]).toEqual({ itemId: "a", name: "Amoxicillin 500mg", englishName: null, unit: "tablet", price: "3.50 ETB", sku: null });
+    expect(labels[0]).toEqual({ itemId: "a", name: "Amoxicillin 500mg", englishName: null, perUnit: "per tablet", price: "3.50 ETB", sku: null });
   });
 
   it("uses the label language with the English name under it, and falls back to English", () => {
     const am = shelfLabels(items, new Set(["p", "a"]), "am");
     const p = am.find((l) => l.itemId === "p")!;
-    expect(p).toMatchObject({ name: "ፓራሲታሞል 500", englishName: "Paracetamol 500mg", price: "ብር 25.00", sku: "PCM500" });
+    expect(p).toMatchObject({ name: "ፓራሲታሞል 500", englishName: "Paracetamol 500mg", perUnit: "ለአንድ ስትሪፕ", price: "ብር 25.00", sku: "PCM500" });
     const a = am.find((l) => l.itemId === "a")!;
     expect(a).toMatchObject({ name: "Amoxicillin 500mg", englishName: null });
   });
@@ -45,4 +45,13 @@ describe("shelfLabels", () => {
   it("returns nothing when nothing is picked", () => {
     expect(shelfLabels(items, new Set(), "om")).toEqual([]);
   });
+});
+
+describe("perUnitText", () => {
+  it.each([
+    ["strip", "en", "per strip"],
+    ["strip", "am", "ለአንድ ስትሪፕ"],
+    ["bottle", "om", "qaruuraa tokkoof"],
+    ["vial", "en", "per vial"],
+  ] as const)("%s in %s", (unit, lang, text) => expect(perUnitText(unit, lang)).toBe(text));
 });

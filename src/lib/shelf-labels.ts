@@ -19,10 +19,29 @@ export type ShelfLabel = {
   name: string;
   /** The English name under a local name, so either reader finds it; null when they are the same. */
   englishName: string | null;
-  unit: string;
+  /** "per strip" in the label language. */
+  perUnit: string;
   price: string;
   sku: string | null;
 };
+
+/**
+ * Unit words for the label, in the label's own language (which can differ from
+ * the screen's). Same words as the stock screen; English in the singular.
+ */
+const UNIT_WORDS: Record<Locale, Record<string, string>> = {
+  en: { strip: "strip", bottle: "bottle", sachet: "sachet", tube: "tube", tablet: "tablet", pack: "pack", piece: "piece", pair: "pair", roll: "roll", bag: "bag", cycle: "cycle", inhaler: "inhaler" },
+  am: { strip: "ስትሪፕ", bottle: "ጠርሙስ", sachet: "ከረጢት", tube: "ቲዩብ", tablet: "ኪኒን", pack: "ፓኬት", piece: "ፍሬ", pair: "ጥንድ", roll: "ጥቅል", bag: "ቦርሳ", cycle: "ዙር", inhaler: "ኢንሄለር" },
+  om: { strip: "istiriippii", bottle: "qaruuraa", sachet: "saachee", tube: "tuubii", tablet: "kiniinii", pack: "paakii", piece: "fuula", pair: "cimdii", roll: "mararoo", bag: "korojoo", cycle: "marsaa", inhaler: "inheelara" },
+};
+
+/** "per strip", "ለአንድ ስትሪፕ", "istiriippii tokkoof"; an unknown unit is printed as stored. */
+export function perUnitText(unit: string, lang: Locale): string {
+  const word = UNIT_WORDS[lang][unit] ?? unit;
+  if (lang === "am") return `ለአንድ ${word}`;
+  if (lang === "om") return `${word} tokkoof`;
+  return `per ${word}`;
+}
 
 export const LABEL_PAPERS = ["58", "80"] as const;
 export type LabelPaper = (typeof LABEL_PAPERS)[number];
@@ -55,7 +74,7 @@ export function shelfLabels(items: LabelItem[], picked: ReadonlySet<string>, lan
         itemId: i.itemId,
         name,
         englishName: lang !== "en" && en !== "" && en !== name ? en : null,
-        unit: i.unit,
+        perUnit: perUnitText(i.unit, lang),
         price: formatBirr(i.price, lang),
         sku: i.sku?.trim() || null,
       };
