@@ -788,6 +788,102 @@ export type Database = {
         }
         Relationships: []
       }
+      ph_dose_labels: {
+        Row: {
+          created_at: string
+          created_by: string
+          dose_qty: number
+          dose_unit: string
+          duration_days: number | null
+          food_relation: string
+          id: string
+          lang: string
+          note: string | null
+          patient_name: string
+          sale_id: string
+          sale_line_id: string
+          tenant_id: string
+          times_per_day: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string
+          dose_qty: number
+          dose_unit: string
+          duration_days?: number | null
+          food_relation?: string
+          id?: string
+          lang?: string
+          note?: string | null
+          patient_name: string
+          sale_id: string
+          sale_line_id: string
+          tenant_id: string
+          times_per_day: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          dose_qty?: number
+          dose_unit?: string
+          duration_days?: number | null
+          food_relation?: string
+          id?: string
+          lang?: string
+          note?: string | null
+          patient_name?: string
+          sale_id?: string
+          sale_line_id?: string
+          tenant_id?: string
+          times_per_day?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      ph_dose_presets: {
+        Row: {
+          active: boolean
+          created_at: string
+          dose_qty: number
+          dose_unit: string
+          duration_days: number | null
+          food_relation: string
+          id: string
+          name: string
+          sort: number
+          tenant_id: string
+          times_per_day: number
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          dose_qty: number
+          dose_unit: string
+          duration_days?: number | null
+          food_relation?: string
+          id?: string
+          name: string
+          sort?: number
+          tenant_id: string
+          times_per_day: number
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          dose_qty?: number
+          dose_unit?: string
+          duration_days?: number | null
+          food_relation?: string
+          id?: string
+          name?: string
+          sort?: number
+          tenant_id?: string
+          times_per_day?: number
+        }
+        Relationships: []
+      }
       ph_walkouts: {
         Row: {
           created_at: string
@@ -1136,6 +1232,41 @@ export type Database = {
           id: string
           type: string
         }[]
+      }
+      ph_set_dose_label: {
+        Args: {
+          p_days?: number | null
+          p_food?: string
+          p_lang?: string
+          p_note?: string | null
+          p_patient: string
+          p_qty: number
+          p_sale_line: string
+          p_times: number
+          p_unit: string
+        }
+        Returns: string
+      }
+      ph_save_dose_preset: {
+        Args: {
+          p_days?: number | null
+          p_food?: string
+          p_id?: string
+          p_name: string
+          p_qty: number
+          p_sort?: number
+          p_times: number
+          p_unit: string
+        }
+        Returns: string
+      }
+      ph_toggle_dose_preset: {
+        Args: { p_active: boolean; p_id: string }
+        Returns: undefined
+      }
+      ph_seed_dose_presets: {
+        Args: never
+        Returns: number
       }
       ph_record_repayment: {
         Args: {

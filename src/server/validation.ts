@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DOSE_UNITS, FOOD_RELATIONS } from "@/lib/galmee/dose-label";
 
 export const MIN_PASSWORD = 10;
 
@@ -165,3 +166,22 @@ export const walkoutSchema = z.object({
 });
 
 export const walkoutIdSchema = z.uuid();
+
+/** One dose label as the form sends it; checkDoseLabel then applies the same limits as the database. */
+export const doseLabelSchema = z.object({
+  saleId: z.uuid(),
+  saleLineId: z.uuid(),
+  patient: z.string().trim().min(1).max(60),
+  qty: z.number().finite().positive().max(20),
+  unit: z.enum(DOSE_UNITS),
+  timesPerDay: z.number().int().min(1).max(6),
+  food: z.enum(FOOD_RELATIONS),
+  days: z.number().int().min(1).max(90).nullable(),
+  note: z
+    .string()
+    .trim()
+    .max(120)
+    .nullable()
+    .transform((v) => (v ? v : null)),
+  lang: z.enum(["am", "om", "en"]),
+});
