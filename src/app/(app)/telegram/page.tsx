@@ -1,16 +1,19 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { saveMessageTimes } from "@/actions/telegram";
+import { NotifySettingsForm } from "@/components/galmee/notify-settings-form";
 import { TeamTelegram } from "@/components/telegram/team-telegram";
 import { TelegramConnect } from "@/components/telegram/telegram-connect";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { getSession } from "@/server/dal/session";
-import { getTelegramOverview, linkKindFor } from "@/server/dal/telegram";
+import { getNotifySettings, getTelegramOverview, linkKindFor } from "@/server/dal/telegram";
 
 /** Connect this person's Telegram to the pharmacy: evening summary and /today for owners and managers. */
 export default async function TelegramPage() {
-  const [session, overview, t, locale] = await Promise.all([
+  const [session, overview, notify, t, locale] = await Promise.all([
     getSession(),
     getTelegramOverview(),
+    getNotifySettings(),
     getTranslations("telegram"),
     getLocale() as Promise<Locale>,
   ]);
@@ -36,6 +39,7 @@ export default async function TelegramPage() {
           }))}
         />
       ) : null}
+      <NotifySettingsForm initial={notify} lang={locale} canEdit={kind === "owner"} onSave={saveMessageTimes} />
       {overview.customersOnTelegram !== null ? (
         <p className="text-sm text-muted-foreground">{t("customersCount", { count: overview.customersOnTelegram })}</p>
       ) : null}

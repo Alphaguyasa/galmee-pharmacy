@@ -1,6 +1,7 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { groupTeamLinks, type TeamMember } from "@/lib/galmee/team-telegram";
+import { fromRow, type NotifySettings } from "@/lib/galmee/notify-settings";
 import { getSession } from "./session";
 
 export type TelegramLinkDTO = { id: string; kind: "owner" | "staff"; lang: string; createdAt: string };
@@ -80,5 +81,26 @@ export async function revokeTelegramLink(id: string): Promise<boolean> {
   await getSession();
   const supabase = await createClient();
   const { error } = await supabase.rpc("bot_revoke_link", { p_link: id });
+  return !error;
+}
+
+/** The pharmacy's message times (quiet hours, holidays kept); the defaults when never saved or unreadable. */
+export async function getNotifySettings(): Promise<NotifySettings> {
+  await getSession();
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("tenant_notify_settings_get");
+  return fromRow(error ? null : data?.[0]);
+}
+
+/** Saves the message times; the database allows owners and managers only and checks the bounds again. */
+export async function saveNotifySettings(settings: NotifySettings): Promise<boolean> {
+  const session = await getSession();
+  if (linkKindFor(session.profile.role) !== "owner") return false;
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("tenant_notify_settings_set", {
+    p_quiet_from: settings.quietFrom,
+    p_quiet_to: settings.quietTo,
+    p_observance: settings.observance,
+  });
   return !error;
 }

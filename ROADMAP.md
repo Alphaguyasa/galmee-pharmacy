@@ -72,6 +72,7 @@
 - [x] Offline queue: IndexedDB queue for `record_sale` with client_ref, and offline search of a saved medicine list
 - [x] Sync status chip + retry on reconnect
 - [x] Evening Telegram summary generator (SQL + notifications row)
+- [x] Message times on the Telegram page: quiet hours (start 19:00-23:00, end 06:00-08:00) and the holidays the pharmacy keeps (Orthodox, Muslim, both or none); owners and managers change them, everyone else sees them
 - [x] Reports screen: today / this week / Ethiopian month from existing views
 - [x] CSV export of reports
 - [x] Staff invite + role select: owner invites managers and staff, manager invites staff, one-time code with QR and share link, /join page, owner changes roles and deactivates

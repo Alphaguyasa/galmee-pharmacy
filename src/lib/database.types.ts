@@ -1324,6 +1324,14 @@ export type Database = {
         Args: { p_link: string }
         Returns: undefined
       }
+      tenant_notify_settings_get: {
+        Args: Record<PropertyKey, never>
+        Returns: { quiet_from: string; quiet_to: string; observance: string; saved: boolean }[]
+      }
+      tenant_notify_settings_set: {
+        Args: { p_quiet_from: string; p_quiet_to: string; p_observance: string }
+        Returns: undefined
+      }
       bot_create_link_code: {
         Args: { p_customer?: string; p_kind: string; p_user?: string }
         Returns: string
