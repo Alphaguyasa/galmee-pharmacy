@@ -70,6 +70,7 @@ export const MUSLIM_HOLIDAYS: Readonly<Record<number, Partial<Record<"eid_al_fit
   2026: { eid_al_fitr: "2026-03-20", eid_al_adha: "2026-05-27", mawlid: "2026-08-25" },
   2027: { eid_al_fitr: "2027-03-10", eid_al_adha: "2027-05-16", mawlid: "2027-08-14" },
   2028: { eid_al_fitr: "2028-02-27", eid_al_adha: "2028-05-05", mawlid: "2028-08-03" },
+  2029: { eid_al_fitr: "2029-02-14", eid_al_adha: "2029-04-24", mawlid: "2029-07-24" },
 };
 
 function isoDate(y: number, m: number, d: number): string {
