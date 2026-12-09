@@ -15,6 +15,12 @@ export type Database = {
   }
   public: {
     Tables: {
+      day_closures: {
+        Row: { business_date: string; closed_at: string; closed_by: string; tenant_id: string }
+        Insert: { business_date: string; closed_at?: string; closed_by?: string; tenant_id?: string }
+        Update: { business_date?: string; closed_at?: string; closed_by?: string; tenant_id?: string }
+        Relationships: []
+      }
       audit_log: {
         Row: {
           action: string
@@ -1323,6 +1329,10 @@ export type Database = {
       bot_revoke_link: {
         Args: { p_link: string }
         Returns: undefined
+      }
+      day_close: {
+        Args: { p_day?: string }
+        Returns: string
       }
       tenant_notify_settings_get: {
         Args: Record<PropertyKey, never>

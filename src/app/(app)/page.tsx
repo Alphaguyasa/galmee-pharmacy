@@ -1,6 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { CalendarDays, ChevronRight, Send, Users } from "lucide-react";
+import { closeDay } from "@/actions/day-close";
+import { DayCloseCard } from "@/components/galmee/day-close-card";
 import { HolidayAhead } from "@/components/galmee/holiday-ahead";
 import { HolidayLastYear } from "@/components/galmee/holiday-last-year";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
@@ -10,16 +12,18 @@ import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/format";
 import { getSession } from "@/server/dal/session";
+import { getDayCloseOverview } from "@/server/dal/day-close";
 import { getHolidayHistory } from "@/server/dal/holiday-history";
 import { getTodaySummary } from "@/server/dal/reports";
 import { getExpiryTotals } from "@/server/dal/stock";
 
 export default async function HomePage() {
   const addisToday = addisDay();
-  const [{ profile, tenant }, totals, today, t, tCommon, tStock, tReports, tCustomers, locale] = await Promise.all([
+  const [{ profile, tenant }, totals, today, dayClose, t, tCommon, tStock, tReports, tCustomers, locale] = await Promise.all([
     getSession(),
     getExpiryTotals(),
     getTodaySummary(),
+    getDayCloseOverview(),
     getTranslations("home"),
     getTranslations("common"),
     getTranslations("stock"),
@@ -79,6 +83,16 @@ export default async function HomePage() {
           figure={formatBirr(today.owed, locale)}
         />
       </div>
+
+      {dayClose ? (
+        <DayCloseCard
+          today={dayClose.today}
+          initial={dayClose.closures}
+          since={dayClose.since}
+          lang={locale}
+          onClose={closeDay}
+        />
+      ) : null}
 
       <HolidayAhead today={addisToday} lang={locale} />
       {plan && checklist ? <HolidayLastYear checklist={checklist} window={plan.window} lang={locale} /> : null}
