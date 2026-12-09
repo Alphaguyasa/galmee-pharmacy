@@ -93,7 +93,7 @@
 - [x] Pages waiting: photographed credit pages not yet confirmed (Ethiopian date), to read, check the lines of, or remove (the photo is deleted too)
 - [x] Dose stickers, part 1: the instruction sentence built from structured fields (how much, unit, times a day, food, days) with fixed am/om/en wording, never typed at the counter, and a 58 mm sticker (pharmacy, big instruction, patient, medicine, note, Ethiopian date) that prints alone like a receipt
 - [x] Dose stickers, part 2: on the sale's receipt page, a Label button under each medicine opens the label form (patient from the sale's customer, one-tap common regimens, the five fields, note, language, live sticker preview) that saves and prints the sticker; saved labels show their instruction and can be reprinted or edited from the sale
-- [ ] Dose stickers, part 3: owners and managers keep the list of common regimens (add, change, hide)
+- [x] Dose stickers, part 3: owners and managers keep the list of common regimens (add, change, hide, show again; same regimen twice refused), from Stock
 
 ## M-buying: ordering from suppliers, end to end
 

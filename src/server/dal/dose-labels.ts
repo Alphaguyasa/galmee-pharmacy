@@ -1,6 +1,8 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { DOSE_UNITS, FOOD_RELATIONS, type DoseField, type DoseLang, type DoseUnit, type FoodRelation } from "@/lib/galmee/dose-label";
+import type { DoseRegimen } from "@/lib/dose-label-form";
+import { presetName, type DosePreset } from "@/lib/dose-presets";
 import { getSession } from "./session";
 
 export type DoseLabelDTO = {
@@ -120,4 +122,60 @@ export async function setDoseLabel(input: {
   const field = /bad_label:(\w+)/.exec(msg)?.[1];
   if (field && ["patient", "qty", "unit", "times", "food", "days", "note", "lang"].includes(field)) return { ok: false, code: field as DoseField };
   return { ok: false, code: "generic" };
+}
+
+/** Owners and managers: every preset of the business, shown and hidden, for the presets screen. */
+export async function listAllDosePresets(): Promise<DosePreset[]> {
+  await getSession();
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("ph_dose_presets")
+    .select("id, dose_qty, dose_unit, times_per_day, food_relation, duration_days, sort, active")
+    .order("sort")
+    .order("created_at");
+  if (error) throw new Error("dose_presets_failed");
+  return data.map((r) => ({
+    id: r.id,
+    qty: Number(r.dose_qty),
+    unit: asUnit(r.dose_unit),
+    timesPerDay: r.times_per_day,
+    food: asFood(r.food_relation),
+    days: r.duration_days,
+    sort: r.sort,
+    active: r.active,
+  }));
+}
+
+export type PresetResult = { ok: true } | { ok: false; code: "notAllowed" | "notFound" | "generic" };
+
+function presetError(message: string | undefined): PresetResult {
+  const msg = message ?? "";
+  if (msg.includes("not_allowed")) return { ok: false, code: "notAllowed" };
+  if (msg.includes("preset_not_found")) return { ok: false, code: "notFound" };
+  return { ok: false, code: "generic" };
+}
+
+/** Adds a preset (no id) or changes one; the database allows owners and managers only. */
+export async function saveDosePreset(input: DoseRegimen & { id: string | null; sort: number }): Promise<PresetResult> {
+  await getSession();
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("ph_save_dose_preset", {
+    p_name: presetName(input),
+    p_qty: input.qty,
+    p_unit: input.unit,
+    p_times: input.timesPerDay,
+    p_food: input.food,
+    p_days: input.days,
+    p_sort: input.sort,
+    ...(input.id ? { p_id: input.id } : {}),
+  });
+  return error ? presetError(error.message) : { ok: true };
+}
+
+/** Hides a preset from the label form, or shows it again. */
+export async function setDosePresetActive(id: string, active: boolean): Promise<PresetResult> {
+  await getSession();
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("ph_toggle_dose_preset", { p_id: id, p_active: active });
+  return error ? presetError(error.message) : { ok: true };
 }

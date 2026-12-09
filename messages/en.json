@@ -829,5 +829,35 @@
       "notFound": "This sale line was not found.",
       "generic": "The label was not saved. Check your connection and try again."
     }
+  },
+  "dosePresets": {
+    "title": "Common regimens",
+    "intro": "The one-tap regimens on the dose-label form. A hidden one stays saved and can be shown again.",
+    "back": "Back to stock",
+    "add": "Add a regimen",
+    "newTitle": "New regimen",
+    "editTitle": "Change regimen",
+    "edit": "Change",
+    "editFor": "Change: {sentence}",
+    "hide": "Hide",
+    "hideFor": "Hide: {sentence}",
+    "show": "Show again",
+    "showFor": "Show again: {sentence}",
+    "shownTitle": "On the label form",
+    "hiddenTitle": "Hidden",
+    "empty": "No regimens yet. They are added when the first label is made, or add one here.",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "saved": "Saved.",
+    "preview": "On the chip:",
+    "duplicate": "This regimen is already in the list.",
+    "onlyOwners": "Only the owner or a manager can change the common regimens.",
+    "errors": {
+      "notAllowed": "Only the owner or a manager can change the common regimens.",
+      "notFound": "This regimen was not found. Reload the page.",
+      "generic": "Not saved. Check your connection and try again."
+    },
+    "stockLink": "Common regimens"
   }
 }

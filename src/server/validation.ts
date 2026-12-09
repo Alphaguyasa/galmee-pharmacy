@@ -168,6 +168,16 @@ export const walkoutSchema = z.object({
 export const walkoutIdSchema = z.uuid();
 
 /** One dose label as the form sends it; checkDoseLabel then applies the same limits as the database. */
+export const dosePresetSchema = z.object({
+  id: z.uuid().nullable(),
+  qty: z.number().finite().positive().max(20),
+  unit: z.enum(DOSE_UNITS),
+  timesPerDay: z.number().int().min(1).max(6),
+  food: z.enum(FOOD_RELATIONS),
+  days: z.number().int().min(1).max(90).nullable(),
+  sort: z.number().int().min(0).max(10000),
+});
+
 export const doseLabelSchema = z.object({
   saleId: z.uuid(),
   saleLineId: z.uuid(),

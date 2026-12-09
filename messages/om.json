@@ -829,5 +829,35 @@
       "notFound": "Sarariin gurgurtaa kun hin argamne.",
       "generic": "Mallattoon hin olkaa'amne. Walqunnamtii mirkaneessiitii irra deebi'ii yaali."
     }
+  },
+  "dosePresets": {
+    "title": "Akkaataa fudhannaa beekamoo",
+    "intro": "Akkaataa fudhannaa unka maxxansa qorichaa irratti tuqaa tokkoon filataman. Kan dhokfame olkaa'amee tura, irra deebi'ee agarsiifamuu danda'a.",
+    "back": "Gara kuusaatti deebi'i",
+    "add": "Akkaataa fudhannaa dabali",
+    "newTitle": "Akkaataa fudhannaa haaraa",
+    "editTitle": "Akkaataa fudhannaa jijjiiri",
+    "edit": "Jijjiiri",
+    "editFor": "Jijjiiri: {sentence}",
+    "hide": "Dhokfi",
+    "hideFor": "Dhokfi: {sentence}",
+    "show": "Irra deebi'ii agarsiisi",
+    "showFor": "Irra deebi'ii agarsiisi: {sentence}",
+    "shownTitle": "Unka maxxansaa irratti",
+    "hiddenTitle": "Kan dhokfaman",
+    "empty": "Ammaaf homtuu hin jiru. Yeroo maxxansi jalqabaa hojjetamu ni dabalamu, ykn asitti dabali.",
+    "save": "Olkaa'i",
+    "saving": "Olkaa'aa jira…",
+    "cancel": "Dhiisi",
+    "saved": "Olkaa'ameera.",
+    "preview": "Filannoo irratti:",
+    "duplicate": "Akkaataan fudhannaa kun tarree keessa jira.",
+    "onlyOwners": "Akkaataa fudhannaa beekamoo kan jijjiiru abbaa qabeenyaa ykn hoogganaa qofa.",
+    "errors": {
+      "notAllowed": "Akkaataa fudhannaa beekamoo kan jijjiiru abbaa qabeenyaa ykn hoogganaa qofa.",
+      "notFound": "Akkaataan fudhannaa kun hin argamne. Fuula irra deebi'ii fe'i.",
+      "generic": "Hin olkaa'amne. Walqunnamtii keessan mirkaneessaa irra deebi'aa yaalaa."
+    },
+    "stockLink": "Akkaataa fudhannaa beekamoo"
   }
 }

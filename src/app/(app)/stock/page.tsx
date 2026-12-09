@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
-import { ClipboardList, PackagePlus, PackageX, Search, Tag, Truck } from "lucide-react";
+import { ClipboardList, PackagePlus, PackageX, Pill, Search, Tag, Truck } from "lucide-react";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ExpiryLabel } from "@/components/stock/expiry-label";
@@ -29,11 +29,12 @@ function filterHref(filter: StockFilter, q?: string) {
 
 export default async function StockPage({ searchParams }: { searchParams: Promise<Record<string, unknown>> }) {
   const { q, filter } = searchSchema.parse({ filter: "all", ...(await searchParams) });
-  const [{ profile }, rows, totals, t, locale] = await Promise.all([
+  const [{ profile }, rows, totals, t, tp, locale] = await Promise.all([
     getSession(),
     listStock({ q: q || undefined, filter }),
     getExpiryTotals(),
     getTranslations("stock"),
+    getTranslations("dosePresets"),
     getLocale() as Promise<Locale>,
   ]);
   const canReceive = profile.role === "owner" || profile.role === "manager";
@@ -65,6 +66,10 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
               </Link>
               <Link href="/stock/suppliers" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
                 {t("suppliers")}
+              </Link>
+              <Link href="/stock/dose-presets" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
+                <Pill className="size-5" aria-hidden />
+                {tp("stockLink")}
               </Link>
               <Link href="/stock/new" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
                 {t("newItem")}
