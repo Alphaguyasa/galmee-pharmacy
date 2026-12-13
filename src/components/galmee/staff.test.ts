@@ -109,6 +109,50 @@ describe("StaffList", () => {
   });
 });
 
+describe("StaffList sign out all devices", () => {
+  const withSignOut = (myRole: string, myUserId: string, lang = "en", notice?: string) =>
+    renderToStaticMarkup(
+      createElement(StaffList, {
+        lang,
+        members,
+        myRole,
+        myUserId,
+        notice,
+        onInvite: () => {},
+        onSetRole: () => {},
+        onSetActive: () => {},
+        onSignOutAll: () => {},
+      }),
+    );
+  it("is hidden when the app does not pass the handler", () => {
+    expect(list("owner", "o1")).not.toContain('data-action="sign-out-all"');
+  });
+  it("gives the owner the button on every active row, their own included, and none on deactivated rows", () => {
+    expect(withSignOut("owner", "o1").match(/data-action="sign-out-all"/g)).toHaveLength(3);
+  });
+  it("gives a manager and staff only their own row", () => {
+    expect(withSignOut("manager", "m1").match(/data-action="sign-out-all"/g)).toHaveLength(1);
+    const html = withSignOut("staff", "s1", "om");
+    expect(html.match(/data-action="sign-out-all"/g)).toHaveLength(1);
+    expect(html).toContain("Hunda irraa baasi");
+  });
+  it("shows the result as a status line", () => {
+    expect(withSignOut("owner", "o1", "en", staffStrings("en").signOutAllDone(2))).toContain('role="status"');
+  });
+  it("has the words in every language and maps the missing database function to unavailable", () => {
+    for (const lang of ["en", "am", "om"]) {
+      const s = staffStrings(lang);
+      expect(s.signOutAllConfirm("Abebe", false)).toContain("Abebe");
+      expect(s.signOutAllConfirm("Abebe", true)).not.toContain("Abebe");
+      expect(s.signOutAllDone(3)).toContain("3");
+      expect(s.errors.unavailable.length).toBeGreaterThan(10);
+    }
+    expect(staffStrings("en").signOutAllDone(1)).toBe("Signed out on 1 device.");
+    expect(staffErrorKey("Could not find the function public.sign_out_everywhere(p_user) in the schema cache")).toBe("unavailable");
+    expect(staffErrorKey("not_allowed")).toBe("forbidden");
+  });
+});
+
 describe("InviteSheet", () => {
   const sheet = (myRole: string, created: { code: string; expires_at: string } | null, lang = "en") =>
     renderToStaticMarkup(

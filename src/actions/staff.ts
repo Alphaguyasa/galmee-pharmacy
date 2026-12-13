@@ -4,7 +4,15 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { INVITE_CODE, normalizeCode, type RedeemStatus } from "@/lib/galmee/staff";
 import { getSession } from "@/server/dal/session";
-import { createInvite, redeemInvite, revokeInvite, setStaffActive, setStaffRole, type StaffActionResult } from "@/server/dal/staff";
+import {
+  createInvite,
+  redeemInvite,
+  revokeInvite,
+  setStaffActive,
+  setStaffRole,
+  signOutEverywhere,
+  type StaffActionResult,
+} from "@/server/dal/staff";
 
 const uuid = z.string().uuid();
 const inviteSchema = z.object({
@@ -57,6 +65,17 @@ export async function changeStaffActive(userId: unknown, active: unknown): Promi
   const result = await setStaffActive(parsed.data.userId, parsed.data.active);
   if (result.ok) revalidatePath("/staff");
   return result;
+}
+
+/** Sign one account out on every device: an owner for anyone in the business, anyone for themselves. */
+export async function signOutAllDevices(userId: unknown): Promise<StaffActionResult<{ devices: number; self: boolean }>> {
+  const parsed = uuid.safeParse(userId);
+  if (!parsed.success) return { ok: false, code: "generic" };
+  const { userId: me, profile } = await getSession();
+  const self = parsed.data === me;
+  if (!self && profile.role !== "owner") return { ok: false, code: "forbidden" };
+  const result = await signOutEverywhere(self ? null : parsed.data);
+  return result.ok ? { ok: true, data: { devices: result.data.devices, self } } : result;
 }
 
 /** Join with a code. The caller has an account but no business yet (checked by the RPC). */

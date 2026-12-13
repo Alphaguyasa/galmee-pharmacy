@@ -74,6 +74,14 @@ export const revokeInvite = (id: string) => call("staff_revoke_invite", { p_id: 
 export const setStaffRole = (userId: string, role: StaffRole) => call("staff_set_role", { p_user: userId, p_role: role });
 export const setStaffActive = (userId: string, active: boolean) => call("staff_set_active", { p_user: userId, p_active: active });
 
+/** Ends every session of one account (null = me). The database checks owner / same business again. */
+export async function signOutEverywhere(userId: string | null): Promise<StaffActionResult<{ devices: number }>> {
+  await getSession();
+  const { data, error } = await (await db()).rpc("sign_out_everywhere", { p_user: userId });
+  if (error) return { ok: false, code: staffErrorKey(error.message) };
+  return { ok: true, data: { devices: typeof data === "number" ? data : 0 } };
+}
+
 /** Joining needs a signed-in user without a business yet; it does not use getSession (that sends them to onboarding). */
 export async function redeemInvite(code: string, fullName: string): Promise<RedeemStatus> {
   if (!(await getUserId())) return "not_signed_in";
