@@ -4,6 +4,7 @@ import { useId, useState, useTransition } from "react";
 import { Check, NotebookPen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatEthDay, type EthLang } from "@/lib/galmee/eth-calendar";
+import { noteActionFromSummary } from "@/components/galmee/habit-ping";
 import {
   DAY_CLOSE_STRINGS,
   addisClock,
@@ -48,7 +49,10 @@ export function DayCloseCard({
     startTransition(async () => {
       try {
         const r = await onClose(day);
-        if (r.ok) setClosures((list) => [...list.filter((c) => c.day !== r.day), { day: r.day, closedAt: r.closedAt }]);
+        if (r.ok) {
+          noteActionFromSummary();
+          setClosures((list) => [...list.filter((c) => c.day !== r.day), { day: r.day, closedAt: r.closedAt }]);
+        }
         else setStatus(r.code === "too_late" ? "tooLate" : "error");
       } catch {
         setStatus("offline");

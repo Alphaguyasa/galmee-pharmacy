@@ -1334,6 +1334,10 @@ export type Database = {
         Args: { p_day?: string }
         Returns: string
       }
+      habit_mark: {
+        Args: { p_kind: string }
+        Returns: undefined
+      }
       tenant_notify_settings_get: {
         Args: Record<PropertyKey, never>
         Returns: { quiet_from: string; quiet_to: string; observance: string; saved: boolean }[]
