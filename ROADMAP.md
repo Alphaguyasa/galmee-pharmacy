@@ -42,8 +42,8 @@
 
 ## M4: Demo ready
 
-- [ ] Demo tenant "Galmee Pharmacy Demo" with data: 40 common Ethiopian pharmacy items (paracetamol, amoxicillin, ORS, etc.) with batches and expiries; 15 credit customers
-- [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
+- [x] Demo tenant "Galmee Pharmacy Demo" with data: 40 common Ethiopian pharmacy items (paracetamol, amoxicillin, ORS, etc.) with batches and expiries; 15 credit customers
+- [x] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
 - [ ] 5-minute demo path works on a phone in airplane mode for the main action
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
@@ -106,6 +106,8 @@
 
 - [x] Course calculator on each sale line: each time, times a day and days give the quantity to sell (half tablets allowed); medicines sold by the strip or pack round up to whole strips and show the tablets left over; capped at the stock on hand
 - [x] Shelf price labels from the receipt printer: pick medicines (or all shown by a search) and print labels with name (English name under a local one), price per unit and code on the 58 or 80 mm roll, in the language chosen for the labels; medicines without a price are left out and counted
+
+- [x] Stock list says when an item runs out at the current pace ("Runs out in 4 days (Friday)") with the figures behind it; with 8 weeks of sales the busy weekdays are counted, so a Friday rush moves the day earlier
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 

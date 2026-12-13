@@ -12,7 +12,8 @@ import type { Locale } from "@/i18n/config";
 import { formatBirr, formatQty, itemName } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { getSession } from "@/server/dal/session";
-import { getExpiryTotals, listStock, STOCK_FILTERS, STOCK_PAGE_LIMIT, type StockFilter } from "@/server/dal/stock";
+import { getExpiryTotals, getStockForecasts, listStock, STOCK_FILTERS, STOCK_PAGE_LIMIT, type StockFilter } from "@/server/dal/stock";
+import { forecastBecause, forecastChip } from "@/lib/stock-forecast";
 
 const searchSchema = z.object({
   q: z.string().trim().max(80).optional().catch(undefined),
@@ -37,6 +38,7 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
     getTranslations("dosePresets"),
     getLocale() as Promise<Locale>,
   ]);
+  const forecasts = await getStockForecasts(rows);
   const canReceive = profile.role === "owner" || profile.role === "manager";
   const unitLabel = (unit: string) => (t.has(`units.${unit}`) ? t(`units.${unit}`) : unit);
   const nothingAtAll = rows.length === 0 && !q && filter === "all";
@@ -179,6 +181,12 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
                     <p className="num text-sm font-semibold text-expiry-amber">
                       {t("lowBadge", { level: formatQty(row.reorderLevel) })}
                     </p>
+                  ) : null}
+                  {!out && forecasts[row.itemId] ? (
+                    <div className="grid gap-0.5" data-forecast={forecasts[row.itemId].days}>
+                      <p className="text-sm font-semibold text-warn">{forecastChip(forecasts[row.itemId], locale)}</p>
+                      <p className="text-xs text-muted-foreground">{forecastBecause(forecasts[row.itemId], locale)}</p>
+                    </div>
                   ) : null}
                   {canReceive && row.daysLeft !== null && row.daysLeft < 0 ? (
                     <WriteOffButton itemId={row.itemId} name={itemName(row.names, locale)} />

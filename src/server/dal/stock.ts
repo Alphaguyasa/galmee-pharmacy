@@ -1,5 +1,7 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { addisToday } from "@/lib/ethiopian-date";
+import { forecastStockOut, LEAD_DAYS, type StockForecast } from "@/lib/stock-forecast";
 import { getSession } from "./session";
 
 export const STOCK_FILTERS = ["all", "urgent", "expiring", "low"] as const;
@@ -76,3 +78,45 @@ export async function writeOffExpiredStock(itemId: string): Promise<boolean> {
   const { error } = await supabase.rpc("ph_write_off_expired", { p_item: itemId });
   return !error;
 }
+
+const FORECAST_ROW_LIMIT = 20_000;
+
+/**
+ * Stock-out forecasts for the rows on screen: items that, at the expected pace, run out within the lead time
+ * (LEAD_DAYS). Reads only this business's sales movements of the last 90 days (RLS), grouped per Addis Ababa day.
+ * A failed read just means no chips.
+ */
+export async function getStockForecasts(rows: { itemId: string; qtyOnHand: number }[]): Promise<Record<string, StockForecast>> {
+  await getSession();
+  const ids = rows.filter((r) => r.qtyOnHand > 0).map((r) => r.itemId).filter(Boolean);
+  if (ids.length === 0) return {};
+  const today = addisToday();
+  const since = new Date(Date.parse(`${today}T00:00:00+03:00`) - 90 * 86_400_000).toISOString();
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("stock_movements")
+    .select("item_id, qty, created_at")
+    .eq("type", "out")
+    .gte("created_at", since)
+    .in("item_id", ids)
+    .limit(FORECAST_ROW_LIMIT);
+  if (error || !data) return {};
+  const sold = new Map<string, Map<string, number>>();
+  for (const m of data) {
+    const q = Number(m.qty);
+    if (!(q > 0) || !m.item_id || !m.created_at) continue;
+    const d = addisToday(new Date(m.created_at));
+    const perItem = sold.get(m.item_id) ?? new Map<string, number>();
+    perItem.set(d, (perItem.get(d) ?? 0) + q);
+    sold.set(m.item_id, perItem);
+  }
+  const out: Record<string, StockForecast> = {};
+  for (const r of rows) {
+    const s = sold.get(r.itemId);
+    if (!s) continue;
+    const f = forecastStockOut({ sold: s, onHand: r.qtyOnHand, today });
+    if (f && f.days < LEAD_DAYS) out[r.itemId] = f;
+  }
+  return out;
+}
+
