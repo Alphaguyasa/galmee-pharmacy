@@ -1,18 +1,20 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { saveMessageTimes } from "@/actions/telegram";
+import { decideTelegramChat, saveMessageTimes } from "@/actions/telegram";
 import { NotifySettingsForm } from "@/components/galmee/notify-settings-form";
+import { TelegramConfirmCard } from "@/components/galmee/telegram-confirm-card";
 import { TeamTelegram } from "@/components/telegram/team-telegram";
 import { TelegramConnect } from "@/components/telegram/telegram-connect";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { getSession } from "@/server/dal/session";
-import { getNotifySettings, getTelegramOverview, linkKindFor } from "@/server/dal/telegram";
+import { getNotifySettings, getPendingTelegramChats, getTelegramOverview, linkKindFor } from "@/server/dal/telegram";
 
 /** Connect this person's Telegram to the pharmacy: evening summary and /today for owners and managers. */
 export default async function TelegramPage() {
-  const [session, overview, notify, t, locale] = await Promise.all([
+  const [session, overview, waiting, notify, t, locale] = await Promise.all([
     getSession(),
     getTelegramOverview(),
+    getPendingTelegramChats(),
     getNotifySettings(),
     getTranslations("telegram"),
     getLocale() as Promise<Locale>,
@@ -25,6 +27,7 @@ export default async function TelegramPage() {
         <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
         <p className="text-muted-foreground">{t(kind === "owner" ? "introOwner" : "introStaff")}</p>
       </div>
+      <TelegramConfirmCard lang={locale} chats={waiting} now={new Date().toISOString()} onDecide={decideTelegramChat} />
       <TelegramConnect
         links={overview.mine.map((l) => ({ id: l.id, since: formatEthiopianDate(new Date(l.createdAt), locale) }))}
       />

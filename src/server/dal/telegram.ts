@@ -2,6 +2,7 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { groupTeamLinks, type TeamMember } from "@/lib/galmee/team-telegram";
 import { fromRow, type NotifySettings } from "@/lib/galmee/notify-settings";
+import { parseConfirmResult, parsePendingRows, type ConfirmResult, type PendingChat } from "@/lib/galmee/telegram-confirm";
 import { getSession } from "./session";
 
 export type TelegramLinkDTO = { id: string; kind: "owner" | "staff"; lang: string; createdAt: string };
@@ -103,4 +104,23 @@ export async function saveNotifySettings(settings: NotifySettings): Promise<bool
     p_observance: settings.observance,
   });
   return !error;
+}
+
+/**
+ * Telegram chats that opened a link this person made (or one made for them) and wait for a yes
+ * (core_bot_18). Empty while that database change is not applied, so the card stays hidden.
+ */
+export async function getPendingTelegramChats(): Promise<PendingChat[]> {
+  await getSession();
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("bot_pending_links");
+  return error ? [] : parsePendingRows(data);
+}
+
+/** Connects (accept) or refuses a waiting chat; the database checks who may answer and the 10 minutes. */
+export async function decidePendingTelegramChat(id: string, accept: boolean): Promise<ConfirmResult> {
+  await getSession();
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("bot_confirm_link", { p_id: id, p_accept: accept });
+  return error ? { ok: false, reason: "generic" } : parseConfirmResult(data);
 }

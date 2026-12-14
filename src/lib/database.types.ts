@@ -1330,6 +1330,20 @@ export type Database = {
         Args: { p_link: string }
         Returns: undefined
       }
+      bot_pending_links: {
+        Args: never
+        Returns: {
+          id: string
+          kind: string
+          chat_name: string | null
+          requested_at: string
+          expires_at: string
+        }[]
+      }
+      bot_confirm_link: {
+        Args: { p_id: string; p_accept: boolean }
+        Returns: Json
+      }
       day_close: {
         Args: { p_day?: string }
         Returns: string
