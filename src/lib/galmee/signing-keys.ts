@@ -68,7 +68,7 @@ const EN: SigningKeyStrings = {
   made: (d) => `Made ${d}`,
   revokedOn: (d) => `Revoked ${d}`,
   replace: "Replace key",
-  replaceConfirm: "Make a new key now? Receipts printed before still check out. Use this as a routine change.",
+  replaceConfirm: "Make a new key now? Receipts printed before still check out. Use this for a planned change.",
   replaceYes: "Yes, replace",
   replaced: "A new key will be ready within a few minutes.",
   revoke: "Revoke",

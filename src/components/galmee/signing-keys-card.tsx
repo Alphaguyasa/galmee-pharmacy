@@ -13,7 +13,7 @@ import { StatusBadge } from "./status-badge";
 type Result = { ok: true } | { ok: false; code: "forbidden" | "reauth" | "generic" };
 
 /**
- * The owner's receipt-key card: the keys with their state, "Replace key" (routine) and "Revoke"
+ * The owner's receipt-key card: the keys with their state, "Replace key" (planned change) and "Revoke"
  * (lost or leaked key; its receipts then verify as revoked). Both ask for the password again when
  * it is older than the re-auth window. The app passes its server actions; `formatDate` prints
  * a timestamp in the reader's calendar.
