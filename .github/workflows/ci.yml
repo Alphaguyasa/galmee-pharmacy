@@ -39,5 +39,10 @@ jobs:
       - name: Unit tests
         run: npm test
 
+      - name: Offline chaos profile (200 seeds)
+        run: npx vitest run src/lib/galmee/offline-chaos.test.ts
+        env:
+          CHAOS_SEEDS: "200"
+
       - name: Build
         run: npm run build
