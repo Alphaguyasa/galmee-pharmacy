@@ -1,4 +1,7 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ChevronRight, KeyRound } from "lucide-react";
+import { signingKeyStrings } from "@/lib/galmee/signing-keys";
 import { getLocale } from "next-intl/server";
 import { StaffScreen } from "@/components/staff/staff-screen";
 import { getSession } from "@/server/dal/session";
@@ -6,17 +9,31 @@ import { getStaffOverview } from "@/server/dal/staff";
 
 export default async function StaffPage() {
   const session = await getSession();
-  if (session.profile.role !== "owner" && session.profile.role !== "manager") redirect("/");
-  const [{ members, invites }, locale] = await Promise.all([getStaffOverview(), getLocale()]);
+  if (session.profile.role !== "owner" && session.profile.role !== "manager")
+    redirect("/");
+  const [{ members, invites }, locale] = await Promise.all([
+    getStaffOverview(),
+    getLocale(),
+  ]);
 
   return (
-    <StaffScreen
-      lang={locale}
-      business={session.tenant.name}
-      myRole={session.profile.role}
-      myUserId={session.userId}
-      members={members}
-      invites={invites}
-    />
+    <div className="grid gap-6">
+      <StaffScreen
+        lang={locale}
+        business={session.tenant.name}
+        myRole={session.profile.role}
+        myUserId={session.userId}
+        members={members}
+        invites={invites}
+      />
+      <Link
+        href="/staff/receipt-key"
+        className="flex min-h-12 items-center gap-3 rounded-md border bg-card px-4 py-3 font-semibold md:max-w-md"
+      >
+        <KeyRound className="size-5 text-muted-foreground" aria-hidden />
+        <span className="flex-1">{signingKeyStrings(locale).title}</span>
+        <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
+      </Link>
+    </div>
   );
 }
