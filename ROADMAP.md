@@ -120,3 +120,4 @@
 - [x] `npm audit` clean, Dependabot active
 - [x] Self-audit (the security guidelines section 9) recorded in the dev log
 - [ ] Sign out all devices: the owner ends every session of a staff member (lost phone, someone who left) and anyone can end their own; old sign-ins lose access at once (screen built; switches on with the database part)
+- [x] Password asked again for sensitive changes when it was last typed more than 15 minutes ago: staff roles, deactivating, signing someone else out, and the full-data download (checked on the server from the sign-in time in the session token)

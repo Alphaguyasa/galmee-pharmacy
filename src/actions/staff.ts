@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { INVITE_CODE, normalizeCode, type RedeemStatus } from "@/lib/galmee/staff";
+import { hasRecentAuth } from "@/server/dal/reauth";
 import { getSession } from "@/server/dal/session";
 import {
   createInvite,
@@ -21,6 +22,7 @@ const inviteSchema = z.object({
   phone: z.string().trim().max(20).regex(/^[+0-9 ]*$/).optional().default(""),
 });
 
+/** Role, active state and signing others out also need a recent password (re-auth, 15 minutes). */
 /** Owner and manager only here as well; the RPCs check the same and which role each may invite. */
 async function canInvite() {
   const { profile } = await getSession();
@@ -53,6 +55,7 @@ export async function changeStaffRole(userId: unknown, role: unknown): Promise<S
   const parsed = z.object({ userId: uuid, role: z.enum(["owner", "manager", "staff"]) }).safeParse({ userId, role });
   if (!parsed.success) return { ok: false, code: "generic" };
   if (!(await isOwner())) return { ok: false, code: "forbidden" };
+  if (!(await hasRecentAuth())) return { ok: false, code: "reauth" };
   const result = await setStaffRole(parsed.data.userId, parsed.data.role);
   if (result.ok) revalidatePath("/staff");
   return result;
@@ -62,6 +65,7 @@ export async function changeStaffActive(userId: unknown, active: unknown): Promi
   const parsed = z.object({ userId: uuid, active: z.boolean() }).safeParse({ userId, active });
   if (!parsed.success) return { ok: false, code: "generic" };
   if (!(await isOwner())) return { ok: false, code: "forbidden" };
+  if (!(await hasRecentAuth())) return { ok: false, code: "reauth" };
   const result = await setStaffActive(parsed.data.userId, parsed.data.active);
   if (result.ok) revalidatePath("/staff");
   return result;
@@ -74,6 +78,8 @@ export async function signOutAllDevices(userId: unknown): Promise<StaffActionRes
   const { userId: me, profile } = await getSession();
   const self = parsed.data === me;
   if (!self && profile.role !== "owner") return { ok: false, code: "forbidden" };
+  // Signing someone else out is an owner action on another account: ask for the password again.
+  if (!self && !(await hasRecentAuth())) return { ok: false, code: "reauth" };
   const result = await signOutEverywhere(self ? null : parsed.data);
   return result.ok ? { ok: true, data: { devices: result.data.devices, self } } : result;
 }

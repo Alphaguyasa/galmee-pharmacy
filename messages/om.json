@@ -589,7 +589,8 @@
       "sheet": "Fuula",
       "rows": "Tarreewwan",
       "truncated": "Tarree {cap} jalqabaa qofa; garagalcha guutuu gaafadhaa"
-    }
+    },
+    "reauth": "Fuula gabaasaa irratti jecha icciitii irra deebi'ii galchi, achiis buusi."
   },
   "buyList": {
     "title": "Tarree bittaa gabaaf",

@@ -4,7 +4,9 @@ import { z } from "zod";
 import { CalendarDays, ChevronLeft, ChevronRight, Download } from "lucide-react";
 import { CashCount } from "@/components/reports/cash-count";
 import { ReportTabs } from "@/components/reports/report-tabs";
+import { checkRecentAuth, confirmPassword } from "@/actions/reauth";
 import { EmptyState } from "@/components/galmee/empty-state";
+import { ReauthLink } from "@/components/galmee/reauth-link";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { buttonVariants } from "@/components/ui/button";
@@ -216,10 +218,16 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
             {tx("title")}
           </h2>
           <p className="text-muted-foreground">{tx("hint")}</p>
-          <a href="/reports/export" download className={cn(buttonVariants({ variant: "outline", size: "lg" }), "justify-self-start")}>
+          <ReauthLink
+            href="/reports/export"
+            lang={locale}
+            check={checkRecentAuth}
+            confirm={confirmPassword}
+            className={cn(buttonVariants({ variant: "outline", size: "lg" }), "justify-self-start")}
+          >
             <Download aria-hidden />
             {tx("button")}
-          </a>
+          </ReauthLink>
         </section>
       ) : null}
     </div>

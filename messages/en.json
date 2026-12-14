@@ -589,7 +589,8 @@
       "sheet": "Sheet",
       "rows": "Rows",
       "truncated": "Only the first {cap} rows; ask for a full copy"
-    }
+    },
+    "reauth": "Type your password again on the Reports page, then download."
   },
   "buyList": {
     "title": "Buy list for the market",

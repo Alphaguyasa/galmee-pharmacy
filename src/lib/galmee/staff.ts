@@ -79,7 +79,7 @@ export function hoursLeft(expiresAt: string, now: number): number {
 }
 
 /** Server error message -> key of StaffStrings.errors. Anything unknown is "generic". */
-export type StaffErrorKey = "last_owner" | "self_change" | "forbidden" | "not_found" | "too_many_invites" | "unavailable" | "generic";
+export type StaffErrorKey = "last_owner" | "self_change" | "forbidden" | "not_found" | "too_many_invites" | "unavailable" | "reauth" | "generic";
 export function staffErrorKey(message: string | null | undefined): StaffErrorKey {
   const m = message ?? "";
   for (const k of ["last_owner", "self_change", "forbidden", "not_found", "too_many_invites"] as const) {
@@ -198,6 +198,7 @@ const STRINGS: Record<StaffLang, StaffStrings> = {
       not_found: "This person is not in your business.",
       too_many_invites: "10 invites are already open. Revoke one first.",
       unavailable: "This is not switched on for your business yet.",
+      reauth: "Type your password again to make this change.",
       generic: "That did not work. Try again.",
     },
     joinTitle: "Join a business",
@@ -264,6 +265,7 @@ const STRINGS: Record<StaffLang, StaffStrings> = {
       not_found: "ይህ ሰው በንግድዎ ውስጥ የለም።",
       too_many_invites: "10 ግብዣዎች ክፍት ናቸው። መጀመሪያ አንዱን ይሰርዙ።",
       unavailable: "ይህ ለንግድዎ ገና አልተከፈተም።",
+      reauth: "ይህን ለውጥ ለማድረግ የይለፍ ቃልዎን እንደገና ያስገቡ።",
       generic: "አልተሳካም። እንደገና ይሞክሩ።",
     },
     joinTitle: "ንግድ ይቀላቀሉ",
@@ -330,6 +332,7 @@ const STRINGS: Record<StaffLang, StaffStrings> = {
       not_found: "Namni kun daldala keessan keessa hin jiru.",
       too_many_invites: "Affeerraan 10 banaadha. Dura tokko haqaa.",
       unavailable: "Kun daldala keessaniif ammallee hin banamne.",
+      reauth: "Jijjiirama kana gochuuf jecha icciitii irra deebi'ii galchi.",
       generic: "Hin milkoofne. Irra deebi'aa yaalaa.",
     },
     joinTitle: "Daldala makamaa",

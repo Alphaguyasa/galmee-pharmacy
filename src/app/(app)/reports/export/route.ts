@@ -4,9 +4,17 @@ import { addisToday } from "@/lib/ethiopian-date";
 import { tenantExportSheets } from "@/lib/tenant-export";
 import { buildXlsx } from "@/lib/xlsx";
 import { EXPORT_ROW_CAP, exportTenantData } from "@/server/dal/export";
+import { hasRecentAuth } from "@/server/dal/reauth";
 
-/** Every record of this pharmacy as one Excel workbook. Owner only (checked in the DAL). */
+/** Every record of this pharmacy as one Excel workbook. Owner only (checked in the DAL), password typed within 15 minutes. */
 export async function GET() {
+  if (!(await hasRecentAuth())) {
+    const t = await getTranslations("export");
+    return new Response(t("reauth"), {
+      status: 403,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "private, no-store" },
+    });
+  }
   const [result, t, locale] = await Promise.all([exportTenantData(), getTranslations("export"), getLocale() as Promise<Locale>]);
   if (!result.ok) {
     return new Response(t("error"), {
