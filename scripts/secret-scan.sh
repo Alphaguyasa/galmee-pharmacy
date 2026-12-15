@@ -18,7 +18,7 @@ PATTERNS=(
   'aws access key|AKIA[0-9A-Z]{16}'
   'github token|(ghp|gho|ghs|ghu)_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{60,}'
   'google api key|AIza[0-9A-Za-z_-]{35}'
-  'openai/anthropic key|(^|[^A-Za-z0-9_-])sk-(proj-|ant-)?[A-Za-z0-9_-]{32,}'
+  'llm api key|(^|[^A-Za-z0-9_-])sk-(proj-|ant-)?[A-Za-z0-9_-]{32,}'
   'postgres url with password|postgres(ql)?://[^:/ ]+:[^@/ ]{6,}@'
 )
 ALL=$(printf '%s\n' "${PATTERNS[@]}" | cut -d'|' -f2- | paste -sd'|')
