@@ -617,7 +617,8 @@
     "buyQty": "Baay'ina bitamu",
     "cappedNote": "Gurgurtaan torban kanaa baay'ee dha; tarreen gurgurtaa ariifataa gurgurtaa haaraa {count} qofa lakkaa'a.",
     "allClear": "Torban kana kan bitamu hin jiru.",
-    "startOrder": "Tarree kana irraa ajaja jalqabi"
+    "startOrder": "Tarree kana irraa ajaja jalqabi",
+    "suggest": "gara {qty}"
   },
   "telegram": {
     "title": "Telegiraamii",

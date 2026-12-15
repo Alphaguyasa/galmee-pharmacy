@@ -8,6 +8,7 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatQty, itemName } from "@/lib/format";
 import { forecastBecause, forecastChip } from "@/lib/stock-forecast";
 import { cn } from "@/lib/utils";
+import { suggestedQty, walkoutQty } from "@/lib/order-suggestions";
 import { getBuyList } from "@/server/dal/buy-list";
 import { getSession } from "@/server/dal/session";
 
@@ -25,6 +26,13 @@ export default async function BuyListPage({ searchParams }: { searchParams: Prom
   const narrow = paper === "80";
   const nothing = list.walkouts.length === 0 && list.fastMovers.length === 0 && list.expiring.length === 0;
   const blank = <span aria-hidden className="buy-blank inline-block h-6 w-16 shrink-0 border-b-2 border-dashed border-foreground/40" />;
+  // The blank stays for the owner's own figure; above it, the quantity the order screen would start from.
+  const blankWith = (qty: number) => (
+    <span className="grid w-16 shrink-0 justify-items-center gap-0.5">
+      <span className="num text-[11px] leading-none text-muted-foreground">{t("suggest", { qty: formatQty(qty) })}</span>
+      {blank}
+    </span>
+  );
 
   return (
     <div className="grid gap-5">
@@ -96,7 +104,7 @@ export default async function BuyListPage({ searchParams }: { searchParams: Prom
                     <span className="block font-semibold break-words">{itemName(w.names, locale)}</span>
                     <span className="block text-xs text-muted-foreground">{t("asks", { count: w.asks })}</span>
                   </span>
-                  {blank}
+                  {w.itemId ? blankWith(walkoutQty(w)) : blank}
                 </li>
               ))}
             </ol>
@@ -125,7 +133,7 @@ export default async function BuyListPage({ searchParams }: { searchParams: Prom
                       </span>
                     ) : null}
                   </span>
-                  {blank}
+                  {blankWith(suggestedQty(f.soldWeek, f.reorderLevel, f.qtyOnHand))}
                 </li>
               ))}
             </ul>

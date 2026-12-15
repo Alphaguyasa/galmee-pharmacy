@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { suggestOrderLines, suggestedQty } from "./order-suggestions";
+import { suggestOrderLines, suggestedQty, walkoutQty } from "./order-suggestions";
 
 const names = (en: string) => ({ en, am: null, om: null });
 
@@ -37,5 +37,14 @@ describe("suggestOrderLines", () => {
   });
   it("is empty for an empty buy list", () => {
     expect(suggestOrderLines({ walkouts: [], fastMovers: [] })).toEqual({ lines: [], notOnList: 0 });
+  });
+});
+
+describe("walkoutQty", () => {
+  it("is what was asked for, at least one per ask", () => {
+    expect(walkoutQty({ qtyAsked: 5, asks: 3 })).toBe(5);
+    expect(walkoutQty({ qtyAsked: 0, asks: 2 })).toBe(2);
+    expect(walkoutQty({ qtyAsked: 1.5, asks: 1 })).toBe(2);
+    expect(walkoutQty({ qtyAsked: 0, asks: 0 })).toBe(1);
   });
 });

@@ -17,6 +17,11 @@ export function suggestedQty(soldWeek: number, reorderLevel: number, qtyOnHand: 
   return Math.max(1, Math.ceil(target - Math.max(0, qtyOnHand)));
 }
 
+/** A walk-out: what customers asked for this week, at least one per ask. */
+export function walkoutQty(w: { qtyAsked: number; asks: number }): number {
+  return Math.max(1, Math.ceil(Math.max(w.qtyAsked, w.asks)));
+}
+
 export function suggestOrderLines(list: Pick<BuyList, "walkouts" | "fastMovers">): {
   lines: OrderSuggestion[];
   notOnList: number;
@@ -32,7 +37,7 @@ export function suggestOrderLines(list: Pick<BuyList, "walkouts" | "fastMovers">
     }
     if (seen.has(w.itemId)) continue;
     seen.add(w.itemId);
-    lines.push({ itemId: w.itemId, qty: Math.max(1, Math.ceil(Math.max(w.qtyAsked, w.asks))), reason: "walkout" });
+    lines.push({ itemId: w.itemId, qty: walkoutQty(w), reason: "walkout" });
   }
   for (const f of list.fastMovers) {
     if (seen.has(f.itemId)) continue;

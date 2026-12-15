@@ -112,6 +112,7 @@
 - [x] Buy list puts the fast sellers that will run out before the next delivery on top, soonest first, with the runs-out day on the line
 - [x] Dose sticker starts from the course worked out at the till for that sale (how much each time, times a day, days), remembered on the phone for a day; a saved sticker opens as saved
 - [x] Common regimens can be moved up and down, so the ones used most sit first on the dose-label form
+- [x] Printed buy list shows the suggested quantity above each blank (two weeks of sales or the reorder level, minus the shelf; what was asked for on walk-outs), the same figure the order screen starts from
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 
