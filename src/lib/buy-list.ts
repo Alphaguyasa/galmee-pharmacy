@@ -97,3 +97,14 @@ export function buildBuyList(input: {
 
   return { walkouts, fastMovers, expiring };
 }
+
+/**
+ * Fast movers that the stock-out forecast says run out within the lead time go to the top, soonest first (busier item
+ * first on the same day); the rest keep their order (most sold first). Nothing is added or dropped.
+ */
+export function orderByRunOut<T extends { itemId: string }>(rows: T[], forecasts: Record<string, { days: number; perDay: number }>): T[] {
+  const soon = rows
+    .filter((r) => forecasts[r.itemId])
+    .sort((a, b) => forecasts[a.itemId].days - forecasts[b.itemId].days || forecasts[b.itemId].perDay - forecasts[a.itemId].perDay);
+  return [...soon, ...rows.filter((r) => !forecasts[r.itemId])];
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BUY_LIST_LIMITS, buildBuyList, soldByItem, topSoldItemIds } from "./buy-list";
+import { BUY_LIST_LIMITS, buildBuyList, orderByRunOut, soldByItem, topSoldItemIds } from "./buy-list";
 
 const n = (en: string) => ({ en, am: null, om: null });
 
@@ -109,5 +109,24 @@ describe("sold quantities", () => {
         2,
       ),
     ).toEqual(["b", "c"]);
+  });
+});
+
+describe("orderByRunOut", () => {
+  const rows = [{ itemId: "a" }, { itemId: "b" }, { itemId: "c" }, { itemId: "d" }];
+
+  it("puts items that run out first on top, soonest first, and keeps the rest in their order", () => {
+    const out = orderByRunOut(rows, { c: { days: 2, perDay: 3 }, d: { days: 0, perDay: 1 } });
+    expect(out.map((r) => r.itemId)).toEqual(["d", "c", "a", "b"]);
+  });
+
+  it("on the same day the busier item comes first", () => {
+    const out = orderByRunOut(rows, { b: { days: 3, perDay: 2 }, c: { days: 3, perDay: 9 } });
+    expect(out.map((r) => r.itemId)).toEqual(["c", "b", "a", "d"]);
+  });
+
+  it("without forecasts nothing moves, nothing is added or dropped", () => {
+    expect(orderByRunOut(rows, {})).toEqual(rows);
+    expect(orderByRunOut([], { a: { days: 1, perDay: 1 } })).toEqual([]);
   });
 });

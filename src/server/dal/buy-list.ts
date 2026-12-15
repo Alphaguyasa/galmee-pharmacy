@@ -1,8 +1,9 @@
 import "server-only";
-import { buildBuyList, topSoldItemIds, type BuyList, type SoldLineInput } from "@/lib/buy-list";
+import { buildBuyList, orderByRunOut, topSoldItemIds, type BuyList, type SoldLineInput } from "@/lib/buy-list";
+import type { StockForecast } from "@/lib/stock-forecast";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "./session";
-import { listStock } from "./stock";
+import { getStockForecasts, listStock } from "./stock";
 import { walkoutRanking } from "./walkouts";
 
 /** Sales read for the fast-mover list. A busy pharmacy makes well under this many in a week. */
@@ -12,7 +13,9 @@ const WEEK_SALES_CAP = 5000;
  * Everything the weekly buy list needs, read with the caller's own rights: row-level
  * security keeps every query inside the caller's business.
  */
-export async function getBuyList(now: Date = new Date()): Promise<BuyList & { salesCapped: boolean }> {
+export async function getBuyList(
+  now: Date = new Date(),
+): Promise<BuyList & { salesCapped: boolean; forecasts: Record<string, StockForecast> }> {
   await getSession();
   const supabase = await createClient();
   const since = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString();
@@ -49,8 +52,7 @@ export async function getBuyList(now: Date = new Date()): Promise<BuyList & { sa
       }));
   }
 
-  return {
-    ...buildBuyList({
+  const list = buildBuyList({
       walkouts,
       sold,
       stock,
@@ -61,7 +63,13 @@ export async function getBuyList(now: Date = new Date()): Promise<BuyList & { sa
         daysLeft: e.daysLeft,
         nextExpiry: e.nextExpiry,
       })),
-    }),
+  });
+  // Items expected to run out before the next delivery go first (a failed forecast read just keeps the old order).
+  const forecasts = await getStockForecasts(list.fastMovers);
+  return {
+    ...list,
+    fastMovers: orderByRunOut(list.fastMovers, forecasts),
+    forecasts,
     salesCapped: sales.data.length >= WEEK_SALES_CAP,
   };
 }

@@ -6,6 +6,7 @@ import { BuyListPrintButton } from "@/components/buy-list/print-button";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatQty, itemName } from "@/lib/format";
+import { forecastBecause, forecastChip } from "@/lib/stock-forecast";
 import { cn } from "@/lib/utils";
 import { getBuyList } from "@/server/dal/buy-list";
 import { getSession } from "@/server/dal/session";
@@ -118,6 +119,11 @@ export default async function BuyListPage({ searchParams }: { searchParams: Prom
                     <span className="block text-xs text-muted-foreground">
                       {t("soldWeek", { qty: formatQty(f.soldWeek) })} · {t("inStock", { qty: formatQty(f.qtyOnHand) })}
                     </span>
+                    {list.forecasts[f.itemId] ? (
+                      <span className="block text-xs font-semibold text-amber-800 dark:text-amber-300" title={forecastBecause(list.forecasts[f.itemId], locale)}>
+                        {forecastChip(list.forecasts[f.itemId], locale)}
+                      </span>
+                    ) : null}
                   </span>
                   {blank}
                 </li>
