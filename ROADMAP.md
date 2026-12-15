@@ -109,6 +109,7 @@
 - [x] Shelf price labels from the receipt printer: pick medicines (or all shown by a search) and print labels with name (English name under a local one), price per unit and code on the 58 or 80 mm roll, in the language chosen for the labels; medicines without a price are left out and counted
 
 - [x] Stock list says when an item runs out at the current pace ("Runs out in 4 days (Friday)") with the figures behind it; with 8 weeks of sales the busy weekdays are counted, so a Friday rush moves the day earlier
+- [x] Buy list puts the fast sellers that will run out before the next delivery on top, soonest first, with the runs-out day on the line
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 
