@@ -238,7 +238,8 @@
     "balanceAfter": "Balance {amount}",
     "notebookLink": "Photograph your notebook",
     "notebookTitle": "Bring in your credit notebook",
-    "notebookIntro": "Photograph each page of the notebook where you write who owes what. You check every line before any balance is added."
+    "notebookIntro": "Photograph each page of the notebook where you write who owes what. You check every line before any balance is added.",
+    "refillsLink": "Refills due"
   },
   "sell": {
     "title": "Sell",
@@ -864,5 +865,19 @@
     "stockLink": "Common regimens",
     "upFor": "Move up: {sentence}",
     "downFor": "Move down: {sentence}"
+  },
+  "refills": {
+    "back": "Customers",
+    "title": "Refills due",
+    "intro": "Customers who buy the same medicine at a steady pace and are due about now (from a week before to two weeks after). Phone them if you like: nothing is sent from here.",
+    "every": "Every ~{days} days ({times} times)",
+    "last": "last {date}",
+    "dueIn": "{count, plural, one {Due tomorrow} other {Due in # days}}",
+    "today": "Due today",
+    "late": "{count, plural, one {# day late} other {# days late}}",
+    "call": "Call",
+    "callFor": "Call {name}",
+    "empty": "No steady repeat buyers are due now. A customer shows here after buying the same medicine three times at a steady pace.",
+    "capped": "Only the latest 8000 named sales were read."
   }
 }

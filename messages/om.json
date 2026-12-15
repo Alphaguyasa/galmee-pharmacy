@@ -238,7 +238,8 @@
     "balanceAfter": "Hafe {amount}",
     "notebookLink": "Galmee keessan suuraa kaasaa",
     "notebookTitle": "Galmee liqii keessanii galchaa",
-    "notebookIntro": "Fuula galmee eenyu hammam liqii akka qabu itti barreessitan hunda suuraa kaasaa. Liqiin tokkollee osoo hin dabalamin sarara hunda ni mirkaneessitu."
+    "notebookIntro": "Fuula galmee eenyu hammam liqii akka qabu itti barreessitan hunda suuraa kaasaa. Liqiin tokkollee osoo hin dabalamin sarara hunda ni mirkaneessitu.",
+    "refillsLink": "Irra deebiin ga'e"
   },
   "sell": {
     "title": "Gurgurtaa",
@@ -864,5 +865,19 @@
     "stockLink": "Akkaataa fudhannaa beekamoo",
     "upFor": "Ol kaa'i: {sentence}",
     "downFor": "Gad kaa'i: {sentence}"
+  },
+  "refills": {
+    "back": "Maamiltoota",
+    "title": "Irra deebiin ga'e",
+    "intro": "Maamiltoota dawaa tokko yeroo idilee bitanii fi yeroon isaanii amma ga'e (torban tokko dura hanga torban lama booda). Yoo barbaadde bilbili: asii ergaan tokkollee hin ergamu.",
+    "every": "Guyyaa ~{days} hundaa ({times} si'a)",
+    "last": "dhuma {date}",
+    "dueIn": "{count, plural, one {Boru ga'a} other {Guyyaa # keessatti ga'a}}",
+    "today": "Har'a ga'a",
+    "late": "{count, plural, one {Guyyaa # darbe} other {Guyyaa # darbe}}",
+    "call": "Bilbili",
+    "callFor": "{name} bilbili",
+    "empty": "Amma maamilli idilee ga'e hin jiru. Maamilli tokko dawaa tokko yeroo idileen si'a sadii erga bitee booda asitti mul'ata.",
+    "capped": "Gurgurtaa maqaan galmaa'e 8000 dhumaa qofatu dubbifame."
   }
 }

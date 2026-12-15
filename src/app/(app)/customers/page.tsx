@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
-import { Camera, HandCoins, Search, UserPlus } from "lucide-react";
+import { Camera, HandCoins, Repeat, Search, UserPlus } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
@@ -55,12 +55,18 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
         sub={t("owingCount", { count: totals.customersOwing })}
       />
 
-      {canImport(session.profile.role) ? (
-        <Link href="/customers/notebook" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full sm:w-fit")}>
-          <Camera className="size-5" aria-hidden />
-          {t("notebookLink")}
+      <div className="flex flex-wrap gap-2">
+        <Link href="/customers/refills" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full sm:w-fit")}>
+          <Repeat className="size-5" aria-hidden />
+          {t("refillsLink")}
         </Link>
-      ) : null}
+        {canImport(session.profile.role) ? (
+          <Link href="/customers/notebook" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full sm:w-fit")}>
+            <Camera className="size-5" aria-hidden />
+            {t("notebookLink")}
+          </Link>
+        ) : null}
+      </div>
 
       <form action="/customers" className="flex gap-2" role="search">
         {filter !== "all" ? <input type="hidden" name="filter" value={filter} /> : null}
