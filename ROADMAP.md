@@ -45,7 +45,7 @@
 - [x] Demo tenant "Galmee Pharmacy Demo" with data: 40 common Ethiopian pharmacy items (paracetamol, amoxicillin, ORS, etc.) with batches and expiries; 15 credit customers
 - [x] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
 - [ ] 5-minute demo path works on a phone in airplane mode for the main action
-- [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
+- [x] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker): a sheet of every text in the three languages, new ones marked, ready for corrections
 
 ## M5: Client ready
 
