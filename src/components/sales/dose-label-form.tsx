@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, useTransition } from "react";
+import { useEffect, useId, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Printer } from "lucide-react";
 import { saveDoseLabel } from "@/actions/dose-labels";
@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { locales, type Locale } from "@/i18n/config";
+import { recallCourse } from "@/lib/course-memory";
 import { parseCounterNumber } from "@/lib/course-quantity";
 import {
   applyRegimen,
@@ -41,6 +42,8 @@ const chip =
 export function DoseLabelForm({
   saleId,
   saleLineId,
+  itemId,
+  hasSaved,
   initial,
   presets,
   tenantName,
@@ -49,6 +52,9 @@ export function DoseLabelForm({
 }: {
   saleId: string;
   saleLineId: string;
+  itemId: string;
+  /** A label saved earlier opens as saved; only a new one starts from the till's course. */
+  hasSaved: boolean;
   initial: DoseForm;
   presets: (DoseRegimen & { id: string })[];
   tenantName: string;
@@ -67,6 +73,19 @@ export function DoseLabelForm({
     null,
   );
   const [saved, setSaved] = useState(false);
+  const [fromCourse, setFromCourse] = useState(false);
+
+  // The course worked out at the till on this phone, if any (read after the first render: it lives in this browser).
+  useEffect(() => {
+    if (hasSaved) return;
+    const c = recallCourse(saleId, itemId);
+    if (!c) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only storage, read once after hydration
+    setForm((f) => ({ ...f, qty: c.perDose, timesPerDay: c.timesPerDay, days: c.days }));
+    setQtyText(String(c.perDose));
+    setDaysText(String(c.days));
+    setFromCourse(true);
+  }, [hasSaved, saleId, itemId]);
   const [pending, startTransition] = useTransition();
 
   const set = (patch: Partial<DoseForm>) => {
@@ -112,6 +131,11 @@ export function DoseLabelForm({
           save();
         }}
       >
+        {fromCourse ? (
+          <p role="status" className="rounded-md border border-primary/30 bg-primary/5 px-3 py-2 text-sm">
+            {t("fromCourse")}
+          </p>
+        ) : null}
         <div className="grid gap-1.5">
           <Label htmlFor={`${id}-patient`}>{t("patient")}</Label>
           <Input

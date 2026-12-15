@@ -18,7 +18,7 @@ export type SaleReceiptDTO = {
   customerOnTelegram: boolean;
   /** How many times this receipt was already sent to Telegram (the database allows 3). */
   telegramSends: number;
-  lines: { lineId: string; names: { en: string; am: string | null; om: string | null }; unit: string; qty: number; price: number }[];
+  lines: { lineId: string; itemId: string; names: { en: string; am: string | null; om: string | null }; unit: string; qty: number; price: number }[];
 };
 
 /**
@@ -32,7 +32,7 @@ export async function getSaleReceipt(saleId: string): Promise<SaleReceiptDTO | n
     supabase
       .from("sales")
       .select(
-        "id, total, paid, method, created_at, customers(id, name, telegram_chat_id), sale_lines(id, qty, price, items(name_en, name_am, name_om, unit))",
+        "id, total, paid, method, created_at, customers(id, name, telegram_chat_id), sale_lines(id, item_id, qty, price, items(name_en, name_am, name_om, unit))",
       )
       .eq("id", saleId)
       .maybeSingle(),
@@ -59,6 +59,7 @@ export async function getSaleReceipt(saleId: string): Promise<SaleReceiptDTO | n
     telegramSends: sends.error ? 0 : (sends.count ?? 0),
     lines: s.sale_lines.map((l) => ({
       lineId: l.id,
+      itemId: l.item_id,
       names: { en: l.items?.name_en ?? "", am: l.items?.name_am ?? null, om: l.items?.name_om ?? null },
       unit: l.items?.unit ?? "",
       qty: Number(l.qty),

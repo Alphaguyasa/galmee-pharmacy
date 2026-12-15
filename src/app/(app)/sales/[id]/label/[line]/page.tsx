@@ -49,6 +49,8 @@ export default async function DoseLabelPage({ params }: { params: Promise<{ id: 
       <DoseLabelForm
         saleId={saleId}
         saleLineId={lineId}
+        itemId={line.itemId}
+        hasSaved={saved !== null}
         initial={initial}
         presets={presets}
         tenantName={session.tenant.name}

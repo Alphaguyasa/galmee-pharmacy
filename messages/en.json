@@ -829,7 +829,8 @@
       "lang": "Choose a language.",
       "notFound": "This sale line was not found.",
       "generic": "The label was not saved. Check your connection and try again."
-    }
+    },
+    "fromCourse": "Filled in from the course worked out at the till. Check it before printing."
   },
   "dosePresets": {
     "title": "Common regimens",

@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { formatQty } from "@/lib/format";
 import { courseKind, courseQuantity, parseCounterNumber, type CourseField } from "@/lib/course-quantity";
 import { DOSE_LIMITS } from "@/lib/galmee/dose-label";
+import type { Course } from "@/lib/course-memory";
 
 const TIMES = Array.from({ length: DOSE_LIMITS.timesMax }, (_, i) => i + 1);
 
@@ -31,7 +32,8 @@ export function CourseCalculator({
   tabletLabel: string;
   qtyOnHand: number;
   disabled: boolean;
-  onUse: (qty: number) => void;
+  /** The quantity to sell, and the course it came from (remembered for the dose sticker). */
+  onUse: (qty: number, course: Course) => void;
 }) {
   const t = useTranslations("sell.course");
   const id = useId();
@@ -163,7 +165,7 @@ export function CourseCalculator({
             onClick={() => {
               if (!result.ok) return;
               const qty = Math.min(result.sellQty, qtyOnHand);
-              onUse(qty);
+              onUse(qty, { perDose: input.perDose, timesPerDay: times, days: input.days });
               setUsedQty(qty);
               setOpen(false);
             }}

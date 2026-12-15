@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { BarcodeScanner } from "./barcode-scanner";
 import { CourseCalculator } from "./course-calculator";
+import { rememberCourses, type Course } from "@/lib/course-memory";
 import { WalkoutButton } from "@/components/walkouts/walkout-button";
 import type { Locale } from "@/i18n/config";
 import { formatBirr, formatQty, itemName } from "@/lib/format";
@@ -54,6 +55,8 @@ export function SellForm({
   const [customerId, setCustomerId] = useState("");
   // Same id on a retry, so a lost reply can never record the sale twice.
   const [clientRef, setClientRef] = useState(() => crypto.randomUUID());
+  // Courses worked out with the calculator, per item, kept for the dose stickers of the sale.
+  const [courses, setCourses] = useState<Record<string, Course>>({});
   // After an unanswered attempt the cart stays as sent: the sale may already be recorded.
   const [locked, setLocked] = useState(false);
   const [message, setMessage] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
@@ -202,6 +205,7 @@ export function SellForm({
 
   function reset() {
     setCart([]);
+    setCourses({});
     setPayment("cash");
     setCustomerId("");
     setClientRef(crypto.randomUUID());
@@ -256,6 +260,8 @@ export function SellForm({
         return;
       }
       if (result.ok) {
+        const inCart = new Set(cart.map((l) => l.item.itemId));
+        rememberCourses(result.saleId, Object.fromEntries(Object.entries(courses).filter(([id]) => inCart.has(id))));
         reset();
         setLastSaleId(result.saleId);
         setMessage({ tone: "ok", text: t("recorded", { total: formatBirr(result.total, locale) }) });
@@ -416,7 +422,10 @@ export function SellForm({
                     tabletLabel={unitLabel("tablet")}
                     qtyOnHand={line.item.qtyOnHand}
                     disabled={locked}
-                    onUse={(qty) => setQty(line.item.itemId, qty)}
+                    onUse={(qty, course) => {
+                      setQty(line.item.itemId, qty);
+                      setCourses((c) => ({ ...c, [line.item.itemId]: course }));
+                    }}
                   />
                 </li>
               );

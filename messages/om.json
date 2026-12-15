@@ -829,7 +829,8 @@
       "lang": "Afaan filadhu.",
       "notFound": "Sarariin gurgurtaa kun hin argamne.",
       "generic": "Mallattoon hin olkaa'amne. Walqunnamtii mirkaneessiitii irra deebi'ii yaali."
-    }
+    },
+    "fromCourse": "Koorsii yeroo gurgurtaa herregame irraa guutame. Osoo hin maxxansin dura mirkaneessi."
   },
   "dosePresets": {
     "title": "Akkaataa fudhannaa beekamoo",
