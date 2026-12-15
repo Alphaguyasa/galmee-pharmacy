@@ -860,6 +860,8 @@
       "notFound": "Akkaataan fudhannaa kun hin argamne. Fuula irra deebi'ii fe'i.",
       "generic": "Hin olkaa'amne. Walqunnamtii keessan mirkaneessaa irra deebi'aa yaalaa."
     },
-    "stockLink": "Akkaataa fudhannaa beekamoo"
+    "stockLink": "Akkaataa fudhannaa beekamoo",
+    "upFor": "Ol kaa'i: {sentence}",
+    "downFor": "Gad kaa'i: {sentence}"
   }
 }

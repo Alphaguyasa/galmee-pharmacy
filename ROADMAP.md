@@ -111,6 +111,7 @@
 - [x] Stock list says when an item runs out at the current pace ("Runs out in 4 days (Friday)") with the figures behind it; with 8 weeks of sales the busy weekdays are counted, so a Friday rush moves the day earlier
 - [x] Buy list puts the fast sellers that will run out before the next delivery on top, soonest first, with the runs-out day on the line
 - [x] Dose sticker starts from the course worked out at the till for that sale (how much each time, times a day, days), remembered on the phone for a day; a saved sticker opens as saved
+- [x] Common regimens can be moved up and down, so the ones used most sit first on the dose-label form
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 

@@ -2,7 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { checkDoseLabel } from "@/lib/galmee/dose-label";
+import { moveSorts } from "@/lib/dose-presets";
 import {
+  listAllDosePresets,
   saveDosePreset,
   setDoseLabel,
   setDosePresetActive,
@@ -56,3 +58,22 @@ export async function toggleDosePresetAction(id: unknown, active: unknown): Prom
   if (result.ok) revalidatePath("/stock/dose-presets");
   return result;
 }
+
+/** Owners and managers: move a regimen up or down on the label form (worked out on the server from the saved list). */
+export async function moveDosePresetAction(id: unknown, dir: unknown): Promise<PresetResult> {
+  const parsed = z.object({ id: z.uuid(), dir: z.enum(["up", "down"]) }).safeParse({ id, dir });
+  if (!parsed.success) return { ok: false, code: "generic" };
+  const list = await listAllDosePresets();
+  const byId = new Map(list.map((p) => [p.id, p]));
+  for (const change of moveSorts(list, parsed.data.id, parsed.data.dir)) {
+    const p = byId.get(change.id)!;
+    const result = await saveDosePreset({ id: p.id, qty: p.qty, unit: p.unit, timesPerDay: p.timesPerDay, food: p.food, days: p.days, sort: change.sort });
+    if (!result.ok) {
+      revalidatePath("/stock/dose-presets");
+      return result;
+    }
+  }
+  revalidatePath("/stock/dose-presets");
+  return { ok: true };
+}
+

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkRegimen, duplicateOf, nextSort, orderPresets, presetName, type DosePreset } from "./dose-presets";
+import { checkRegimen, duplicateOf, moveSorts, nextSort, orderPresets, presetName, type DosePreset } from "./dose-presets";
 
 const p = (over: Partial<DosePreset>): DosePreset => ({
   id: "a",
@@ -58,5 +58,29 @@ describe("orderPresets / nextSort", () => {
     expect(nextSort(list)).toBe(40);
     expect(nextSort([])).toBe(10);
     expect(nextSort([p({ sort: 10000 })])).toBe(10000);
+  });
+});
+
+describe("moveSorts", () => {
+  const p = (id: string, sort: number, active = true): DosePreset =>
+    ({ id, sort, active, qty: 1, unit: "tablet", timesPerDay: 3, food: "after", days: 5 });
+
+  it("swaps with the neighbour and renumbers the shown ones 10, 20, 30", () => {
+    const list = [p("a", 10), p("b", 20), p("c", 30)];
+    expect(moveSorts(list, "c", "up")).toEqual([{ id: "c", sort: 20 }, { id: "b", sort: 30 }]);
+    expect(moveSorts(list, "a", "down")).toEqual([{ id: "b", sort: 10 }, { id: "a", sort: 20 }]);
+  });
+
+  it("does nothing at the ends, for hidden or unknown ones", () => {
+    const list = [p("a", 10), p("b", 20), p("h", 5, false)];
+    expect(moveSorts(list, "a", "up")).toEqual([]);
+    expect(moveSorts(list, "b", "down")).toEqual([]);
+    expect(moveSorts(list, "h", "down")).toEqual([]);
+    expect(moveSorts(list, "zz", "up")).toEqual([]);
+  });
+
+  it("untangles equal sort values from the seed (all 100) into a real order", () => {
+    const list = [p("a", 100), p("b", 100), p("c", 100)];
+    expect(moveSorts(list, "b", "up")).toEqual([{ id: "b", sort: 10 }, { id: "a", sort: 20 }, { id: "c", sort: 30 }]);
   });
 });

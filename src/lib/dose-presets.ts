@@ -44,3 +44,18 @@ export function orderPresets(list: DosePreset[]): { shown: DosePreset[]; hidden:
 export function nextSort(list: DosePreset[]): number {
   return Math.min(10000, list.reduce((m, p) => Math.max(m, p.sort), 0) + 10);
 }
+
+/**
+ * Moves one shown regimen up or down on the label form. Returns the new sort value of every shown regimen whose
+ * value changes (shown ones are renumbered 10, 20, 30 ... in the new order); empty when it cannot move.
+ */
+export function moveSorts(list: DosePreset[], id: string, dir: "up" | "down"): { id: string; sort: number }[] {
+  const { shown } = orderPresets(list);
+  const i = shown.findIndex((p) => p.id === id);
+  const j = dir === "up" ? i - 1 : i + 1;
+  if (i < 0 || j < 0 || j >= shown.length) return [];
+  const order = [...shown];
+  [order[i], order[j]] = [order[j], order[i]];
+  return order.map((p, k) => ({ p, sort: (k + 1) * 10 })).filter(({ p, sort }) => p.sort !== sort).map(({ p, sort }) => ({ id: p.id, sort }));
+}
+

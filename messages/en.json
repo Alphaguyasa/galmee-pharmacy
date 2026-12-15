@@ -860,6 +860,8 @@
       "notFound": "This regimen was not found. Reload the page.",
       "generic": "Not saved. Check your connection and try again."
     },
-    "stockLink": "Common regimens"
+    "stockLink": "Common regimens",
+    "upFor": "Move up: {sentence}",
+    "downFor": "Move down: {sentence}"
   }
 }

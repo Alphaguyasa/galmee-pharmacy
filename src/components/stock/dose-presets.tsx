@@ -2,8 +2,8 @@
 
 import { useId, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Eye, EyeOff, Pencil, Plus } from "lucide-react";
-import { saveDosePresetAction, toggleDosePresetAction } from "@/actions/dose-labels";
+import { ArrowDown, ArrowUp, Eye, EyeOff, Pencil, Plus } from "lucide-react";
+import { moveDosePresetAction, saveDosePresetAction, toggleDosePresetAction } from "@/actions/dose-labels";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -42,12 +42,36 @@ export function DosePresetsScreen({ presets }: { presets: DosePreset[] }) {
     });
   }
 
-  const row = (p: DosePreset) => {
+  function move(p: DosePreset, dir: "up" | "down") {
+    setError(null);
+    startTransition(async () => {
+      try {
+        const r = await moveDosePresetAction(p.id, dir);
+        if (!r.ok) setError(t(`errors.${r.code}`));
+      } catch {
+        setError(t("errors.generic"));
+      }
+    });
+  }
+
+  const row = (p: DosePreset, i: number) => {
     const sentence = doseSentence(p, locale);
     return (
       <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 border-t py-3 first:border-t-0">
         <span className={cn("min-w-0 flex-1 break-words", !p.active && "text-muted-foreground")}>{sentence}</span>
         <span className="flex gap-2">
+          {p.active ? (
+            <>
+              <Button type="button" variant="outline" size="icon" className="size-11" disabled={pending || i === 0}
+                onClick={() => move(p, "up")} aria-label={t("upFor", { sentence })}>
+                <ArrowUp className="size-4" aria-hidden />
+              </Button>
+              <Button type="button" variant="outline" size="icon" className="size-11" disabled={pending || i === shown.length - 1}
+                onClick={() => move(p, "down")} aria-label={t("downFor", { sentence })}>
+                <ArrowDown className="size-4" aria-hidden />
+              </Button>
+            </>
+          ) : null}
           {p.active ? (
             <Button
               type="button"
