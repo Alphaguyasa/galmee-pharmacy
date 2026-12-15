@@ -117,6 +117,7 @@
 ## M-repeat: customers who come back
 
 - [x] Refills due (Customers → Refills due): customers who bought the same medicine three times or more at a steady pace (every 2 weeks to 3 months) and are due from a week before to two weeks after, overdue first, with a call button; worked out from the pharmacy's own named sales, nothing is sent
+- [x] Customer page lists the medicines that customer buys regularly, how often, when last and when next
 - [ ] Refill reminder by Telegram or SMS, only for customers who said yes, through the notification queue
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)

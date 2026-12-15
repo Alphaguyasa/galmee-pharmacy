@@ -878,6 +878,8 @@
     "call": "Call",
     "callFor": "Call {name}",
     "empty": "No steady repeat buyers are due now. A customer shows here after buying the same medicine three times at a steady pace.",
-    "capped": "Only the latest 8000 named sales were read."
+    "capped": "Only the latest 8000 named sales were read.",
+    "regularTitle": "Regular medicines",
+    "nextOn": "Next about {date}"
   }
 }

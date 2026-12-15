@@ -11,16 +11,20 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { getCustomer, getStatement } from "@/server/dal/customers";
+import { getCustomerRepeats } from "@/server/dal/refills";
+import { itemName } from "@/lib/format";
 
 export default async function CustomerPage({ params }: { params: Promise<{ id: string }> }) {
   const parsed = z.uuid().safeParse((await params).id);
   if (!parsed.success) notFound();
   const id = parsed.data;
 
-  const [customer, entries, t, locale] = await Promise.all([
+  const [customer, entries, repeats, t, tr, locale] = await Promise.all([
     getCustomer(id),
     getStatement(id),
+    getCustomerRepeats(id).catch(() => []),
     getTranslations("customers"),
+    getTranslations("refills"),
     getLocale() as Promise<Locale>,
   ]);
   if (!customer) notFound();
@@ -47,6 +51,25 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
       />
 
       {customer.balance > 0 ? <RepaymentForm customerId={customer.id} /> : null}
+
+      {repeats.length > 0 ? (
+        <section aria-labelledby="regular-meds" className="grid gap-2">
+          <h2 id="regular-meds" className="font-semibold">{tr("regularTitle")}</h2>
+          <ul className="divide-y rounded-lg border bg-card px-4">
+            {repeats.map((r) => (
+              <li key={r.itemId} className="grid gap-0.5 py-3">
+                <span className="font-semibold break-words">{itemName(r.names, locale)}</span>
+                <span className="text-xs text-muted-foreground">
+                  {tr("every", { days: r.everyDays, times: r.times })} · {tr("last", { date: formatEthiopianDate(r.lastDay, locale) })}
+                </span>
+                <span className={cn("text-sm", r.inDays < 0 ? "font-semibold text-red-700 dark:text-red-300" : r.inDays <= 7 ? "font-semibold text-amber-800 dark:text-amber-300" : "text-muted-foreground")}>
+                  {r.inDays < 0 ? tr("late", { count: -r.inDays }) : r.inDays === 0 ? tr("today") : tr("nextOn", { date: formatEthiopianDate(r.dueDay, locale) })}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <section className="grid gap-2">
         <h2 className="font-semibold">{t("statement")}</h2>

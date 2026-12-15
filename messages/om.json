@@ -878,6 +878,8 @@
     "call": "Bilbili",
     "callFor": "{name} bilbili",
     "empty": "Amma maamilli idilee ga'e hin jiru. Maamilli tokko dawaa tokko yeroo idileen si'a sadii erga bitee booda asitti mul'ata.",
-    "capped": "Gurgurtaa maqaan galmaa'e 8000 dhumaa qofatu dubbifame."
+    "capped": "Gurgurtaa maqaan galmaa'e 8000 dhumaa qofatu dubbifame.",
+    "regularTitle": "Dawaawwan yeroo idileen bitaman",
+    "nextOn": "Kan itti aanu gara {date}"
   }
 }

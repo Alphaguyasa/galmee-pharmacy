@@ -37,7 +37,8 @@ function median(xs: number[]): number {
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 }
 
-export function refillsDue(purchases: Purchase[], today: string): RefillDue[] {
+/** Every steady repeat pattern (customer × medicine) as of today, due or not. */
+export function steadyRepeats(purchases: Purchase[], today: string): RefillDue[] {
   const byPair = new Map<string, Set<string>>();
   for (const p of purchases) {
     if (!p.customerId || !p.itemId || !/^\d{4}-\d{2}-\d{2}$/.test(p.day)) continue;
@@ -57,10 +58,15 @@ export function refillsDue(purchases: Purchase[], today: string): RefillDue[] {
     if (gaps.slice(-2).some((g) => Math.abs(g - every) > every * REFILL_RULES.steady)) continue;
     const lastDay = days[days.length - 1];
     const dueDay = addDays(lastDay, every);
-    const inDays = Math.round((toTime(dueDay) - toTime(today)) / DAY);
-    if (inDays > REFILL_RULES.windowBefore || inDays < -REFILL_RULES.windowAfter) continue;
     const [customerId, itemId] = k.split("|");
-    out.push({ customerId, itemId, times: days.length, everyDays: every, lastDay, dueDay, inDays });
+    out.push({ customerId, itemId, times: days.length, everyDays: every, lastDay, dueDay, inDays: Math.round((toTime(dueDay) - toTime(today)) / DAY) });
   }
-  return out.sort((a, b) => a.inDays - b.inDays || b.times - a.times).slice(0, REFILL_RULES.limit);
+  return out.sort((a, b) => a.inDays - b.inDays || b.times - a.times);
+}
+
+/** The ones due from a week before to two weeks after today, overdue first. */
+export function refillsDue(purchases: Purchase[], today: string): RefillDue[] {
+  return steadyRepeats(purchases, today)
+    .filter((r) => r.inDays <= REFILL_RULES.windowBefore && r.inDays >= -REFILL_RULES.windowAfter)
+    .slice(0, REFILL_RULES.limit);
 }

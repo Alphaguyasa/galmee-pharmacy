@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { refillsDue, type Purchase } from "./refills";
+import { refillsDue, steadyRepeats, type Purchase } from "./refills";
 
 const buys = (customerId: string, itemId: string, days: string[]): Purchase[] => days.map((day) => ({ customerId, itemId, day }));
 
@@ -36,5 +36,16 @@ describe("refillsDue", () => {
   it("follows the recent habit when an old gap was different", () => {
     const r = refillsDue(buys("b", "ins", ["2026-03-01", "2026-06-15", "2026-09-15", "2026-10-15", "2026-11-14"]), today);
     expect(r.map((x) => [x.everyDays, x.dueDay])).toEqual([[30, "2026-12-14"]]);
+  });
+});
+
+describe("steadyRepeats", () => {
+  it("keeps patterns that are not due yet (customer page), soonest first", () => {
+    const r = steadyRepeats([
+      ...buys("a", "far", ["2026-10-01", "2026-11-01", "2026-12-01"]),
+      ...buys("a", "soon", ["2026-09-20", "2026-10-20", "2026-11-19"]),
+    ], "2026-12-15");
+    expect(r.map((x) => [x.itemId, x.inDays])).toEqual([["soon", 4], ["far", 17]]);
+    expect(refillsDue(buys("a", "far", ["2026-10-01", "2026-11-01", "2026-12-01"]), "2026-12-15")).toEqual([]);
   });
 });

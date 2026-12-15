@@ -1,6 +1,6 @@
 import "server-only";
 import { addisToday } from "@/lib/ethiopian-date";
-import { refillsDue, type Purchase, type RefillDue } from "@/lib/refills";
+import { refillsDue, steadyRepeats, type Purchase, type RefillDue } from "@/lib/refills";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "./session";
 
@@ -14,31 +14,51 @@ export type RefillRowDTO = RefillDue & {
   names: { en: string; am: string | null; om: string | null };
 };
 
-/**
- * Customers whose steady repeat purchase of a medicine is due about now. Reads only this business's sales to named
- * customers (row-level security), works it out in the app; nothing is stored or sent.
- */
-export async function getRefillsDue(now: Date = new Date()): Promise<{ rows: RefillRowDTO[]; capped: boolean }> {
+async function readPurchases(now: Date, customerId?: string): Promise<{ purchases: Purchase[]; today: string; capped: boolean }> {
   await getSession();
   const supabase = await createClient();
   const today = addisToday(now);
   const since = new Date(Date.parse(`${today}T00:00:00+03:00`) - LOOKBACK_DAYS * 86_400_000).toISOString();
-  const { data, error } = await supabase
+  let q = supabase
     .from("sales")
     .select("customer_id, created_at, sale_lines(item_id)")
     .not("customer_id", "is", null)
-    .gte("created_at", since)
-    .order("created_at", { ascending: false })
-    .limit(SALES_CAP);
+    .gte("created_at", since);
+  if (customerId) q = q.eq("customer_id", customerId);
+  const { data, error } = await q.order("created_at", { ascending: false }).limit(SALES_CAP);
   if (error) throw new Error("refills_failed");
-
   const purchases: Purchase[] = data.flatMap((s) =>
     s.customer_id && s.created_at
       ? s.sale_lines.filter((l) => l.item_id).map((l) => ({ customerId: s.customer_id!, itemId: l.item_id!, day: addisToday(new Date(s.created_at)) }))
       : [],
   );
+  return { purchases, today, capped: data.length >= SALES_CAP };
+}
+
+/** One customer's steady repeat medicines, due or not, soonest due first (customer page). */
+export async function getCustomerRepeats(customerId: string, now: Date = new Date()): Promise<(RefillDue & { names: RefillRowDTO["names"] })[]> {
+  const { purchases, today } = await readPurchases(now, customerId);
+  const repeats = steadyRepeats(purchases, today).slice(0, 10);
+  if (repeats.length === 0) return [];
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("items").select("id, name_en, name_am, name_om").in("id", repeats.map((r) => r.itemId));
+  if (error) return [];
+  const i = new Map(data.map((r) => [r.id, r]));
+  return repeats.filter((r) => i.has(r.itemId)).map((r) => {
+    const it = i.get(r.itemId)!;
+    return { ...r, names: { en: it.name_en, am: it.name_am, om: it.name_om } };
+  });
+}
+
+/**
+ * Customers whose steady repeat purchase of a medicine is due about now. Reads only this business's sales to named
+ * customers (row-level security), works it out in the app; nothing is stored or sent.
+ */
+export async function getRefillsDue(now: Date = new Date()): Promise<{ rows: RefillRowDTO[]; capped: boolean }> {
+  const { purchases, today, capped } = await readPurchases(now);
+  const supabase = await createClient();
   const due = refillsDue(purchases, today);
-  if (due.length === 0) return { rows: [], capped: data.length >= SALES_CAP };
+  if (due.length === 0) return { rows: [], capped };
 
   const [customers, items] = await Promise.all([
     supabase.from("customers").select("id, name, phone").in("id", [...new Set(due.map((d) => d.customerId))]),
@@ -54,5 +74,5 @@ export async function getRefillsDue(now: Date = new Date()): Promise<{ rows: Ref
       const it = i.get(d.itemId)!;
       return { ...d, customerName: cu.name, phone: cu.phone?.trim() || null, names: { en: it.name_en, am: it.name_am, om: it.name_om } };
     });
-  return { rows, capped: data.length >= SALES_CAP };
+  return { rows, capped };
 }
