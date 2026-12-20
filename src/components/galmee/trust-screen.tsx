@@ -40,10 +40,10 @@ export function TrustScreen({ lang, checklist, contact }: { lang: string; checkl
   );
 }
 
-/** Small footer link to the trust page, for login screens and other public pages. */
-export function TrustLink({ lang, className }: { lang: string; className?: string }) {
+/** Small footer link to the trust page, for login screens and other public pages. Apps with a locale prefix pass `href`. */
+export function TrustLink({ lang, className, href = "/trust" }: { lang: string; className?: string; href?: string }) {
   return (
-    <Link href="/trust" className={cn("text-sm text-muted-foreground underline underline-offset-4", className)}>
+    <Link href={href} className={cn("text-sm text-muted-foreground underline underline-offset-4", className)}>
       {TRUST_STRINGS[trustLang(lang)].link}
     </Link>
   );
