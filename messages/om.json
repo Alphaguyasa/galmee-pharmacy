@@ -904,6 +904,8 @@
       "generic": "Erguun hin danda'amne. Irra deebi'aa yaalaa."
     },
     "close": "Cufi",
-    "introWithReminders": "Maamiltoota dawaa tokko yeroo idilee bitanii fi yeroon isaanii amma ga'e (torban tokko dura hanga torban lama booda). Maamiltoonni yaadachiisaaf eeyyaman qoricha tokkoof torbanitti ergaa tokko Telegram ykn SMS-n argachuu danda'u."
+    "introWithReminders": "Maamiltoota dawaa tokko yeroo idilee bitanii fi yeroon isaanii amma ga'e (torban tokko dura hanga torban lama booda). Maamiltoonni yaadachiisaaf eeyyaman qoricha tokkoof torbanitti ergaa tokko Telegram ykn SMS-n argachuu danda'u.",
+    "consentOn": "Yaadachiisa qorichaa: banaa dha. Maamilli eeyyameera.",
+    "consentOff": "Yaadachiisa qorichaa: cufaa dha."
   }
 }

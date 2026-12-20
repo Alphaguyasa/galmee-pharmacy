@@ -135,3 +135,53 @@ export function RefillReminderControl({ customerId, itemId, customerName, consen
     </>
   );
 }
+
+/** Customer page: whether this customer said yes to refill reminders, with the yes / stop buttons. */
+export function RefillConsentCard({ customerId, customerName, consented }: { customerId: string; customerName: string; consented: boolean }) {
+  const t = useTranslations("refills");
+  const [on, setOn] = useState(consented);
+  const [asking, setAsking] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+
+  const save = (next: boolean) =>
+    start(async () => {
+      const r = await recordRefillConsent({ customerId, on: next });
+      if (r.ok) {
+        setOn(next);
+        setAsking(false);
+        setError(null);
+      } else setError(t(`reminderError.${r.code}` as "reminderError.generic"));
+    });
+
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border bg-card p-3">
+      <p className="min-w-0 flex-1 basis-44 text-sm">
+        {on ? <BellRing className="mr-1.5 inline size-4 text-money-in" aria-hidden /> : null}
+        {on ? t("consentOn") : t("consentOff")}
+      </p>
+      {on ? (
+        <Button type="button" variant="outline" className="h-11" disabled={pending} onClick={() => save(false)}>
+          {t("consentStop")}
+        </Button>
+      ) : (
+        <Button type="button" variant="outline" className="h-11" onClick={() => setAsking(true)}>
+          <BellPlus className="size-4" aria-hidden />
+          {t("consentButton")}
+        </Button>
+      )}
+      {error && !asking ? <p className="basis-full text-sm font-semibold text-urgent" role="alert">{error}</p> : null}
+      <Sheet open={asking} onClose={() => setAsking(false)} title={t("consentTitle")} closeLabel={t("close")}>
+        <div className="grid gap-3">
+          <p>{t("consentAsk", { name: customerName })}</p>
+          <p className="text-sm text-muted-foreground">{t("consentNote")}</p>
+          {error ? <p className="text-sm font-semibold text-urgent" role="alert">{error}</p> : null}
+          <Button type="button" className="h-12" disabled={pending} onClick={() => save(true)}>
+            <Check className="size-4" aria-hidden />
+            {t("consentYes")}
+          </Button>
+        </div>
+      </Sheet>
+    </div>
+  );
+}

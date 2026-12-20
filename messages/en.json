@@ -904,6 +904,8 @@
       "generic": "Could not send. Try again."
     },
     "close": "Close",
-    "introWithReminders": "Customers who buy the same medicine at a steady pace and are due about now (from a week before to two weeks after). Customers who said yes to reminders can also get one message per medicine a week, by Telegram or SMS."
+    "introWithReminders": "Customers who buy the same medicine at a steady pace and are due about now (from a week before to two weeks after). Customers who said yes to reminders can also get one message per medicine a week, by Telegram or SMS.",
+    "consentOn": "Refill reminders: on. The customer said yes.",
+    "consentOff": "Refill reminders: off."
   }
 }

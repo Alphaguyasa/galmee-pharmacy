@@ -11,6 +11,8 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { getCustomer, getStatement } from "@/server/dal/customers";
+import { RefillConsentCard } from "@/components/refill-reminder-control";
+import { getReminderState } from "@/server/dal/refill-reminders";
 import { getCustomerRepeats } from "@/server/dal/refills";
 import { itemName } from "@/lib/format";
 
@@ -19,10 +21,11 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
   if (!parsed.success) notFound();
   const id = parsed.data;
 
-  const [customer, entries, repeats, t, tr, locale] = await Promise.all([
+  const [customer, entries, repeats, reminders, t, tr, locale] = await Promise.all([
     getCustomer(id),
     getStatement(id),
     getCustomerRepeats(id).catch(() => []),
+    getReminderState([id]),
     getTranslations("customers"),
     getTranslations("refills"),
     getLocale() as Promise<Locale>,
@@ -55,6 +58,9 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
       {repeats.length > 0 ? (
         <section aria-labelledby="regular-meds" className="grid gap-2">
           <h2 id="regular-meds" className="font-semibold">{tr("regularTitle")}</h2>
+          {reminders.enabled ? (
+            <RefillConsentCard customerId={customer.id} customerName={customer.name} consented={reminders.consented.has(customer.id)} />
+          ) : null}
           <ul className="divide-y rounded-lg border bg-card px-4">
             {repeats.map((r) => (
               <li key={r.itemId} className="grid gap-0.5 py-3">
