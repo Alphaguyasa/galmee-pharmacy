@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
 import { GalmeeWordmark } from "@/components/galmee/brand";
+import { TrustLink } from "@/components/galmee/trust-screen";
 import { VerifyScreen } from "@/components/galmee/verify-screen";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "@/lib/supabase/env";
@@ -22,6 +23,7 @@ export default async function Page() {
         <LanguageSwitcher />
       </div>
       <VerifyScreen lang={locale} supabaseUrl={SUPABASE_URL} publishableKey={SUPABASE_PUBLISHABLE_KEY} />
+      <TrustLink lang={locale} className="mt-auto text-center" />
     </main>
   );
 }
