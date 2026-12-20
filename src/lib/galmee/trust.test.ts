@@ -47,6 +47,13 @@ describe("trust sections", () => {
     expect(pendingFeatures(c)).toEqual(["restore_drills"]);
   });
 
+  it("uses the app's own words for a feature when it gives them", () => {
+    const c = checklist(false);
+    c.offline_queue = { live: true, evidence: "t", text: { en: "Fee payments wait on the phone.", am: "ክፍያ", om: "Kaffaltii" } };
+    expect(trustSections("en", c)).toEqual([{ id: "offline", question: "What if the power or network goes down?", answer: ["Fee payments wait on the phone."] }]);
+    expect(trustSections("om", c)[0].answer).toEqual(["Kaffaltii"]);
+  });
+
   it("falls back to English for an unknown language", () => {
     expect(trustSections("fr", checklist(true))[0].question).toBe("Whose data is it?");
   });

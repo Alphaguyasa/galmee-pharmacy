@@ -44,8 +44,12 @@ export const TRUST_FEATURES: readonly TrustFeature[] = [
   "monday_numbers",
 ];
 
-/** One row of an app's claims checklist: is the feature live here, and what proves it. */
-export type TrustClaim = { live: boolean; evidence: string };
+/**
+ * One row of an app's claims checklist: is the feature live here, and what proves it.
+ * `text` replaces the kit's sentence for this feature when the app's words differ
+ * (e.g. a school queues fee payments, not sales); give all three languages.
+ */
+export type TrustClaim = { live: boolean; evidence: string; text?: Record<TrustLang, string> };
 export type TrustChecklist = Record<TrustFeature, TrustClaim>;
 
 type Text = Record<TrustLang, string>;
@@ -261,7 +265,7 @@ export type TrustSection = { id: string; question: string; answer: string[] };
 export function trustSections(lang: string, checklist: TrustChecklist): TrustSection[] {
   const l = trustLang(lang);
   return TRUST_SECTIONS.flatMap((section) => {
-    const answer = section.sentences.filter((s) => checklist[s.feature]?.live === true).map((s) => s.text[l]);
+    const answer = section.sentences.filter((s) => checklist[s.feature]?.live === true).map((s) => (checklist[s.feature]?.text ?? s.text)[l]);
     return answer.length ? [{ id: section.id, question: section.question[l], answer }] : [];
   });
 }
