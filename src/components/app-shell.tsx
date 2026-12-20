@@ -15,6 +15,8 @@ type ShellProps = {
   roleLabel: string;
   /** The raw role, for who may discard a refused offline sale. */
   role: string;
+  /** A strip under the header for every screen, e.g. which book is open. */
+  notice?: React.ReactNode;
   children: React.ReactNode;
 };
 
@@ -36,7 +38,7 @@ function TenantBadge({
   );
 }
 
-export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role, children }: ShellProps) {
+export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role, notice, children }: ShellProps) {
   const [t, tCommon] = await Promise.all([getTranslations("auth"), getTranslations("common")]);
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr]">
@@ -87,6 +89,7 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role,
           </div>
         </header>
         <OfflineBanner label={tCommon("offline")} />
+        {notice}
         <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pt-4 pb-24 md:p-8">{children}</main>
       </div>
 

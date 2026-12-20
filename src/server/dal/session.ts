@@ -7,7 +7,7 @@ import type { Enums } from "@/lib/database.types";
 export type SessionDTO = {
   userId: string;
   profile: { fullName: string; role: Enums<"user_role"> };
-  tenant: { id: string; name: string; logoUrl: string | null };
+  tenant: { id: string; name: string; logoUrl: string | null; createdAt: string };
 };
 
 /** Verified user id (getClaims checks the JWT signature), or null. */
@@ -32,7 +32,7 @@ export const getSession = cache(async (): Promise<SessionDTO> => {
   const supabase = await createClient();
   const { data: profile } = await supabase
     .from("profiles")
-    .select("tenant_id, full_name, role, active, tenants(id, name, logo_url)")
+    .select("tenant_id, full_name, role, active, tenants(id, name, logo_url, created_at)")
     .eq("user_id", userId)
     .maybeSingle();
   if (!profile || !profile.tenants) redirect("/onboarding");
@@ -44,6 +44,6 @@ export const getSession = cache(async (): Promise<SessionDTO> => {
   return {
     userId,
     profile: { fullName: profile.full_name, role: profile.role },
-    tenant: { id: profile.tenants.id, name: profile.tenants.name, logoUrl: profile.tenants.logo_url },
+    tenant: { id: profile.tenants.id, name: profile.tenants.name, logoUrl: profile.tenants.logo_url, createdAt: profile.tenants.created_at },
   };
 });
