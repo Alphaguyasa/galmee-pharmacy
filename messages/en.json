@@ -880,6 +880,30 @@
     "empty": "No steady repeat buyers are due now. A customer shows here after buying the same medicine three times at a steady pace.",
     "capped": "Only the latest 8000 named sales were read.",
     "regularTitle": "Regular medicines",
-    "nextOn": "Next about {date}"
+    "nextOn": "Next about {date}",
+    "remind": "Remind",
+    "remindFor": "Send {name} a reminder",
+    "reminderSent": "Reminder sent this week",
+    "consentButton": "Said yes to reminders",
+    "consentTitle": "Reminders for this customer",
+    "consentAsk": "Ask {name}: “May we send you a message when your medicine is due?”",
+    "consentNote": "Record it only if the customer says yes. They can say stop at any time and you record it here.",
+    "consentYes": "They said yes",
+    "consentStop": "Customer said stop",
+    "sendTitle": "Send a reminder",
+    "sendIntro": "{name} gets this message, by Telegram if they use it, otherwise by SMS:",
+    "send": "Send",
+    "queuedTelegram": "Reminder sent by Telegram",
+    "queuedSms": "Reminder queued as SMS (goes out once text messages are switched on)",
+    "reminderError": {
+      "no_consent": "This customer has not said yes to reminders.",
+      "recently_sent": "A reminder for this medicine went out in the last 7 days.",
+      "no_contact": "No Telegram and no valid phone number for this customer.",
+      "not_found": "Customer or medicine not found.",
+      "unavailable": "Reminders are not switched on yet.",
+      "generic": "Could not send. Try again."
+    },
+    "close": "Close",
+    "introWithReminders": "Customers who buy the same medicine at a steady pace and are due about now (from a week before to two weeks after). Customers who said yes to reminders can also get one message per medicine a week, by Telegram or SMS."
   }
 }

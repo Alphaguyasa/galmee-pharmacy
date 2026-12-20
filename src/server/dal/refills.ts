@@ -11,6 +11,8 @@ const LOOKBACK_DAYS = 200;
 export type RefillRowDTO = RefillDue & {
   customerName: string;
   phone: string | null;
+  /** The customer has bound Telegram (reminders go there first). */
+  onTelegram: boolean;
   names: { en: string; am: string | null; om: string | null };
 };
 
@@ -61,7 +63,7 @@ export async function getRefillsDue(now: Date = new Date()): Promise<{ rows: Ref
   if (due.length === 0) return { rows: [], capped };
 
   const [customers, items] = await Promise.all([
-    supabase.from("customers").select("id, name, phone").in("id", [...new Set(due.map((d) => d.customerId))]),
+    supabase.from("customers").select("id, name, phone, telegram_chat_id").in("id", [...new Set(due.map((d) => d.customerId))]),
     supabase.from("items").select("id, name_en, name_am, name_om").in("id", [...new Set(due.map((d) => d.itemId))]),
   ]);
   if (customers.error || items.error) throw new Error("refills_names_failed");
@@ -72,7 +74,7 @@ export async function getRefillsDue(now: Date = new Date()): Promise<{ rows: Ref
     .map((d) => {
       const cu = c.get(d.customerId)!;
       const it = i.get(d.itemId)!;
-      return { ...d, customerName: cu.name, phone: cu.phone?.trim() || null, names: { en: it.name_en, am: it.name_am, om: it.name_om } };
+      return { ...d, customerName: cu.name, phone: cu.phone?.trim() || null, onTelegram: Boolean(cu.telegram_chat_id?.trim()), names: { en: it.name_en, am: it.name_am, om: it.name_om } };
     });
   return { rows, capped };
 }

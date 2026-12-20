@@ -7,6 +7,9 @@ import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { itemName } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { RefillReminderControl } from "@/components/refill-reminder-control";
+import { reminderKey } from "@/lib/refill-reminder";
+import { getReminderState } from "@/server/dal/refill-reminders";
 import { getRefillsDue } from "@/server/dal/refills";
 
 export default async function RefillsPage() {
@@ -15,6 +18,7 @@ export default async function RefillsPage() {
     getTranslations("refills"),
     getLocale() as Promise<Locale>,
   ]);
+  const reminders = await getReminderState(rows.map((r) => r.customerId));
 
   return (
     <div className="grid max-w-2xl gap-5">
@@ -24,7 +28,7 @@ export default async function RefillsPage() {
           {t("back")}
         </Link>
         <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
-        <p className="text-sm text-muted-foreground">{t("intro")}</p>
+        <p className="text-sm text-muted-foreground">{t(reminders.enabled ? "introWithReminders" : "intro")}</p>
       </div>
 
       {rows.length === 0 ? (
@@ -33,7 +37,7 @@ export default async function RefillsPage() {
         <ul className="divide-y rounded-lg border bg-card px-4">
           {rows.map((r) => (
             <li key={`${r.customerId}:${r.itemId}`} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-3">
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1 basis-44">
                 <Link href={`/customers/${r.customerId}`} className="block font-semibold break-words hover:underline">
                   {r.customerName}
                 </Link>
@@ -50,6 +54,16 @@ export default async function RefillsPage() {
                   <Phone className="size-4" aria-hidden />
                   {t("call")}
                 </a>
+              ) : null}
+              {reminders.enabled ? (
+                <RefillReminderControl
+                  customerId={r.customerId}
+                  itemId={r.itemId}
+                  customerName={r.customerName}
+                  consented={reminders.consented.has(r.customerId)}
+                  recent={reminders.recent.has(reminderKey(r.customerId, r.itemId))}
+                  hasContact={r.onTelegram || /^\+?\d{9,15}$/.test((r.phone ?? "").replace(/[\s-]/g, ""))}
+                />
               ) : null}
             </li>
           ))}

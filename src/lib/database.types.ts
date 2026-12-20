@@ -938,6 +938,34 @@ export type Database = {
         Update: never
         Relationships: []
       }
+      ph_refill_consents: {
+        Row: {
+          customer_id: string
+          given_at: string
+          given_by: string
+          tenant_id: string
+          withdrawn_at: string | null
+          withdrawn_by: string | null
+        }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
+      ph_refill_reminders: {
+        Row: {
+          channel: string
+          created_at: string
+          customer_id: string
+          id: string
+          item_id: string
+          notification_id: string
+          sent_by: string
+          tenant_id: string
+        }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
       ph_receipt_sends: {
         Row: {
           created_at: string
@@ -1322,6 +1350,14 @@ export type Database = {
         }[]
       }
       ph_load_demo_data: { Args: never; Returns: number }
+      ph_queue_refill_reminder: {
+        Args: { p_body: string; p_customer: string; p_item: string }
+        Returns: Json
+      }
+      ph_set_refill_consent: {
+        Args: { p_customer: string; p_on: boolean }
+        Returns: boolean
+      }
       ph_queue_sale_receipt: {
         Args: { p_body: string; p_sale: string }
         Returns: string

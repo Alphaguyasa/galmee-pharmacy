@@ -880,6 +880,30 @@
     "empty": "Amma maamilli idilee ga'e hin jiru. Maamilli tokko dawaa tokko yeroo idileen si'a sadii erga bitee booda asitti mul'ata.",
     "capped": "Gurgurtaa maqaan galmaa'e 8000 dhumaa qofatu dubbifame.",
     "regularTitle": "Dawaawwan yeroo idileen bitaman",
-    "nextOn": "Kan itti aanu gara {date}"
+    "nextOn": "Kan itti aanu gara {date}",
+    "remind": "Yaadachiisi",
+    "remindFor": "{name}f yaadachiisa ergi",
+    "reminderSent": "Torban kana yaadachiisni ergameera",
+    "consentButton": "Yaadachiisaaf eeyyamaniiru",
+    "consentTitle": "Yaadachiisa maamila kanaaf",
+    "consentAsk": "{name} gaafadhaa: “Yeroo qorichi keessan ga'u ergaa isiniif erguu dandeenyaa?”",
+    "consentNote": "Maamilli eeyyee yoo jedhe qofa galmeessaa. Yeroo kamiyyuu dhaabi jechuu danda'u; as galmeessitu.",
+    "consentYes": "Eeyyee jedhaniiru",
+    "consentStop": "Maamilli dhaabi jedheera",
+    "sendTitle": "Yaadachiisa ergi",
+    "sendIntro": "{name} ergaa kana argatu; Telegram yoo qabaatan Telegramiin, yoo hin qabaatin SMS-n:",
+    "send": "Ergi",
+    "queuedTelegram": "Yaadachiisni Telegramiin ergameera",
+    "queuedSms": "Yaadachiisni akka SMS-tti tarreeffameera (yeroo SMS banamu ergama)",
+    "reminderError": {
+      "no_consent": "Maamilli kun yaadachiisaaf hin eeyyamne.",
+      "recently_sent": "Qoricha kanaaf guyyoota 7 darban keessatti yaadachiisni ergameera.",
+      "no_contact": "Maamila kanaaf Telegramis lakkoofsi bilbilaa sirriinis hin jiru.",
+      "not_found": "Maamilli ykn qorichi hin argamne.",
+      "unavailable": "Yaadachiisni ammallee hin banamne.",
+      "generic": "Erguun hin danda'amne. Irra deebi'aa yaalaa."
+    },
+    "close": "Cufi",
+    "introWithReminders": "Maamiltoota dawaa tokko yeroo idilee bitanii fi yeroon isaanii amma ga'e (torban tokko dura hanga torban lama booda). Maamiltoonni yaadachiisaaf eeyyaman qoricha tokkoof torbanitti ergaa tokko Telegram ykn SMS-n argachuu danda'u."
   }
 }
