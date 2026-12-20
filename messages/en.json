@@ -315,7 +315,15 @@
       "errortimes": "1 to 6 times a day.",
       "errordays": "1 to 90 days.",
       "errorpackSize": "Tablets in one strip or pack: a whole number from 1 to 1000."
-    }
+    },
+    "voiceHold": "Hold and say the sale",
+    "voiceListening": "Listening… let go when done",
+    "voiceReading": "Reading what you said…",
+    "voiceDenied": "The microphone is blocked. Allow it in the browser settings, or type.",
+    "voiceHeard": "Heard: {qty} × {name}. Pick it below to add it.",
+    "voiceUnclear": "I didn't catch that. Say it again, or type it.",
+    "voiceOverCap": "Voice is used up for today. Please type.",
+    "voiceFailed": "Voice didn't work just now. Please type."
   },
   "reports": {
     "title": "Daily closing",

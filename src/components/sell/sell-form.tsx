@@ -11,6 +11,8 @@ import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { BarcodeScanner } from "./barcode-scanner";
+import { MicButton } from "@/components/galmee/mic-button";
+import { readSpokenSale } from "@/actions/voice";
 import { CourseCalculator } from "./course-calculator";
 import { rememberCourses, type Course } from "@/lib/course-memory";
 import { WalkoutButton } from "@/components/walkouts/walkout-button";
@@ -36,10 +38,13 @@ function blockReason(item: SellableItemDTO): "expiredStock" | "outOfStock" | "no
 export function SellForm({
   customers,
   canOverride,
+  voice = false,
 }: {
   customers: { id: string; name: string }[];
   /** Owners and managers may sell on credit past a customer's limit with a reason. */
   canOverride: boolean;
+  /** Show the hold-to-talk button (the deployment has voice switched on; each recording is capped per business). */
+  voice?: boolean;
 }) {
   const t = useTranslations("sell");
   const tCustomers = useTranslations("customers");
@@ -64,6 +69,9 @@ export function SellForm({
   const [lastSaleId, setLastSaleId] = useState<string | null>(null);
   // Result of the last scan, shown under the search box where the cashier is looking.
   const [scanNote, setScanNote] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
+  // A spoken sale only fills the search and the payment; the quantity waits here until the person picks the item.
+  const [voiceBusy, setVoiceBusy] = useState(false);
+  const voiceQty = useRef<number | null>(null);
   // Set when the database refused a credit sale for the limit: how far over, for this cart only.
   const [over, setOver] = useState<number | null>(null);
   const [reason, setReason] = useState("");
@@ -155,10 +163,12 @@ export function SellForm({
   function addToCart(item: SellableItemDTO) {
     setMessage(null);
     clearOver();
+    const add = voiceQty.current ?? 1;
+    voiceQty.current = null;
     setCart((lines) =>
       lines.some((l) => l.item.itemId === item.itemId)
-        ? lines.map((l) => (l.item.itemId === item.itemId ? { ...l, qty: Math.min(l.qty + 1, item.qtyOnHand) } : l))
-        : [...lines, { item, qty: 1 }],
+        ? lines.map((l) => (l.item.itemId === item.itemId ? { ...l, qty: Math.min(l.qty + add, item.qtyOnHand) } : l))
+        : [...lines, { item, qty: Math.max(1, Math.min(add, item.qtyOnHand)) }],
     );
     setQuery("");
     setResults([]);
@@ -193,6 +203,34 @@ export function SellForm({
       setSearchState("done");
     } catch {
       if (id === latestSearch.current) setSearchState("error");
+    }
+  }
+
+  async function onSpoken(audio: Blob, seconds: number) {
+    const form = new FormData();
+    form.set("audio", audio);
+    form.set("seconds", String(Math.round(seconds * 10) / 10));
+    form.set("lang", locale);
+    setVoiceBusy(true);
+    setScanNote(null);
+    try {
+      const r = await readSpokenSale(form);
+      if (!r.ok) {
+        const key = r.reason === "unclear" ? "voiceUnclear" : r.reason === "over_cap" ? "voiceOverCap" : "voiceFailed";
+        setScanNote({ tone: "error", text: t(key) });
+        return;
+      }
+      onSearch(r.draft.item);
+      voiceQty.current = r.draft.qty;
+      if ((PAYMENTS as readonly string[]).includes(r.draft.method)) {
+        setPayment(r.draft.method as Payment);
+        clearOver();
+      }
+      setScanNote({ tone: "ok", text: t("voiceHeard", { qty: r.draft.qty, name: r.draft.item }) });
+    } catch {
+      setScanNote({ tone: "error", text: t("voiceFailed") });
+    } finally {
+      setVoiceBusy(false);
     }
   }
 
@@ -319,11 +357,22 @@ export function SellForm({
               autoComplete="off"
               spellCheck={false}
               value={query}
-              onChange={(e) => onSearch(e.target.value)}
+              onChange={(e) => {
+                voiceQty.current = null; // typing replaces what was heard
+                onSearch(e.target.value);
+              }}
             />
           </div>
         </div>
         <BarcodeScanner disabled={locked} onCode={onScanned} />
+        {voice ? (
+          <MicButton
+            labels={{ hold: t("voiceHold"), listening: t("voiceListening"), reading: t("voiceReading"), denied: t("voiceDenied") }}
+            disabled={locked}
+            busy={voiceBusy}
+            onRecorded={(audio, seconds) => void onSpoken(audio, seconds)}
+          />
+        ) : null}
         <p
           aria-live="polite"
           className={`text-sm empty:hidden ${scanNote ? `font-semibold ${scanNote.tone === "ok" ? "text-primary" : "text-expiry-red"}` : "text-muted-foreground"}`}

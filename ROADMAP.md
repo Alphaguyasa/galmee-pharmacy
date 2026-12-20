@@ -113,6 +113,7 @@
 - [x] Dose sticker starts from the course worked out at the till for that sale (how much each time, times a day, days), remembered on the phone for a day; a saved sticker opens as saved
 - [x] Common regimens can be moved up and down, so the ones used most sit first on the dose-label form
 - [x] Printed buy list shows the suggested quantity above each blank (two weeks of sales or the reorder level, minus the shelf; what was asked for on walk-outs), the same figure the order screen starts from
+- [ ] Spoken sales: hold the mic on the sell screen and say "ሁለት ፓራሲታሞል በዱቤ"; the medicine is looked up, the quantity and payment are filled in, and the sale is only recorded after the usual tap. Spoken Amharic numbers understood; a daily voice allowance per pharmacy; off until switched on for the deployment (screen and speech reading built; waits for the allowance in the database and a speech key)
 
 ## M-repeat: customers who come back
 

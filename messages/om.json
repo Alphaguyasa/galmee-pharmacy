@@ -315,7 +315,15 @@
       "errortimes": "Guyyaatti si'a 1 hanga 6.",
       "errordays": "Guyyaa 1 hanga 90.",
       "errorpackSize": "Kiniinii istiriippii ykn paakii tokko keessa: lakkoofsa guutuu 1 hanga 1000."
-    }
+    },
+    "voiceHold": "Qabadhaa gurgurtaa dubbadhaa",
+    "voiceListening": "Dhaggeeffachaa jira… yeroo xumurtan gadhiisaa",
+    "voiceReading": "Waan dubbattan dubbisaa jira…",
+    "voiceDenied": "Maaykiroofoonni cufameera. Qindaa'ina brawuzaraa keessatti eeyyamaa, yookaan barreessaa.",
+    "voiceHeard": "Kan dhaga'e: {qty} × {name}. Dabaluuf gadii filadhaa.",
+    "voiceUnclear": "Hin hubanne. Irra deebi'aa dubbadhaa, yookaan barreessaa.",
+    "voiceOverCap": "Sagaleen har'aa dhumateera. Maaloo barreessaa.",
+    "voiceFailed": "Sagaleen amma hin hojjenne. Maaloo barreessaa."
   },
   "reports": {
     "title": "Cufiinsa guyyaa",
