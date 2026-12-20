@@ -218,3 +218,33 @@
     break-inside: avoid;
   }
 }
+
+/* One-page pitch: only the sheet prints, on A5, black on white. */
+@media print {
+  body:has(.galmee-a5-sheet) * {
+    visibility: hidden;
+  }
+  body:has(.galmee-a5-sheet) .galmee-a5-sheet,
+  body:has(.galmee-a5-sheet) .galmee-a5-sheet * {
+    visibility: visible;
+    color: #000 !important;
+  }
+  .galmee-a5-sheet {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 148mm;
+    max-width: 148mm;
+    border: 0;
+    padding: 10mm;
+    background: #fff;
+  }
+}
+@media print and (min-width: 0) {
+  @page galmee-a5 {
+    size: A5;
+    margin: 0;
+  }
+  .galmee-a5-sheet {
+    page: galmee-a5;
+  }
+}
