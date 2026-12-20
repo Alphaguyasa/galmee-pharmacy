@@ -35,6 +35,8 @@ export type ReceiptData = {
   /** "verify": the QR is a signed-receipt check; it gets a caption, prints larger and is left out of fixed-width text. */
   qrPurpose?: "verify";
   footer?: string;
+  /** One referral line (from `referralFooterLine` in ./referral), printed above the brand line; absent when switched off. */
+  referralLine?: string | null;
 };
 
 type Strings = {
@@ -131,7 +133,7 @@ export function receiptModel(data: ReceiptData): ReceiptModel {
   if (t.paid > due && data.kind !== "repayment") totals.push({ label: s.change, value: receiptAmount(t.paid - due) });
   if (t.balanceAfter != null) totals.push({ label: s.balanceAfter, value: `${receiptAmount(t.balanceAfter)} ${s.currency}` });
 
-  const footer = [data.footer ?? s.thanks, data.no ? `${s.brand} · ${data.no}` : s.brand];
+  const footer = [data.footer ?? s.thanks, ...(data.referralLine ? [data.referralLine] : []), data.no ? `${s.brand} · ${data.no}` : s.brand];
   return { header, title: s.title[data.kind] ?? s.title.sale, meta, lines, totals, footer, ...qrOf(data, s) };
 }
 
@@ -228,6 +230,7 @@ export function renderTelegramText(data: ReceiptData): string {
     ...m.totals.map((x) => (x.strong ? `<b>${escapeHtml(`${x.label}: ${x.value}`)}</b>` : escapeHtml(`${x.label}: ${x.value}`))),
     ...(m.qr && m.qrNote ? [`<a href="${escapeHtml(m.qr).replace(/"/g, "&quot;")}">${escapeHtml(m.qrNote)}</a>`] : m.qr ? [escapeHtml(m.qr)] : []),
     "",
+    ...(data.kind !== "summary" && data.referralLine ? [escapeHtml(data.referralLine)] : []),
     escapeHtml(`— ${data.tenant.name} · ${s.brand}`),
   ];
   const items = m.lines.map((l) => escapeHtml(l.detail ? `${l.name}\n  ${l.detail} = ${l.total}` : `${l.name} — ${l.total}`));
