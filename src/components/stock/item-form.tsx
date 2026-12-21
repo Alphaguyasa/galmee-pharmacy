@@ -1,11 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { addItem, type ItemFormState } from "@/actions/stock";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { BarcodeScanner } from "@/components/sell/barcode-scanner";
 
 const UNITS = ["strip", "bottle", "sachet", "tube", "tablet", "pack", "piece", "pair", "roll", "bag"] as const;
 const INITIAL: ItemFormState = {};
@@ -23,6 +24,8 @@ export function ItemForm() {
   const t = useTranslations("newItem");
   const tStock = useTranslations("stock");
   const [state, action, pending] = useActionState(addItem, INITIAL);
+  const skuRef = useRef<HTMLInputElement>(null);
+  const priceRef = useRef<HTMLInputElement>(null);
 
   return (
     <form action={action} className="grid gap-4">
@@ -45,10 +48,30 @@ export function ItemForm() {
             ))}
           </select>
         </div>
-        <Field id="sku" label={t("sku")} maxLength={40} spellCheck={false} autoCapitalize="characters" />
+        <Field
+          id="sku"
+          ref={skuRef}
+          label={t("sku")}
+          maxLength={40}
+          spellCheck={false}
+          autoCapitalize="characters"
+          enterKeyHint="next"
+          onKeyDown={(e) => {
+            // A typing barcode scanner ends with Enter: go on to the price instead of sending a half-filled form.
+            if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+            e.preventDefault();
+            priceRef.current?.focus();
+          }}
+        />
       </div>
+      <BarcodeScanner
+        onCode={(code) => {
+          if (skuRef.current) skuRef.current.value = code.trim().slice(0, 40);
+          priceRef.current?.focus();
+        }}
+      />
       <div className="grid grid-cols-2 gap-3">
-        <Field id="price" label={t("price")} inputMode="decimal" required className="num" />
+        <Field id="price" ref={priceRef} label={t("price")} inputMode="decimal" required className="num" />
         <Field id="cost" label={t("cost")} inputMode="decimal" required className="num" />
       </div>
       <Field id="reorderLevel" label={t("reorderLevel")} inputMode="decimal" defaultValue="0" className="num" />
