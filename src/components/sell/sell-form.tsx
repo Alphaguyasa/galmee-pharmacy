@@ -22,6 +22,7 @@ import type { SellableItemDTO } from "@/server/dal/sales";
 import { getOffline } from "@/lib/offline";
 import { loadCatalogue, saveCatalogue, searchCatalogue, type SellCatalogue } from "@/lib/sell-catalogue";
 import { sendSaleOrQueue, type QueuedSaleResult, type SaleInput } from "@/lib/offline-sale";
+import { pickOnEnter } from "@/lib/sell-enter";
 
 const PAYMENTS = ["cash", "telebirr", "cbe_birr", "bank", "credit"] as const;
 type Payment = (typeof PAYMENTS)[number];
@@ -206,6 +207,34 @@ export function SellForm({
     }
   }
 
+  /** Enter in the search box: a keyboard-wedge scanner's code, or the only match, goes into the cart (see sell-enter). */
+  async function onEnter(typed: string) {
+    if (typed.trim() === "" || locked) return;
+    if (timer.current) clearTimeout(timer.current);
+    const id = ++latestSearch.current;
+    setScanNote(null);
+    setSearchState("loading");
+    try {
+      const rows = await find(typed.trim());
+      if (id !== latestSearch.current) return;
+      if (rows === null) throw new Error("no_catalogue");
+      const pick = pickOnEnter(typed, rows, (r) => blockReason(r) === null);
+      if (pick.kind === "add") {
+        addToCart(pick.item);
+        setScanNote({ tone: "ok", text: t("scanAdded", { name: itemName(pick.item.names, locale) }) });
+      } else if (pick.kind === "not_found") {
+        setResults([]);
+        setSearchState("idle");
+        setScanNote({ tone: "error", text: t("scanNotFound", { code: typed.trim() }) });
+      } else {
+        setResults(pick.items);
+        setSearchState("done");
+      }
+    } catch {
+      if (id === latestSearch.current) setSearchState("error");
+    }
+  }
+
   async function onSpoken(audio: Blob, seconds: number) {
     const form = new FormData();
     form.set("audio", audio);
@@ -357,9 +386,15 @@ export function SellForm({
               autoComplete="off"
               spellCheck={false}
               value={query}
+              enterKeyHint="search"
               onChange={(e) => {
                 voiceQty.current = null; // typing replaces what was heard
                 onSearch(e.target.value);
+              }}
+              onKeyDown={(e) => {
+                if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+                e.preventDefault();
+                void onEnter(e.currentTarget.value);
               }}
             />
           </div>

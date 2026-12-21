@@ -134,3 +134,8 @@
 - [ ] Sign out all devices: the owner ends every session of a staff member (lost phone, someone who left) and anyone can end their own; old sign-ins lose access at once (screen built; switches on with the database part)
 - [x] Password asked again for sensitive changes when it was last typed more than 15 minutes ago: staff roles, deactivating, signing someone else out, and the full-data download (checked on the server from the sign-in time in the session token)
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it, history that cannot be edited, offline selling, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped (claims checklist checked by tests). `/.well-known/security.txt` with a contact and an expiry that never runs out; link on the login, sign-up and receipt-check pages
+
+## M-polish: shop-floor details
+
+- [x] The till fits a 360 px phone in Afaan Oromo too (the long Clear / Record sale labels wrap instead of widening the page); sell, stock, supplier, receiving, repayment and public pages checked at 360 px in am/om/en
+- [x] Barcode scanners that type (USB or Bluetooth) work at the till: the code and Enter put the medicine with exactly that code into the cart; Enter on a search with one sellable result takes it; an unknown code says so; offline it uses the phone's copy of the list
