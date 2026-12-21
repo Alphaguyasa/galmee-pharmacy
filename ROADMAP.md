@@ -142,3 +142,4 @@
 - [x] The same scanners work when receiving stock: the code and Enter pick the drug with exactly that code (or the only match) and the cursor moves to the quantity
 - [x] Phone camera barcode scan on the stock list (finds the box by its code) and when receiving stock (picks the drug, then the quantity), as on the till
 - [x] Adding a new medicine: scan its barcode into the code field with the camera or a typing scanner; the scanner's Enter moves on to the price instead of sending a half-filled form
+- [x] Share a credit customer's statement from the phone's share menu (Telegram, WhatsApp, SMS, or copy): balance and the last 5 entries with Ethiopian dates
