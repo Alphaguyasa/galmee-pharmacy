@@ -6,11 +6,11 @@ import { CashCount } from "@/components/reports/cash-count";
 import { ReportTabs } from "@/components/reports/report-tabs";
 import { checkRecentAuth, confirmPassword } from "@/actions/reauth";
 import { EmptyState } from "@/components/galmee/empty-state";
+import { EthDayField } from "@/components/galmee/eth-day-field";
 import { ReauthLink } from "@/components/galmee/reauth-link";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import type { Locale } from "@/i18n/config";
 import { addisToday, formatEthiopianDate, isIsoDay, shiftIsoDay } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/format";
@@ -62,22 +62,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
         <Link href={dayHref(shiftIsoDay(day, -1))} className={navLink} aria-label={t("previousDay")}>
           <ChevronLeft className="size-5" aria-hidden />
         </Link>
-        <form action="/reports" className="flex min-w-0 flex-1 gap-2">
-          <label htmlFor="closing-day" className="sr-only">
-            {t("dayLabel")}
-          </label>
-          <Input
-            id="closing-day"
-            name="day"
-            type="date"
-            defaultValue={day}
-            max={today}
-            className="num min-w-0 flex-1"
-          />
-          <button type="submit" aria-label={t("show")} className={navLink}>
-            <CalendarDays className="size-5" aria-hidden />
-          </button>
-        </form>
+        <p className="num min-w-0 flex-1 self-center text-center font-semibold">{formatEthiopianDate(day, locale)}</p>
         {isToday ? (
           <span aria-hidden className={cn(navLink, "pointer-events-none opacity-40")}>
             <ChevronRight className="size-5" />
@@ -88,6 +73,14 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
           </Link>
         )}
       </nav>
+      {/* Jump to any day, picked in the Ethiopian calendar. */}
+      <form action="/reports" className="grid gap-2 md:max-w-md">
+        <EthDayField name="day" label={t("dayLabel")} lang={locale} defaultValue={day} max={today} today={today} />
+        <button type="submit" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "justify-self-start")}>
+          <CalendarDays className="size-5" aria-hidden />
+          {t("show")}
+        </button>
+      </form>
 
       <MoneySummaryCard
         tone="in"
