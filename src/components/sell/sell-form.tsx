@@ -579,11 +579,12 @@ export function SellForm({
             </Link>
           ) : null}
 
-          <div className="grid grid-cols-[auto_1fr] gap-2">
-            <Button type="button" variant="outline" size="lg" disabled={pending || (cart.length === 0 && !locked)} onClick={() => { reset(); setMessage(null); }}>
+          {/* Labels may wrap to two lines (Afaan Oromo ones are long): the row must never push the page wider than the phone. */}
+          <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-2">
+            <Button type="button" variant="outline" size="lg" className="h-auto min-h-12 px-4 py-2 leading-tight whitespace-normal" disabled={pending || (cart.length === 0 && !locked)} onClick={() => { reset(); setMessage(null); }}>
               {t("clear")}
             </Button>
-            <Button type="button" size="lg" disabled={pending || cart.length === 0} aria-busy={pending} onClick={() => submit()}>
+            <Button type="button" size="lg" className="h-auto min-h-12 py-2 leading-tight whitespace-normal" disabled={pending || cart.length === 0} aria-busy={pending} onClick={() => submit()}>
               {t("confirm")}
             </Button>
           </div>
