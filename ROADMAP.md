@@ -143,3 +143,4 @@
 - [x] Phone camera barcode scan on the stock list (finds the box by its code) and when receiving stock (picks the drug, then the quantity), as on the till
 - [x] Adding a new medicine: scan its barcode into the code field with the camera or a typing scanner; the scanner's Enter moves on to the price instead of sending a half-filled form
 - [x] Share a credit customer's statement from the phone's share menu (Telegram, WhatsApp, SMS, or copy): balance and the last 5 entries with Ethiopian dates
+- [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); the choice is kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (checked by the contrast test and by axe in the screenshots script in both themes)

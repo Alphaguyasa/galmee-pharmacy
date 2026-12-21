@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { CalendarDays, ChevronRight, Send, Users } from "lucide-react";
@@ -6,8 +7,11 @@ import { DayCloseCard } from "@/components/galmee/day-close-card";
 import { HolidayAhead } from "@/components/galmee/holiday-ahead";
 import { HolidayLastYear } from "@/components/galmee/holiday-last-year";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
+import { ThemeChoice } from "@/components/galmee/theme-choice";
 import { addisDay } from "@/lib/galmee/eth-calendar";
 import { buildHolidayChecklist, nextHolidayToPlan } from "@/lib/galmee/holiday-checklist";
+import { parseTheme, THEME_COOKIE } from "@/lib/galmee/theme";
+import { setTheme } from "@/lib/galmee/theme-action";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/format";
@@ -31,6 +35,7 @@ export default async function HomePage() {
     getTranslations("customers"),
     getLocale() as Promise<Locale>,
   ]);
+  const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
   const plan = nextHolidayToPlan(addisToday);
   const history = plan ? await getHolidayHistory(plan.window, locale) : null;
   const checklist =
@@ -117,6 +122,8 @@ export default async function HomePage() {
         </span>
         <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
       </Link>
+      {/* On a phone the header has no room: the screen theme sits at the end of home (the side bar has it on wide screens). */}
+      <ThemeChoice value={theme} lang={locale} onChange={setTheme} className="md:hidden" />
     </div>
   );
 }

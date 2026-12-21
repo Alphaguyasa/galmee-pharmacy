@@ -6,7 +6,7 @@ import { expiryStatus } from "@/lib/expiry";
 import { cn } from "@/lib/utils";
 
 const STYLES = {
-  expired: { box: "border-expiry-red bg-expiry-red text-white", icon: OctagonX },
+  expired: { box: "border-expiry-red bg-expiry-red text-destructive-foreground", icon: OctagonX },
   red: { box: "border-expiry-red bg-expiry-red/10 text-expiry-red", icon: AlertTriangle },
   amber: { box: "border-expiry-amber bg-expiry-amber/10 text-expiry-amber", icon: CalendarClock },
   ok: { box: "border-shelf text-foreground", icon: CheckCircle2 },

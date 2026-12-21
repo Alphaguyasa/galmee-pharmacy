@@ -47,6 +47,7 @@ import { StaffList } from "./staff-list";
 import { SubscriptionView } from "./subscription-screen";
 import { SyncChip } from "./sync-chip";
 import { SyncStatus } from "./sync-status";
+import { ThemeChoice } from "./theme-choice";
 
 // The day-close card pings a server action; the check only renders it.
 vi.mock("@/actions/habit", () => ({ markHabit: async () => {} }));
@@ -179,6 +180,7 @@ const cases: Case[] = [
   ["StatusBadge", () => createElement(StatusBadge, { tone: "ok", icon: CheckCircle2 } as Parameters<typeof StatusBadge>[0], "Paid")],
   ["OfflineBanner", () => createElement(OfflineBanner, { label: "Offline: sales are kept and sent later" })],
   ["ShareTextButton", (lang) => createElement(ShareTextButton, { text: "You owe 40.00 ETB", lang })],
+  ["ThemeChoice", (lang) => createElement(ThemeChoice, { value: "system", lang, onChange: async () => {} })],
   ["BirrInput", () => createElement("label", null, "Amount", createElement(BirrInput, { unitLabel: "ETB", name: "amount" }))],
   ["HolidayAhead", (lang) => createElement(HolidayAhead, { today: "2027-01-01", lang: lang as "en" })],
   ["TrustScreen", (lang) => createElement(TrustScreen, { lang, checklist: TRUST_CHECKLIST, contact: "0911 000 000" })],

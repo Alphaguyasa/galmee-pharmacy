@@ -1,10 +1,14 @@
-import { getTranslations } from "next-intl/server";
+import { cookies } from "next/headers";
+import { getLocale, getTranslations } from "next-intl/server";
 import { LogOut } from "lucide-react";
 import { logout } from "@/actions/auth";
 import { AppNav } from "@/components/app-nav";
 import { OfflineBanner } from "@/components/galmee/offline-banner";
 import { OfflineSync } from "@/components/offline-sync";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { ThemeChoice } from "@/components/galmee/theme-choice";
+import { parseTheme, THEME_COOKIE } from "@/lib/galmee/theme";
+import { setTheme } from "@/lib/galmee/theme-action";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 
@@ -39,7 +43,13 @@ function TenantBadge({
 }
 
 export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role, notice, children }: ShellProps) {
-  const [t, tCommon] = await Promise.all([getTranslations("auth"), getTranslations("common")]);
+  const [t, tCommon, locale, store] = await Promise.all([
+    getTranslations("auth"),
+    getTranslations("common"),
+    getLocale(),
+    cookies(),
+  ]);
+  const theme = parseTheme(store.get(THEME_COOKIE)?.value);
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr]">
       <a
@@ -60,6 +70,7 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role,
             <div className="text-muted-foreground">{roleLabel}</div>
           </div>
           <LanguageSwitcher />
+          <ThemeChoice value={theme} lang={locale} onChange={setTheme} />
           <form action={logout}>
             <Button variant="outline" size="sm" className="w-full">
               <LogOut aria-hidden />
