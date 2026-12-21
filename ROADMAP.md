@@ -139,3 +139,4 @@
 
 - [x] The till fits a 360 px phone in Afaan Oromo too (the long Clear / Record sale labels wrap instead of widening the page); sell, stock, supplier, receiving, repayment and public pages checked at 360 px in am/om/en
 - [x] Barcode scanners that type (USB or Bluetooth) work at the till: the code and Enter put the medicine with exactly that code into the cart; Enter on a search with one sellable result takes it; an unknown code says so; offline it uses the phone's copy of the list
+- [x] The same scanners work when receiving stock: the code and Enter pick the drug with exactly that code (or the only match) and the cursor moves to the quantity

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useMemo, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { daysBetween, formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr, formatQty, itemName } from "@/lib/format";
+import { pickOnEnter } from "@/lib/sell-enter";
 import { cn } from "@/lib/utils";
 import type { ReceivableItemDTO, SupplierDTO } from "@/server/dal/purchasing";
 
@@ -76,15 +77,15 @@ export function ReceiveForm({
 
   const unitLabel = (unit: string) => (tStock.has(`units.${unit}`) ? tStock(`units.${unit}`) : unit);
 
-  const matches = useMemo(() => {
+  const allMatches = useMemo(() => {
     const needle = query.trim().toLowerCase();
     if (!needle) return [];
-    return items
-      .filter((it) =>
-        [it.names.en, it.names.am, it.names.om, it.sku].some((value) => value?.toLowerCase().includes(needle)),
-      )
-      .slice(0, 6);
+    return items.filter((it) =>
+      [it.names.en, it.names.am, it.names.om, it.sku].some((value) => value?.toLowerCase().includes(needle)),
+    );
   }, [items, query]);
+  const matches = allMatches.slice(0, 6);
+  const qtyRef = useRef<HTMLInputElement>(null);
 
   const today = new Date().toISOString().slice(0, 10);
   const expiryDays = draft.expiryDate ? daysBetween(draft.expiryDate) : null;
@@ -295,7 +296,18 @@ export function ReceiveForm({
               autoComplete="off"
               spellCheck={false}
               placeholder={t("itemSearch")}
+              enterKeyHint="search"
               onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                // A scanner that types the code and Enter (or Enter on a single match) picks the drug, then quantity.
+                if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+                e.preventDefault();
+                const pick = pickOnEnter(query, allMatches, () => true);
+                if (pick.kind === "add") {
+                  chooseItem(pick.item);
+                  requestAnimationFrame(() => qtyRef.current?.focus());
+                }
+              }}
             />
             {matches.length > 0 ? (
               <ul className="divide-y rounded-md border">
@@ -322,6 +334,7 @@ export function ReceiveForm({
             <Label htmlFor="qty">{t("qty")}</Label>
             <Input
               id="qty"
+              ref={qtyRef}
               className="num"
               inputMode="decimal"
               autoComplete="off"
