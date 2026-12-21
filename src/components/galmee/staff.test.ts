@@ -66,6 +66,9 @@ describe("staff rules", () => {
     expect(staffErrorKey('{"message":"last_owner"}')).toBe("last_owner");
     expect(staffErrorKey("self_change")).toBe("self_change");
     expect(staffErrorKey("not_a_member")).toBe("forbidden");
+    expect(staffErrorKey("not_allowed")).toBe("forbidden");
+    expect(staffErrorKey("Could not find the function public.staff_list without parameters")).toBe("unavailable");
+    expect(staffErrorKey("PGRST202")).toBe("unavailable");
     expect(staffErrorKey("too_many_invites")).toBe("too_many_invites");
     expect(staffErrorKey("boom")).toBe("generic");
     for (const lang of ["en", "am", "om"]) expect(staffStrings(lang).errors.last_owner.length).toBeGreaterThan(10);
