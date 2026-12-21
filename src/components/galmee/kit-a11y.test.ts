@@ -9,11 +9,27 @@
 import axe from "axe-core";
 import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Wallet } from "lucide-react";
-import { describe, expect, it } from "vitest";
+import { CheckCircle2, Wallet } from "lucide-react";
+import { describe, expect, it, vi } from "vitest";
 import { billingBanner, parseBillingStatus } from "@/lib/galmee/billing";
 import type { StaffInvite, StaffMember } from "@/lib/galmee/staff";
+import { TRUST_CHECKLIST } from "@/lib/trust-claims";
+import { NOTIFY_DEFAULTS } from "@/lib/galmee/notify-settings";
+import type { ExtractedRow } from "@/lib/galmee/notebook-extract";
 import { BillingBannerView } from "./billing-banner";
+import { BirrInput } from "./birr-input";
+import { DayCloseCard } from "./day-close-card";
+import { HolidayAhead } from "./holiday-ahead";
+import { MicButton } from "./mic-button";
+import { NotebookReviewScreen } from "./notebook-review-screen";
+import { NotifySettingsForm } from "./notify-settings-form";
+import { OfflineBanner } from "./offline-banner";
+import { QuickAddLoop } from "./quick-add-loop";
+import { ShareTextButton } from "./share-text-button";
+import { SigningKeysCard } from "./signing-keys-card";
+import { StatusBadge } from "./status-badge";
+import { TrustScreen } from "./trust-screen";
+import { VerifyPasteForm } from "./verify-screen";
 import { DataList } from "./data-list";
 import { EmptyState } from "./empty-state";
 import { EthDayField } from "./eth-day-field";
@@ -30,6 +46,9 @@ import { StaffList } from "./staff-list";
 import { SubscriptionView } from "./subscription-screen";
 import { SyncChip } from "./sync-chip";
 import { SyncStatus } from "./sync-status";
+
+// The day-close card pings a server action; the check only renders it.
+vi.mock("@/actions/habit", () => ({ markHabit: async () => {} }));
 
 // jsdom has no canvas; axe only uses it to spot icon-font ligatures, which the kit does not use.
 HTMLCanvasElement.prototype.getContext = (() => null) as never;
@@ -159,6 +178,47 @@ const cases: Case[] = [
         onSubmit: async () => ({ ok: true as const }),
       }),
   ],
+  ["StatusBadge", () => createElement(StatusBadge, { tone: "ok", icon: CheckCircle2, children: "Paid" })],
+  ["OfflineBanner", () => createElement(OfflineBanner, { label: "Offline: sales are kept and sent later" })],
+  ["ShareTextButton", (lang) => createElement(ShareTextButton, { text: "You owe 40.00 ETB", lang })],
+  ["BirrInput", () => createElement("label", null, "Amount", createElement(BirrInput, { unitLabel: "ETB", name: "amount" }))],
+  ["HolidayAhead", (lang) => createElement(HolidayAhead, { today: "2027-01-01", lang: lang as "en" })],
+  ["TrustScreen", (lang) => createElement(TrustScreen, { lang, checklist: TRUST_CHECKLIST, contact: "0911 000 000" })],
+  ["NotifySettingsForm", (lang) => createElement(NotifySettingsForm, { initial: NOTIFY_DEFAULTS, lang: lang as "en", canEdit: true, onSave: async () => true })],
+  [
+    "NotebookReviewScreen",
+    (lang) =>
+      createElement(NotebookReviewScreen, {
+        lang,
+        kind: "customer_balances",
+        photoUrl: "/page.webp",
+        rows: [
+          { line: 1, name: "Abebe", value: 12000, phone: "251911000000", dateText: null, confidence: 0.95, flags: [] },
+          { line: 2, name: "", value: null, phone: null, dateText: "12/4", confidence: 0.4, flags: ["low_confidence", "name_missing", "amount_unreadable"] },
+        ] satisfies ExtractedRow[],
+        onConfirm: () => {},
+      }),
+  ],
+  [
+    "SigningKeysCard",
+    (lang) =>
+      createElement(SigningKeysCard, {
+        lang,
+        keys: [
+          { key_id: "k2", status: "active", created_at: "2026-12-01T00:00:00Z", retired_at: null, revoked_at: null, revoked_reason: null, rotate_requested_at: null },
+          { key_id: "k1", status: "revoked", created_at: "2026-11-01T00:00:00Z", retired_at: null, revoked_at: "2026-12-01T00:00:00Z", revoked_reason: "lost phone", rotate_requested_at: null },
+        ],
+        canManage: true,
+        formatDate: (iso: string) => iso.slice(0, 10),
+        onReplace: async () => ({ ok: true }) as never,
+        onRevoke: async () => ({ ok: true }) as never,
+        confirmPassword: async () => true as never,
+      }),
+  ],
+  ["QuickAddLoop", (lang) => createElement(QuickAddLoop, { lang: lang as "en", onSave: async () => ({ ok: true }) as never, formatAmount: (s: number) => (s / 100).toFixed(2) })],
+  ["DayCloseCard", (lang) => createElement(DayCloseCard, { today: TODAY, initial: [{ day: "2026-12-20", closedAt: "2026-12-20T18:00:00Z" }], lang: lang as "en", onClose: async () => ({ ok: true }) as never })],
+  ["MicButton", () => createElement(MicButton, { labels: { hold: "Hold to talk", listening: "Listening", reading: "Reading", denied: "Microphone blocked" }, onRecorded: () => {} })],
+  ["VerifyPasteForm", (lang) => createElement(VerifyPasteForm, { lang, onCheck: () => {} })],
 ];
 
 async function violations(el: ReactElement, lang: string) {
