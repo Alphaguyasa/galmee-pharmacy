@@ -15,13 +15,16 @@ import { RefillConsentCard } from "@/components/refill-reminder-control";
 import { getReminderState } from "@/server/dal/refill-reminders";
 import { getCustomerRepeats } from "@/server/dal/refills";
 import { itemName } from "@/lib/format";
+import { ShareTextButton } from "@/components/galmee/share-text-button";
+import { balanceShareText } from "@/lib/galmee/balance-share";
+import { getSession } from "@/server/dal/session";
 
 export default async function CustomerPage({ params }: { params: Promise<{ id: string }> }) {
   const parsed = z.uuid().safeParse((await params).id);
   if (!parsed.success) notFound();
   const id = parsed.data;
 
-  const [customer, entries, repeats, reminders, t, tr, locale] = await Promise.all([
+  const [customer, entries, repeats, reminders, t, tr, locale, session] = await Promise.all([
     getCustomer(id),
     getStatement(id),
     getCustomerRepeats(id).catch(() => []),
@@ -29,6 +32,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
     getTranslations("customers"),
     getTranslations("refills"),
     getLocale() as Promise<Locale>,
+    getSession(),
   ]);
   if (!customer) notFound();
 
@@ -78,7 +82,21 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
       ) : null}
 
       <section className="grid gap-2">
-        <h2 className="font-semibold">{t("statement")}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-x-4">
+          <h2 className="font-semibold">{t("statement")}</h2>
+          {entries.length > 0 ? (
+            <ShareTextButton
+              lang={locale}
+              text={balanceShareText({
+                lang: locale,
+                business: session.tenant.name,
+                name: customer.name,
+                balance: customer.balance,
+                entries: entries.map((e) => ({ at: e.createdAt, kind: e.type === "debt" ? "debt" : "paid", amount: e.amount })),
+              })}
+            />
+          ) : null}
+        </div>
         {entries.length === 0 ? (
           <p className="rounded-md border border-dashed p-5 text-center">{t("noEntries")}</p>
         ) : (
