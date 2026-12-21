@@ -178,7 +178,7 @@ const cases: Case[] = [
         onSubmit: async () => ({ ok: true as const }),
       }),
   ],
-  ["StatusBadge", () => createElement(StatusBadge, { tone: "ok", icon: CheckCircle2, children: "Paid" })],
+  ["StatusBadge", () => createElement(StatusBadge, { tone: "ok", icon: CheckCircle2 } as Parameters<typeof StatusBadge>[0], "Paid")],
   ["OfflineBanner", () => createElement(OfflineBanner, { label: "Offline: sales are kept and sent later" })],
   ["ShareTextButton", (lang) => createElement(ShareTextButton, { text: "You owe 40.00 ETB", lang })],
   ["BirrInput", () => createElement("label", null, "Amount", createElement(BirrInput, { unitLabel: "ETB", name: "amount" }))],
