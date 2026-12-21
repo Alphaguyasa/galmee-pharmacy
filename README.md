@@ -67,6 +67,14 @@ NOTEBOOK_EVAL_DIR=/path/to/pages GEMINI_API_KEY=... npm run eval:notebook
 
 The folder holds, per real notebook page, its photo and a `<id>.json` file with every line as the owner confirms it (`{"id", "kind": "customer_balances" | "stock_count", "photo", "rows": [{"name", "value" (santim or units), "phone"?}]}`). Keep it out of the repo: real pages carry customers' names and phones. The run prints row detection, amount, name and phone accuracy per page and fails below 85 % amount or 95 % rows, or with fewer than 5 pages. Raw answers are saved in `<folder>/answers/` for comparing instruction changes.
 
+Spoken entries language gate (also paid, also outside `npm test`):
+
+```bash
+VOICE_EVAL_DIR=/path/to/recordings GEMINI_API_KEY=... [GOOGLE_STT_API_KEY=...] npm run eval:voice
+```
+
+One `<id>.json` per recording: `{"id", "lang": "am" | "om" | "en", "speaker" (a short code), "audio", "target": ["weighing" | "repayment" | "sale"], "expected": <the draft meant>}`. Each voice path is scored per language on intent (kind, numbers and payment method all right), name, no draft and wrong drafts; a language ships at 80 % intent with at least 50 recordings from 2 speakers. The tables and the SHIP/HOLD lines are written to `<folder>/verdict.md`. Keep the recordings out of the repo.
+
 Screenshots at 360 and 1280 px: `npm run build && npx next start -p 3123 &`, then `npm run screenshots` (needs Playwright and Chromium).
 
 ## Database

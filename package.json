@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "screenshots": "node scripts/screenshots.cjs",
-    "eval:notebook": "vitest run src/lib/galmee/notebook-eval.run.test.ts"
+    "eval:notebook": "vitest run src/lib/galmee/notebook-eval.run.test.ts",
+    "eval:voice": "vitest run src/lib/galmee/voice-eval.run.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
