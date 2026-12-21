@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { getSession } from "@/server/dal/session";
 import { getExpiryTotals, getStockForecasts, listStock, STOCK_FILTERS, STOCK_PAGE_LIMIT, type StockFilter } from "@/server/dal/stock";
 import { forecastBecause, forecastChip } from "@/lib/stock-forecast";
+import { StockScan } from "@/components/stock/stock-scan";
 
 const searchSchema = z.object({
   q: z.string().trim().max(80).optional().catch(undefined),
@@ -131,6 +132,7 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
           <Search className="size-5" aria-hidden />
         </button>
       </form>
+      <StockScan filter={filter} />
 
       <nav aria-label={t("filterLabel")} className="-mx-1 flex gap-1 overflow-x-auto px-1">
         {STOCK_FILTERS.map((key) => (

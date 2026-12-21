@@ -13,6 +13,7 @@ import type { Locale } from "@/i18n/config";
 import { daysBetween, formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr, formatQty, itemName } from "@/lib/format";
 import { pickOnEnter } from "@/lib/sell-enter";
+import { BarcodeScanner } from "@/components/sell/barcode-scanner";
 import { cn } from "@/lib/utils";
 import type { ReceivableItemDTO, SupplierDTO } from "@/server/dal/purchasing";
 
@@ -77,18 +78,33 @@ export function ReceiveForm({
 
   const unitLabel = (unit: string) => (tStock.has(`units.${unit}`) ? tStock(`units.${unit}`) : unit);
 
-  const allMatches = useMemo(() => {
+  const matches = useMemo(() => {
     const needle = query.trim().toLowerCase();
     if (!needle) return [];
-    return items.filter((it) =>
-      [it.names.en, it.names.am, it.names.om, it.sku].some((value) => value?.toLowerCase().includes(needle)),
-    );
+    return items
+      .filter((it) =>
+        [it.names.en, it.names.am, it.names.om, it.sku].some((value) => value?.toLowerCase().includes(needle)),
+      )
+      .slice(0, 6);
   }, [items, query]);
-  const matches = allMatches.slice(0, 6);
   const qtyRef = useRef<HTMLInputElement>(null);
 
   const today = new Date().toISOString().slice(0, 10);
   const expiryDays = draft.expiryDate ? daysBetween(draft.expiryDate) : null;
+
+  /** A code from the camera or a typing scanner: the drug with exactly that code (or the only match) is picked. */
+  function pickByCode(code: string): boolean {
+    const needle = code.trim().toLowerCase();
+    if (!needle) return false;
+    const found = items.filter((it) =>
+      [it.names.en, it.names.am, it.names.om, it.sku].some((value) => value?.toLowerCase().includes(needle)),
+    );
+    const pick = pickOnEnter(code, found, () => true);
+    if (pick.kind !== "add") return false;
+    chooseItem(pick.item);
+    requestAnimationFrame(() => qtyRef.current?.focus());
+    return true;
+  }
 
   function chooseItem(next: ReceivableItemDTO) {
     setItem(next);
@@ -302,11 +318,12 @@ export function ReceiveForm({
                 // A scanner that types the code and Enter (or Enter on a single match) picks the drug, then quantity.
                 if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
                 e.preventDefault();
-                const pick = pickOnEnter(query, allMatches, () => true);
-                if (pick.kind === "add") {
-                  chooseItem(pick.item);
-                  requestAnimationFrame(() => qtyRef.current?.focus());
-                }
+                pickByCode(query);
+              }}
+            />
+            <BarcodeScanner
+              onCode={(code) => {
+                if (!pickByCode(code)) setQuery(code);
               }}
             />
             {matches.length > 0 ? (
