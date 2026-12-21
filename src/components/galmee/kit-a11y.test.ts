@@ -2,15 +2,16 @@
 /**
  * Accessibility check for the shared Galmee components: each one is rendered
  * the way a page renders it on the server, in all three languages, and run
- * through axe-core's WCAG 2.1 A/AA rules. Colour contrast is checked against
- * the design tokens elsewhere (no stylesheet is loaded here), so that rule is
- * off; everything else (names, labels, roles, ids, lists, tables) is on.
+ * through axe-core's WCAG 2.1 A/AA rules (`axeViolations`). Colour contrast
+ * is checked on the design tokens by `src/lib/galmee/contrast.test.ts` (no
+ * stylesheet is loaded here); everything else (names, labels, roles, ids,
+ * lists, tables) is on.
  */
-import axe from "axe-core";
 import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { CheckCircle2, Wallet } from "lucide-react";
 import { describe, expect, it, vi } from "vitest";
+import { axeViolations } from "@/lib/galmee/a11y-check";
 import { billingBanner, parseBillingStatus } from "@/lib/galmee/billing";
 import type { StaffInvite, StaffMember } from "@/lib/galmee/staff";
 import { TRUST_CHECKLIST } from "@/lib/trust-claims";
@@ -49,9 +50,6 @@ import { SyncStatus } from "./sync-status";
 
 // The day-close card pings a server action; the check only renders it.
 vi.mock("@/actions/habit", () => ({ markHabit: async () => {} }));
-
-// jsdom has no canvas; axe only uses it to spot icon-font ligatures, which the kit does not use.
-HTMLCanvasElement.prototype.getContext = (() => null) as never;
 
 const LANGS = ["en", "am", "om"] as const;
 const NOW = Date.parse("2026-12-21T08:00:00Z");
@@ -221,17 +219,7 @@ const cases: Case[] = [
   ["VerifyPasteForm", (lang) => createElement(VerifyPasteForm, { lang, onCheck: () => {} })],
 ];
 
-async function violations(el: ReactElement, lang: string) {
-  document.documentElement.lang = lang;
-  document.body.innerHTML = `<main>${renderToStaticMarkup(el)}</main>`;
-  // Sheets open with showModal() after hydration; open them here so their content is checked too.
-  for (const d of document.querySelectorAll("dialog")) d.setAttribute("open", "");
-  const res = await axe.run(document.body, {
-    runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-    rules: { "color-contrast": { enabled: false } },
-  });
-  return res.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
-}
+const violations = (el: ReactElement, lang: string) => axeViolations(renderToStaticMarkup(el), lang);
 
 describe("the axe check itself", () => {
   it("catches an unlabelled field and an unnamed icon button", async () => {
