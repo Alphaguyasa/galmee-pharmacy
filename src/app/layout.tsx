@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ServiceWorkerRegister } from "@/components/sw-register";
-import { parseTheme, THEME_COOKIE } from "@/lib/galmee/theme";
+import { parseTheme, THEME_COOKIE, themeColorFor } from "@/lib/galmee/theme";
 import { ethiopic, latin } from "./fonts";
 import "./globals.css";
 
@@ -18,11 +18,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = {
-  themeColor: "#0b5d4b",
-  width: "device-width",
-  initialScale: 1,
-};
+/** The app's --trade colour (globals.css): the address bar follows the header in the chosen theme. */
+const TRADE = "#0b5d4b";
+
+export async function generateViewport(): Promise<Viewport> {
+  const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
+  return { themeColor: themeColorFor(theme, TRADE), width: "device-width", initialScale: 1 };
+}
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const [locale, store] = await Promise.all([getLocale(), cookies()]);
