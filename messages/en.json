@@ -126,7 +126,8 @@
     "hiddenLink": "Hidden drugs",
     "tools": "Lists, orders and tools",
     "priceCheck": "Price check",
-    "slowStock": "Not selling"
+    "slowStock": "Not selling",
+    "shelfCount": "Count the shelf"
   },
   "receive": {
     "title": "Receive stock",
@@ -1017,5 +1018,33 @@
     "idle": "Last sold {days} days ago",
     "never": "Not sold in {days} days on the shelf",
     "expires": "Expires {date}"
+  },
+  "shelfCount": {
+    "title": "Count the shelf",
+    "intro": "Search or scan a medicine, count it, go to the next. The stock changes only when you save the differences at the end. The count stays on this phone for three days.",
+    "progress": "{done} of {total} medicines counted",
+    "searchLabel": "Find the medicine to count",
+    "noMatch": "No medicine with stock matches.",
+    "notFound": "No medicine with stock has the code {code}.",
+    "doneBadge": "Counted",
+    "expires": "Expires {date}",
+    "zeroHint": "Type 0 when a batch is gone.",
+    "record": "Counted, next",
+    "cancel": "Cancel",
+    "errorQty": "Type a number for every batch, for example 24. Type 0 when it is gone.",
+    "counted": "{name} counted.",
+    "againTitle": "Count again",
+    "againHint": "These were sold or received after you counted them.",
+    "differences": "Differences",
+    "noDifferences": "So far the shelf matches the book.",
+    "short": "Missing, at cost",
+    "over": "Extra, at cost",
+    "bookShelf": "Book {book}, shelf {found}",
+    "save": "{count, plural, one {Save # difference} other {Save # differences}}",
+    "finish": "Finish the count",
+    "left": "{count, plural, one {# not counted yet} other {# not counted yet}}",
+    "saved": "{count, plural, one {# correction saved.} other {# corrections saved.}}",
+    "someChanged": "Saved: {count}. The rest was sold or received meanwhile; count those again.",
+    "errorSave": "Saved: {count}. The rest could not be saved. Check your connection and save again."
   }
 }

@@ -187,6 +187,14 @@ export const adjustBatchSchema = z.object({
   reason: z.enum(ADJUST_REASONS),
 });
 
+/** The differences of a shelf count. One count of a big pharmacy stays far below this. */
+export const shelfCountSchema = z.object({
+  lines: z
+    .array(z.object({ itemId: z.uuid(), batchId: z.uuid(), expectedQty: stockQty, newQty: stockQty }))
+    .min(1)
+    .max(1000),
+});
+
 export const walkoutSchema = z.object({
   label: z.string().trim().min(1).max(80),
   itemId: z.uuid().optional(),

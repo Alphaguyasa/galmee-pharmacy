@@ -23,6 +23,7 @@ import { adjustBatch, setItemActive, updateItem } from "@/server/dal/medicine";
 import { setPrice } from "@/server/dal/shelf";
 import { writeOffExpiredStock } from "@/server/dal/stock";
 import { adjustProblem } from "@/lib/medicine";
+import { chunks } from "@/lib/read-pages";
 import { previewItemImport, type ImportPreview } from "@/lib/item-import";
 import {
   adjustBatchSchema,
@@ -34,6 +35,7 @@ import {
   priceChangeSchema,
   purchaseOrderSchema,
   receiveOrderSchema,
+  shelfCountSchema,
   supplierSchema,
   supplierUpdateSchema,
   writeOffSchema,
@@ -217,6 +219,34 @@ export async function correctBatch(
     revalidatePath(`/stock/${parsed.data.itemId}`);
   }
   return result;
+}
+
+/**
+ * Saves the differences of a shelf count, each as a "count" correction. Every batch is checked against the
+ * number it was counted from; `saved` says which went in, so the rest can be counted again.
+ */
+export async function saveShelfCount(
+  input: unknown,
+): Promise<{ ok: true; saved: string[] } | { ok: false; code: "invalid" | "forbidden" | "changed" | "generic"; saved: string[] }> {
+  const parsed = shelfCountSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "invalid", saved: [] };
+  if (!(await canManageStock())) return { ok: false, code: "forbidden", saved: [] };
+  const saved: string[] = [];
+  let worst: "changed" | "generic" | null = null;
+  // A few at a time: quick on a long count, gentle on the database.
+  const lines = parsed.data.lines.filter((l) => l.newQty !== l.expectedQty);
+  for (const some of chunks(lines, 5)) {
+    const results = await Promise.all(some.map((l) => adjustBatch({ ...l, reason: "count" })));
+    results.forEach((r, i) => {
+      if (r.ok) saved.push(some[i].batchId);
+      else if (r.code !== "changed") worst = "generic";
+      else worst ??= "changed";
+    });
+    if (worst === "generic") break;
+  }
+  revalidatePath("/stock");
+  revalidatePath("/stock/count");
+  return worst ? { ok: false, code: worst, saved } : { ok: true, saved };
 }
 
 export async function writeOffExpired(input: unknown): Promise<boolean> {

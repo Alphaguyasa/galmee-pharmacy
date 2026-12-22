@@ -126,7 +126,8 @@
     "hiddenLink": "Qorichoota dhokfaman",
     "tools": "Tarreewwan, ajajaa fi meeshaalee",
     "priceCheck": "Sakatta'a gatii",
-    "slowStock": "Kan hin gurguramne"
+    "slowStock": "Kan hin gurguramne",
+    "shelfCount": "Shelfii lakkaa'i"
   },
   "receive": {
     "title": "Meeshaa fudhachuu",
@@ -1017,5 +1018,33 @@
     "idle": "Guyyaa {days} dura dhuma gurgurame",
     "never": "Guyyaa {days} shelfii irra ture, hin gurguramne",
     "expires": "Kan darbu {date}"
+  },
+  "shelfCount": {
+    "title": "Shelfii lakkaa'i",
+    "intro": "Qoricha barbaadi ykn iskaan godhi, lakkaa'i, gara itti aanuutti darbi. Kuusaan kan jijjiiramu dhuma irratti garaagarummaa yoo galmeessite qofa. Lakkoofsi bilbila kana irra guyyaa sadii tura.",
+    "progress": "Qorichoota {total} keessaa {done} lakkaa'aman",
+    "searchLabel": "Qoricha lakkaa'amu barbaadi",
+    "noMatch": "Qorichi kuusaa qabu kan walsimu hin jiru.",
+    "notFound": "Qorichi kuusaa qabu koodii {code} hin jiru.",
+    "doneBadge": "Lakkaa'ame",
+    "expires": "Kan darbu {date}",
+    "zeroHint": "Baachiin yoo dhume 0 galchi.",
+    "record": "Lakkaa'ame, itti aanu",
+    "cancel": "Dhiisi",
+    "errorQty": "Baachii hundaaf lakkoofsa galchi, fakkeenyaaf 24. Yoo dhume 0 galchi.",
+    "counted": "{name} lakkaa'ameera.",
+    "againTitle": "Irra deebi'ii lakkaa'i",
+    "againHint": "Isaan kun erga lakkoofteen booda gurguraman ykn galan.",
+    "differences": "Garaagarummaa",
+    "noDifferences": "Hanga ammaatti shelfiin galmee waliin walsima.",
+    "short": "Kan hir'ate, gatii bittaatiin",
+    "over": "Kan caale, gatii bittaatiin",
+    "bookShelf": "Galmee {book}, shelfii {found}",
+    "save": "{count, plural, one {Garaagarummaa # galmeessi} other {Garaagarummaa # galmeessi}}",
+    "finish": "Lakkoofsa xumuri",
+    "left": "{count, plural, one {# ammallee hin lakkaa'amne} other {# ammallee hin lakkaa'amne}}",
+    "saved": "{count, plural, one {Sirreeffamni # galmaa'eera.} other {Sirreeffamoonni # galmaa'aniiru.}}",
+    "someChanged": "Kan galmaa'e: {count}. Kan hafan gidduutti gurguraman ykn galan; isaan irra deebi'ii lakkaa'i.",
+    "errorSave": "Kan galmaa'e: {count}. Kan hafan galmeessuun hin danda'amne. Quunnamtii kee mirkaneessii irra deebi'ii galmeessi."
   }
 }

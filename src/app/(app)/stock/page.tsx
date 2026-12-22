@@ -7,6 +7,7 @@ import {
   Coins,
   EyeOff,
   Hourglass,
+  ListChecks,
   PackagePlus,
   PackageX,
   Pill,
@@ -63,6 +64,7 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
       ? [
           { href: "/stock/orders", label: t("orders"), icon: Truck },
           { href: "/stock/suppliers", label: t("suppliers"), icon: Users },
+          { href: "/stock/count", label: t("shelfCount"), icon: ListChecks },
           { href: "/stock/prices", label: t("priceCheck"), icon: Coins },
           { href: "/stock/slow", label: t("slowStock"), icon: Hourglass },
           { href: "/stock/dose-presets", label: tp("stockLink"), icon: Pill },

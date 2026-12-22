@@ -2,6 +2,7 @@ import "server-only";
 import { addisToday } from "@/lib/ethiopian-date";
 import { findPriceProblems, type PriceProblem } from "@/lib/price-check";
 import { readPages } from "@/lib/read-pages";
+import type { CountItem } from "@/lib/shelf-count";
 import { slowStock, type SlowItem } from "@/lib/slow-stock";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "./session";
@@ -100,4 +101,38 @@ export async function getSlowStock(days: number): Promise<{ rows: SlowDTO[]; tot
     days,
     addisToday(),
   );
+}
+
+/** Every medicine with stock in the book, for counting the shelf. */
+export async function listCountItems(): Promise<CountItem[]> {
+  await getSession();
+  const supabase = await createClient();
+  const { rows } = await readPages(
+    (from, to) =>
+      supabase
+        .from("items")
+        .select("id, name_en, name_am, name_om, sku, unit, stock_batches(id, batch_no, qty, cost, expiry_date)")
+        .eq("active", true)
+        .gt("stock_batches.qty", 0)
+        .order("expiry_date", { referencedTable: "stock_batches", ascending: true, nullsFirst: false })
+        .order("name_en")
+        .order("id")
+        .range(from, to),
+    ITEM_CAP,
+  );
+  return rows
+    .filter((i) => i.stock_batches.length > 0)
+    .map((i) => ({
+      id: i.id,
+      names: { en: i.name_en ?? "", am: i.name_am, om: i.name_om },
+      sku: i.sku,
+      unit: i.unit ?? "",
+      batches: i.stock_batches.map((b) => ({
+        id: b.id,
+        batchNo: b.batch_no,
+        qty: Number(b.qty),
+        cost: Number(b.cost),
+        expiryDate: b.expiry_date,
+      })),
+    }));
 }

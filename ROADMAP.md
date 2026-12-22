@@ -153,7 +153,7 @@
 - [x] Correct the count of a batch with a reason (counted, damaged, lost, returned to the supplier); refused when a sale changed the stock meanwhile
 - [x] Hide a medicine no longer sold (only at zero stock) and show it again from "Hidden drugs"
 - [x] Price check (Stock → Lists, orders and tools): medicines without a price, sold below the last delivery's cost, or earning under 10%, worst first; a suggested price from the pharmacy's own usual markup in one tap, saved on the spot
-- [ ] Shelf count: walk along the shelf and count medicine by medicine, scan or search, with the differences listed and valued before anything is saved
+- [x] Count the shelf: search or scan a medicine and type what is there for each batch (the book's number stays hidden until the end); differences listed with their money before anything is saved; the count survives closing the page for three days; a batch sold from meanwhile is refused and asked again
 - [x] Not selling: medicines on the shelf with no sale for 60, 90 or 180 days, most money first, with the total sitting in them; new deliveries are not counted
 - [x] Stock screen opens on the money and the search: the nine lists and tools moved into one drawer
 - [x] Long lists are read completely: the run-out forecast, buy list, holiday history, refills and item lists now read past the first 1000 rows (a busy pharmacy's forecast used only part of its sales)
