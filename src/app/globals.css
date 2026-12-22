@@ -227,6 +227,42 @@
   }
 }
 
+/* Farmer cards (kit farmer-card.tsx): on an 80 mm roll a card is never cut across two pieces of paper;
+   on A6 each card is its own page, to laminate. */
+@media print {
+  .receipt-80 .farmer-card {
+    break-inside: avoid;
+  }
+  .receipt-a6 {
+    width: 105mm;
+    gap: 0;
+    color: #000;
+    background: #fff;
+  }
+  .galmee-receipt.receipt-a6[data-printing] {
+    padding: 0;
+  }
+  .receipt-a6 .farmer-card {
+    height: 147mm;
+    min-height: 0;
+    border: 0;
+    break-after: page;
+    break-inside: avoid;
+  }
+  .receipt-a6 .farmer-card:last-child {
+    break-after: auto;
+  }
+}
+@media print and (min-width: 0) {
+  @page galmee-a6 {
+    size: A6;
+    margin: 0;
+  }
+  .receipt-a6 {
+    page: galmee-a6;
+  }
+}
+
 /* Weekly buy list: only the sheet prints, in black on white, on A4 or an 80 mm roll. */
 @media print {
   body:has(.buy-list-sheet) * {
