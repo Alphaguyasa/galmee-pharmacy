@@ -70,7 +70,7 @@ export function VerifyResultView({
       </div>
 
       {showFacts && (
-        <dl className={cn("grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-md border p-4", !trusted && "opacity-80")}>
+        <dl className={cn("grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-md border p-4", !trusted && "border-dashed bg-muted/50")}>
           {(
             [
               [s.business, f.business],
