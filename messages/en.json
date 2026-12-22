@@ -400,7 +400,8 @@
     },
     "daySales": "Sales and receipts",
     "daySalesHint": "Tap a sale to see or reprint its receipt.",
-    "saleNoNumber": "Sale"
+    "saleNoNumber": "Sale",
+    "profitLink": "What the sales earned"
   },
   "walkouts": {
     "title": "Asked for, not in stock",
@@ -1046,5 +1047,23 @@
     "saved": "{count, plural, one {# correction saved.} other {# corrections saved.}}",
     "someChanged": "Saved: {count}. The rest was sold or received meanwhile; count those again.",
     "errorSave": "Saved: {count}. The rest could not be saved. Check your connection and save again."
+  },
+  "profit": {
+    "title": "What the sales earned",
+    "earned": "Earned on sales",
+    "share": "{percent}% of what was sold",
+    "sold": "Sold for",
+    "cost": "Those medicines cost",
+    "unknownCost": "Sold without a known cost",
+    "unknownHint": "Left out of the earnings.",
+    "explain": "Before rent, pay, tax and other costs. Each sale counts what its own batches cost. Credit sales count when sold, not when paid.",
+    "lostTitle": "Stock lost, at cost",
+    "lostNone": "No stock lost in this period.",
+    "lostTotal": "Total lost",
+    "returned": "Returned to suppliers: {amount}",
+    "atLoss": "Sold at a loss",
+    "best": "Earned the most",
+    "soldFor": "Sold for {amount}",
+    "tooMany": "Too many sales to add up at once. Choose the last 7 days."
   }
 }

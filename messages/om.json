@@ -400,7 +400,8 @@
     },
     "daySales": "Gurgurtaa fi nagahee",
     "daySalesHint": "Nagahee isaa ilaaluuf ykn irra deebiin maxxansuuf gurgurtaa tuqi.",
-    "saleNoNumber": "Gurgurtaa"
+    "saleNoNumber": "Gurgurtaa",
+    "profitLink": "Bu'aa gurgurtaa"
   },
   "walkouts": {
     "title": "Gaafatame, hin jiru",
@@ -1046,5 +1047,23 @@
     "saved": "{count, plural, one {Sirreeffamni # galmaa'eera.} other {Sirreeffamoonni # galmaa'aniiru.}}",
     "someChanged": "Kan galmaa'e: {count}. Kan hafan gidduutti gurguraman ykn galan; isaan irra deebi'ii lakkaa'i.",
     "errorSave": "Kan galmaa'e: {count}. Kan hafan galmeessuun hin danda'amne. Quunnamtii kee mirkaneessii irra deebi'ii galmeessi."
+  },
+  "profit": {
+    "title": "Bu'aa gurgurtaa",
+    "earned": "Bu'aa gurgurtaa irraa argame",
+    "share": "Kan gurgurame keessaa {percent}%",
+    "sold": "Kan ittiin gurgurame",
+    "cost": "Gatii bittaa qorichoota sanaa",
+    "unknownCost": "Gatiin bittaa osoo hin beekamin kan gurguraman",
+    "unknownHint": "Bu'aa keessatti hin lakkaa'amne.",
+    "explain": "Kiraa, mindaa, gibiraa fi baasii biraa dura. Gurgurtaan hundi gatii bittaa baachii isaa lakkaa'a. Gurgurtaan liqii gaafa gurgurame lakkaa'ama, gaafa kaffalame miti.",
+    "lostTitle": "Kuusaa bade, gatii bittaatiin",
+    "lostNone": "Yeroo kana keessatti kuusaan bade hin jiru.",
+    "lostTotal": "Waliigala kan bade",
+    "returned": "Dhiyeessitootaaf kan deebi'e: {amount}",
+    "atLoss": "Kasaaraan kan gurguraman",
+    "best": "Kan baay'ee buusan",
+    "soldFor": "Kan ittiin gurgurame {amount}",
+    "tooMany": "Gurgurtaan yeroo tokkotti ida'uuf baay'ee dha. Guyyoota 7 darban filadhu."
   }
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CalendarDays, ChevronLeft, ChevronRight, Download } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, Download, TrendingUp } from "lucide-react";
 import { ReportTabs } from "@/components/reports/report-tabs";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
@@ -12,16 +12,19 @@ import { formatBirr } from "@/lib/format";
 import { MAX_MONTHS_BACK, periodQuery, resolvePeriod } from "@/lib/report-period";
 import { cn } from "@/lib/utils";
 import { getSalesByDay } from "@/server/dal/reports";
+import { getSession } from "@/server/dal/session";
 
 export default async function PeriodReportPage({ searchParams }: { searchParams: Promise<Record<string, unknown>> }) {
   const today = addisToday();
   const period = resolvePeriod(await searchParams, today);
-  const [days, t, locale] = await Promise.all([
+  const [{ profile }, days, t, locale] = await Promise.all([
+    getSession(),
     getSalesByDay(period.from, period.to),
     getTranslations("reports"),
     getLocale() as Promise<Locale>,
   ]);
 
+  const canSeeProfit = profile.role === "owner" || profile.role === "manager";
   const sum = (pick: (d: (typeof days)[number]) => number) => Math.round(days.reduce((s, d) => s + pick(d) * 100, 0)) / 100;
   const salesTotal = sum((d) => d.salesTotal);
   const salesCount = days.reduce((s, d) => s + d.salesCount, 0);
@@ -94,6 +97,17 @@ export default async function PeriodReportPage({ searchParams }: { searchParams:
           }
         />
       </ListSheet>
+
+      {canSeeProfit ? (
+        <Link
+          href={`/reports/profit${periodQuery(period)}`}
+          prefetch={false}
+          className={cn(buttonVariants({ variant: "outline", size: "lg" }), "gap-2 md:max-w-md")}
+        >
+          <TrendingUp className="size-5" aria-hidden />
+          {t("profitLink")}
+        </Link>
+      ) : null}
 
       {busyDays.length === 0 ? (
         <EmptyState icon={CalendarDays} message={t("emptyPeriod")} />
