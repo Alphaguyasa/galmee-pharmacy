@@ -134,9 +134,11 @@ export function SupplierList({ initial }: { initial: SupplierDetailDTO[] }) {
         <div className="grid min-w-0 flex-1 basis-44 gap-0.5">
           <p className="font-semibold break-words">{s.name}</p>
           {s.phone ? (
-            <a href={`tel:${s.phone.replace(/[^\d+]/g, "")}`} className="num inline-flex min-h-11 w-fit items-center gap-1.5 text-sm text-primary underline-offset-4 hover:underline" aria-label={t("call", { name: s.name })}>
+            <a href={`tel:${s.phone.replace(/[^\d+]/g, "")}`} className="num inline-flex min-h-11 w-fit items-center gap-1.5 text-sm text-primary underline-offset-4 hover:underline">
               <Phone className="size-4" aria-hidden />
-              {s.phone}
+              {/* The number stays in the link's name, so "tap 0911…" by voice finds it. */}
+              <span className="sr-only">{t("call", { name: s.name })}: </span>
+              <span dir="ltr">{s.phone}</span>
             </a>
           ) : null}
           {s.notes ? <p className="text-sm break-words text-muted-foreground">{s.notes}</p> : null}
