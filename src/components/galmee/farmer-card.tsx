@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils";
 import { farmerCardModel, type FarmerCardFormat, type FarmerCardInput } from "@/lib/galmee/farmer-card";
 import { ReceiptQr } from "./receipt-qr";
 
+/** The A6 sizes leave room for a two-line name and a two-line collector name inside 147 mm. */
 function Card({ input, format }: { input: FarmerCardInput; format: FarmerCardFormat }) {
   const m = farmerCardModel(input);
   if (!m) return null;
@@ -11,23 +12,23 @@ function Card({ input, format }: { input: FarmerCardInput; format: FarmerCardFor
       lang={m.lang}
       className={cn(
         "farmer-card grid content-start gap-1 text-center text-black",
-        a6 ? "min-h-[140mm] gap-2 border p-[8mm]" : "border-b border-dashed border-black py-3 last:border-b-0",
+        a6 ? "min-h-[140mm] border p-[6mm]" : "border-b border-dashed border-black py-3 last:border-b-0",
       )}
     >
-      <p className={cn("font-bold break-words", a6 ? "text-xl" : "text-base")}>{m.collector}</p>
-      <p className={a6 ? "text-base" : "text-[0.8125rem]"}>{m.title}</p>
+      <p className={cn("font-bold break-words", a6 ? "line-clamp-2 text-xl" : "text-base")}>{m.collector}</p>
+      <p className={a6 ? "text-sm" : "text-[0.8125rem]"}>{m.title}</p>
       <hr className="my-1 border-t border-dashed border-black" />
-      <p className={cn("font-bold break-words", a6 ? "text-3xl" : "text-xl")}>{m.name}</p>
-      {m.kebeleLine ? <p className={cn("break-words", a6 ? "text-lg" : "text-[0.8125rem]")}>{m.kebeleLine}</p> : null}
-      <div className={a6 ? "my-3" : "my-2"}>
-        <ReceiptQr value={m.code} size={a6 ? 200 : 128} label={m.qrLabel} />
+      <p className={cn("font-bold break-words", a6 ? "text-2xl" : "text-xl")}>{m.name}</p>
+      {m.kebeleLine ? <p className={cn(a6 ? "truncate text-base" : "text-[0.8125rem] break-words")}>{m.kebeleLine}</p> : null}
+      <div className={a6 ? "my-1" : "my-2"}>
+        <ReceiptQr value={m.code} size={a6 ? 152 : 128} label={m.qrLabel} />
       </div>
-      <p className={a6 ? "text-base" : "text-[0.8125rem]"}>{m.numberLabel}</p>
+      <p className={a6 ? "text-sm" : "text-[0.8125rem]"}>{m.numberLabel}</p>
       <p className={cn("num font-bold tracking-wider", a6 ? "text-4xl" : "text-2xl")}>{m.number}</p>
-      {m.seasonLine ? <p className={a6 ? "text-base" : "text-[0.8125rem]"}>{m.seasonLine}</p> : null}
+      {m.seasonLine ? <p className={a6 ? "text-sm" : "text-[0.8125rem]"}>{m.seasonLine}</p> : null}
       <hr className="my-1 border-t border-dashed border-black" />
-      <p className={a6 ? "text-base" : "text-[0.8125rem]"}>{m.hint}</p>
-      <p className={cn("font-semibold", a6 ? "text-base" : "text-[0.8125rem]")}>{m.brand}</p>
+      <p className={a6 ? "text-sm" : "text-[0.8125rem]"}>{m.hint}</p>
+      <p className={cn("font-semibold", a6 ? "text-sm" : "text-[0.8125rem]")}>{m.brand}</p>
     </article>
   );
 }
