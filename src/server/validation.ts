@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { DOSE_UNITS, FOOD_RELATIONS } from "@/lib/galmee/dose-label";
+import { ITEM_UNITS } from "@/lib/item-units";
+import { ADJUST_REASONS } from "@/lib/medicine";
 
 export const MIN_PASSWORD = 10;
 
@@ -104,7 +106,7 @@ const optionalName = z
   .max(120)
   .transform((v) => v || undefined);
 
-export const ITEM_UNITS = ["strip", "bottle", "sachet", "tube", "tablet", "pack", "piece", "pair", "roll", "bag"] as const;
+export { ITEM_UNITS };
 
 export const itemSchema = z.object({
   nameEn: z.string().trim().min(2).max(120),
@@ -158,6 +160,26 @@ export const saleSchema = z
 export const sellSearchSchema = z.string().trim().min(1).max(80);
 
 export const writeOffSchema = z.object({ itemId: z.uuid() });
+
+export const itemIdSchema = z.uuid();
+
+export const itemActiveSchema = z.object({ itemId: z.uuid(), active: z.boolean() });
+
+const stockQty = z
+  .number()
+  .finite()
+  .min(0)
+  .max(9_999_999)
+  .refine((n) => Math.abs(n * 1000 - Math.round(n * 1000)) < 1e-6);
+
+/** `expectedQty` is the count the screen showed: a sale made meanwhile must not be overwritten. */
+export const adjustBatchSchema = z.object({
+  itemId: z.uuid(),
+  batchId: z.uuid(),
+  expectedQty: stockQty,
+  newQty: stockQty,
+  reason: z.enum(ADJUST_REASONS),
+});
 
 export const walkoutSchema = z.object({
   label: z.string().trim().min(1).max(80),

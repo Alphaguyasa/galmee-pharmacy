@@ -22,7 +22,7 @@ export function WriteOffButton({ itemId, name }: { itemId: string; name: string 
 
   if (!confirming) {
     return (
-      <Button type="button" variant="outline" className="justify-self-start" onClick={() => setConfirming(true)}>
+      <Button type="button" variant="outline" className="h-auto min-h-12 justify-self-start text-left whitespace-normal" onClick={() => setConfirming(true)}>
         {t("writeOff")}
       </Button>
     );

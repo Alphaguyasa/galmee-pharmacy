@@ -4,8 +4,10 @@ import { getTranslations } from "next-intl/server";
 import { ReceiveForm } from "@/components/stock/receive-form";
 import { listReceivableItems, listSuppliers } from "@/server/dal/purchasing";
 import { getSession } from "@/server/dal/session";
+import { itemIdSchema } from "@/server/validation";
 
-export default async function ReceivePage() {
+export default async function ReceivePage({ searchParams }: { searchParams: Promise<Record<string, unknown>> }) {
+  const wanted = itemIdSchema.safeParse((await searchParams).item);
   const { profile } = await getSession();
   if (profile.role !== "owner" && profile.role !== "manager") redirect("/stock");
 
@@ -19,7 +21,7 @@ export default async function ReceivePage() {
         </Link>
         <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
       </div>
-      <ReceiveForm suppliers={suppliers} items={items} />
+      <ReceiveForm suppliers={suppliers} items={items} initialItemId={wanted.success ? wanted.data : undefined} />
     </div>
   );
 }

@@ -122,7 +122,8 @@
     "buyList": "Buy list",
     "orders": "Orders",
     "suppliers": "Suppliers",
-    "shelfLabels": "Shelf labels"
+    "shelfLabels": "Shelf labels",
+    "hiddenLink": "Hidden drugs"
   },
   "receive": {
     "title": "Receive stock",
@@ -185,7 +186,10 @@
     "errorDuplicateSku": "Another drug already uses that code.",
     "errorGeneric": "Could not save the drug. Check your connection and try again.",
     "manyHint": "Many drugs to add?",
-    "importLink": "Import them from a spreadsheet"
+    "importLink": "Import them from a spreadsheet",
+    "unitLocked": "The unit cannot change while there is stock counted in it.",
+    "submitEdit": "Save changes",
+    "errorUnitLocked": "Take the stock to zero before changing the unit."
   },
   "customers": {
     "title": "Credit customers",
@@ -915,5 +919,70 @@
     "introWithReminders": "Customers who buy the same medicine at a steady pace and are due about now (from a week before to two weeks after). Customers who said yes to reminders can also get one message per medicine a week, by Telegram or SMS.",
     "consentOn": "Refill reminders: on. The customer said yes.",
     "consentOff": "Refill reminders: off."
+  },
+  "medicine": {
+    "back": "Stock",
+    "edit": "Edit",
+    "editTitle": "Edit drug",
+    "receive": "Receive stock",
+    "onHand": "On the shelf",
+    "price": "Selling price",
+    "latestCost": "Last cost",
+    "reorderAt": "Reorder below {level}",
+    "code": "Code {code}",
+    "earns": "Each one sold earns {amount} ({percent}%)",
+    "loses": "Each one sold loses {amount}",
+    "batches": "Batches on the shelf",
+    "batchesHint": "Sold in this order: the soonest expiry goes first.",
+    "noBatches": "Nothing on the shelf.",
+    "batchNo": "Batch {no}",
+    "noBatchNo": "No batch number",
+    "batchCost": "Cost {cost}",
+    "receivedOn": "Received {date}",
+    "correct": "Correct count",
+    "correctTitle": "Correct the count",
+    "correctNow": "The book says {qty} {unit}.",
+    "correctQty": "On the shelf now",
+    "reason": "Why",
+    "reasons": {
+      "count": "Counted the shelf",
+      "damaged": "Damaged or broken",
+      "lost": "Lost or missing",
+      "returned": "Returned to the supplier"
+    },
+    "more": "{qty} more than the book",
+    "less": "{qty} less than the book",
+    "save": "Save count",
+    "saved": "Count saved.",
+    "close": "Close",
+    "errorQty": "Type the number on the shelf, for example 24.",
+    "errorSame": "That is what the book already says.",
+    "errorOnlyLess": "For this reason the number must be lower than the book.",
+    "errorChanged": "The stock changed while this was open. Check the new number and count again.",
+    "errorForbidden": "Only the owner or a manager can do this.",
+    "errorGeneric": "Could not save. Check your connection and try again.",
+    "history": "Stock history",
+    "historyHint": "The last {count} changes.",
+    "noHistory": "No changes yet.",
+    "kinds": {
+      "received": "Received",
+      "sold": "Sold",
+      "expired": "Removed, expired",
+      "count": "Count corrected",
+      "damaged": "Damaged",
+      "lost": "Lost",
+      "returned": "Returned to supplier",
+      "other": "Changed"
+    },
+    "priceHistory": "Price changes",
+    "priceFromTo": "{from} to {to}",
+    "hide": "Hide this drug",
+    "hideHint": "It leaves the stock list and the sell screen. Past sales and reports keep it.",
+    "hideNeedsZero": "A drug with stock on the shelf cannot be hidden. Take the count to zero first.",
+    "show": "Show again",
+    "hiddenBadge": "Hidden",
+    "hiddenTitle": "Hidden drugs",
+    "hiddenEmpty": "No hidden drugs.",
+    "hiddenExplain": "Not in the stock list and not for sale. Open one to show it again."
   }
 }

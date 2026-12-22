@@ -18,3 +18,13 @@ export function itemName(names: { en: string; am: string | null; om: string | nu
   const local = locale === "am" ? names.am : locale === "om" ? names.om : names.en;
   return local?.trim() || names.en;
 }
+
+/** Clock time in Addis Ababa, e.g. 14:05. */
+export function formatAddisTime(iso: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : locale, {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "Africa/Addis_Ababa",
+  }).format(new Date(iso));
+}

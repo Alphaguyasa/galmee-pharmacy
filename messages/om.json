@@ -122,7 +122,8 @@
     "buyList": "Tarree bittaa",
     "orders": "Ajajawwan",
     "suppliers": "Dhiyeessitoota",
-    "shelfLabels": "Mallattoo gatii"
+    "shelfLabels": "Mallattoo gatii",
+    "hiddenLink": "Qorichoota dhokfaman"
   },
   "receive": {
     "title": "Meeshaa fudhachuu",
@@ -185,7 +186,10 @@
     "errorDuplicateSku": "Koodiin kun qoricha biraaf qabameera.",
     "errorGeneric": "Qoricha galmeessuun hin danda'amne. Quunnamtii kee mirkaneessii irra deebi'ii yaali.",
     "manyHint": "Qorichoota baay'ee dabaluuf jirtu?",
-    "importLink": "Gabatee irraa galchaa"
+    "importLink": "Gabatee irraa galchaa",
+    "unitLocked": "Kuusaan madaallii kanaan lakkaa'ame hanga jirutti madaalliin hin jijjiiramu.",
+    "submitEdit": "Jijjiirama galmeessi",
+    "errorUnitLocked": "Madaallii jijjiiruu dura kuusaa gara zeeroo geessi."
   },
   "customers": {
     "title": "Maamiltoota liqii",
@@ -915,5 +919,70 @@
     "introWithReminders": "Maamiltoota dawaa tokko yeroo idilee bitanii fi yeroon isaanii amma ga'e (torban tokko dura hanga torban lama booda). Maamiltoonni yaadachiisaaf eeyyaman qoricha tokkoof torbanitti ergaa tokko Telegram ykn SMS-n argachuu danda'u.",
     "consentOn": "Yaadachiisa qorichaa: banaa dha. Maamilli eeyyameera.",
     "consentOff": "Yaadachiisa qorichaa: cufaa dha."
+  },
+  "medicine": {
+    "back": "Kuusaa",
+    "edit": "Sirreessi",
+    "editTitle": "Qoricha sirreessi",
+    "receive": "Meeshaa fudhadhu",
+    "onHand": "Kan shelfii irra jiru",
+    "price": "Gatii gurgurtaa",
+    "latestCost": "Gatii bittaa dhumaa",
+    "reorderAt": "Yoo {level} gadi ta'e ajaji",
+    "code": "Koodii {code}",
+    "earns": "Tokkoon yoo gurgurame {amount} buusa ({percent}%)",
+    "loses": "Tokkoon yoo gurgurame {amount} kasaarsa",
+    "batches": "Baachiiwwan shelfii irra jiran",
+    "batchesHint": "Tartiiba kanaan gurguramu: kan dursee yeroon darbu dursee gurgurama.",
+    "noBatches": "Shelfii irra homtuu hin jiru.",
+    "batchNo": "Baachii {no}",
+    "noBatchNo": "Lakkoofsa baachii hin qabu",
+    "batchCost": "Gatii bittaa {cost}",
+    "receivedOn": "Kan gale {date}",
+    "correct": "Lakkoofsa sirreessi",
+    "correctTitle": "Lakkoofsa sirreessi",
+    "correctNow": "Galmeen {qty} {unit} jedha.",
+    "correctQty": "Amma shelfii irra kan jiru",
+    "reason": "Sababa",
+    "reasons": {
+      "count": "Shelfiin lakkaa'ame",
+      "damaged": "Miidhame ykn cabe",
+      "lost": "Bade",
+      "returned": "Dhiyeessaaf deebi'e"
+    },
+    "more": "Galmee irra {qty} caala",
+    "less": "Galmee irra {qty} hir'ata",
+    "save": "Lakkoofsa galmeessi",
+    "saved": "Lakkoofsi galmaa'eera.",
+    "close": "Cufi",
+    "errorQty": "Lakkoofsa shelfii irra jiru galchi, fakkeenyaaf 24.",
+    "errorSame": "Galmeen duruu kanuma jedha.",
+    "errorOnlyLess": "Sababa kanaaf lakkoofsi galmee irraa xiqqaachuu qaba.",
+    "errorChanged": "Osoo kun banamee jiruu kuusaan jijjiirameera. Lakkoofsa haaraa ilaali, irra deebi'ii lakkaa'i.",
+    "errorForbidden": "Kana gochuu kan danda'an abbaa qabeenyaa ykn hoggantoota qofa.",
+    "errorGeneric": "Galmeessuun hin danda'amne. Quunnamtii kee mirkaneessii irra deebi'ii yaali.",
+    "history": "Seenaa kuusaa",
+    "historyHint": "Jijjiirama dhumaa {count}.",
+    "noHistory": "Ammaaf jijjiiramni hin jiru.",
+    "kinds": {
+      "received": "Gale",
+      "sold": "Gurgurame",
+      "expired": "Yeroon darbee bahe",
+      "count": "Lakkoofsi sirreeffame",
+      "damaged": "Miidhame",
+      "lost": "Bade",
+      "returned": "Dhiyeessaaf deebi'e",
+      "other": "Jijjiirame"
+    },
+    "priceHistory": "Jijjiirama gatii",
+    "priceFromTo": "{from} irraa gara {to}",
+    "hide": "Qoricha kana dhoksi",
+    "hideHint": "Tarree kuusaa fi fuula gurgurtaa irraa baha. Gurgurtaan darbee fi gabaasni akkuma jirutti hafu.",
+    "hideNeedsZero": "Qorichi shelfii irra kuusaa qabu hin dhokfamu. Dura lakkoofsa gara zeeroo geessi.",
+    "show": "Irra deebi'ii agarsiisi",
+    "hiddenBadge": "Dhokfame",
+    "hiddenTitle": "Qorichoota dhokfaman",
+    "hiddenEmpty": "Qorichi dhokfame hin jiru.",
+    "hiddenExplain": "Tarree kuusaa keessa hin jiran, hin gurguraman. Irra deebi'ii agarsiisuuf tokko bani."
   }
 }

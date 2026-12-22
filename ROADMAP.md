@@ -145,3 +145,13 @@
 - [x] Share a credit customer's statement from the phone's share menu (Telegram, WhatsApp, SMS, or copy): balance and the last 5 entries with Ethiopian dates
 - [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); the choice is kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (checked by the contrast test and by axe in the screenshots script in both themes)
 - [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
+
+## M-shelf: every medicine has its own page
+
+- [x] Medicine page (tap a name in the stock list): batches on the shelf in the order they are sold with expiry, batch number and received date, the last 30 stock changes with who and when (a sale opens its receipt), and for owners and managers the cost, what each one sold earns, and past price changes
+- [x] Edit a medicine: names, code, selling price, cost, reorder level; says before saving when the price is below the cost; the unit is fixed while there is stock; a refused save keeps what was typed (also when adding a medicine)
+- [x] Correct the count of a batch with a reason (counted, damaged, lost, returned to the supplier); refused when a sale changed the stock meanwhile
+- [x] Hide a medicine no longer sold (only at zero stock) and show it again from "Hidden drugs"
+- [ ] Price check: medicines sold below cost or with almost no margin after the last delivery, worst first, with a one-tap way to the new price
+- [ ] Shelf count: walk along the shelf and count medicine by medicine, scan or search, with the differences listed and valued before anything is saved
+- [ ] Slow stock: medicines with stock on the shelf and no sale for 60 days, with the money sitting in them

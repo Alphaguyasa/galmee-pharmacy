@@ -19,10 +19,15 @@ import {
   updateSupplier,
 } from "@/server/dal/purchasing";
 import { getSession } from "@/server/dal/session";
+import { adjustBatch, setItemActive, updateItem } from "@/server/dal/medicine";
 import { writeOffExpiredStock } from "@/server/dal/stock";
+import { adjustProblem } from "@/lib/medicine";
 import { previewItemImport, type ImportPreview } from "@/lib/item-import";
 import {
+  adjustBatchSchema,
   deliverySchema,
+  itemActiveSchema,
+  itemIdSchema,
   itemSchema,
   orderIdSchema,
   purchaseOrderSchema,
@@ -109,7 +114,7 @@ export async function cancelOrder(input: unknown): Promise<{ ok: boolean; code?:
   return result;
 }
 
-export type ItemFormState = { error?: "errorName" | "errorNumbers" | "errorForbidden" | "errorDuplicateSku" | "errorGeneric" };
+export type ItemFormState = { error?: "errorName" | "errorNumbers" | "errorForbidden" | "errorDuplicateSku" | "errorUnitLocked" | "errorGeneric" };
 
 /** Blank money fields must fail validation: Number("") would silently become 0. */
 function numberField(formData: FormData, name: string): string | number {
@@ -117,8 +122,8 @@ function numberField(formData: FormData, name: string): string | number {
   return value === "" ? Number.NaN : value;
 }
 
-export async function addItem(_prev: ItemFormState, formData: FormData): Promise<ItemFormState> {
-  const parsed = itemSchema.safeParse({
+function parseItemForm(formData: FormData) {
+  return itemSchema.safeParse({
     nameEn: formData.get("nameEn") ?? "",
     nameAm: formData.get("nameAm") ?? "",
     nameOm: formData.get("nameOm") ?? "",
@@ -129,9 +134,15 @@ export async function addItem(_prev: ItemFormState, formData: FormData): Promise
     reorderLevel: String(formData.get("reorderLevel") ?? "").trim() === "" ? 0 : numberField(formData, "reorderLevel"),
     tracksExpiry: formData.get("tracksExpiry") === "on",
   });
-  if (!parsed.success) {
-    return { error: parsed.error.issues.some((i) => i.path[0] === "nameEn") ? "errorName" : "errorNumbers" };
-  }
+}
+
+function itemFormError(issues: { path: PropertyKey[] }[]): ItemFormState {
+  return { error: issues.some((i) => i.path[0] === "nameEn") ? "errorName" : "errorNumbers" };
+}
+
+export async function addItem(_prev: ItemFormState, formData: FormData): Promise<ItemFormState> {
+  const parsed = parseItemForm(formData);
+  if (!parsed.success) return itemFormError(parsed.error.issues);
   if (!(await canManageStock())) return { error: "errorForbidden" };
   const result = await createItem(parsed.data);
   if (!result.ok) return { error: result.code === "duplicateSku" ? "errorDuplicateSku" : "errorGeneric" };
@@ -139,12 +150,66 @@ export async function addItem(_prev: ItemFormState, formData: FormData): Promise
   redirect("/stock/receive");
 }
 
+/** Owner or manager changes a medicine: names, code, unit, prices, reorder level. */
+export async function editItem(_prev: ItemFormState, formData: FormData): Promise<ItemFormState> {
+  const id = itemIdSchema.safeParse(formData.get("id"));
+  if (!id.success) return { error: "errorGeneric" };
+  const parsed = parseItemForm(formData);
+  if (!parsed.success) return itemFormError(parsed.error.issues);
+  if (!(await canManageStock())) return { error: "errorForbidden" };
+  const result = await updateItem({ id: id.data, ...parsed.data });
+  if (!result.ok) {
+    if (result.code === "duplicateSku") return { error: "errorDuplicateSku" };
+    if (result.code === "unitLocked") return { error: "errorUnitLocked" };
+    return { error: "errorGeneric" };
+  }
+  revalidatePath("/stock");
+  revalidatePath("/sell");
+  redirect(`/stock/${id.data}`);
+}
+
+/** Hides a medicine that is no longer sold, or shows it again. */
+export async function setMedicineActive(
+  input: unknown,
+): Promise<{ ok: true } | { ok: false; code: "forbidden" | "hasStock" | "notFound" | "generic" }> {
+  const parsed = itemActiveSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "generic" };
+  if (!(await canManageStock())) return { ok: false, code: "forbidden" };
+  const result = await setItemActive(parsed.data.itemId, parsed.data.active);
+  if (result.ok) {
+    revalidatePath("/stock");
+    revalidatePath("/sell");
+    revalidatePath(`/stock/${parsed.data.itemId}`);
+  }
+  return result;
+}
+
+/** Sets one batch to the count found on the shelf, with the reason kept in the stock history. */
+export async function correctBatch(
+  input: unknown,
+): Promise<{ ok: true } | { ok: false; code: "forbidden" | "changed" | "invalid" | "generic" }> {
+  const parsed = adjustBatchSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "invalid" };
+  const { expectedQty, newQty, reason } = parsed.data;
+  if (adjustProblem({ from: expectedQty, to: newQty, reason })) return { ok: false, code: "invalid" };
+  if (!(await canManageStock())) return { ok: false, code: "forbidden" };
+  const result = await adjustBatch(parsed.data);
+  if (result.ok || result.code === "changed") {
+    revalidatePath("/stock");
+    revalidatePath(`/stock/${parsed.data.itemId}`);
+  }
+  return result;
+}
+
 export async function writeOffExpired(input: unknown): Promise<boolean> {
   const parsed = writeOffSchema.safeParse(input);
   if (!parsed.success) return false;
   if (!(await canManageStock())) return false;
   const ok = await writeOffExpiredStock(parsed.data.itemId);
-  if (ok) revalidatePath("/stock");
+  if (ok) {
+    revalidatePath("/stock");
+    revalidatePath(`/stock/${parsed.data.itemId}`);
+  }
   return ok;
 }
 

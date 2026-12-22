@@ -13,7 +13,7 @@ import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { addisToday, formatEthiopianDate, isIsoDay, shiftIsoDay } from "@/lib/ethiopian-date";
-import { formatBirr } from "@/lib/format";
+import { formatAddisTime, formatBirr } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { getSession } from "@/server/dal/session";
 import { getClosingByStaff, getCreditOverrides, getDailyClosing, getSalesForDay, type ClosingRowDTO } from "@/server/dal/reports";
@@ -225,16 +225,6 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
       ) : null}
     </div>
   );
-}
-
-/** Clock time of a sale in Addis Ababa, e.g. 14:05. */
-function formatAddisTime(iso: string, locale: Locale) {
-  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : locale, {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-    timeZone: "Africa/Addis_Ababa",
-  }).format(new Date(iso));
 }
 
 function MethodRow({

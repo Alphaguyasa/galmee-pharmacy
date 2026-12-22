@@ -172,8 +172,16 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
                 key={row.itemId}
                 className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 p-3 md:grid-cols-[minmax(0,1fr)_8rem_9rem_12rem] md:items-center"
               >
-                <div className="grid min-w-0 gap-0.5">
-                  <p className="font-semibold break-words">{itemName(row.names, locale)}</p>
+                <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-0.5">
+                  <p className="font-semibold break-words">
+                    <Link
+                      href={`/stock/${row.itemId}`}
+                      prefetch={false}
+                      className="-my-2 inline-block py-2 text-primary underline-offset-4 hover:underline"
+                    >
+                      {itemName(row.names, locale)}
+                    </Link>
+                  </p>
                   <p className="num text-sm text-muted-foreground md:hidden">
                     {t("qty", { qty: formatQty(row.qtyOnHand), unit: unitLabel(row.unit) })}
                   </p>
@@ -211,6 +219,11 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
       )}
       {rows.length === STOCK_PAGE_LIMIT ? (
         <p className="num text-sm text-muted-foreground">{t("capped", { count: STOCK_PAGE_LIMIT })}</p>
+      ) : null}
+      {canReceive ? (
+        <Link href="/stock/hidden" className="flex min-h-12 w-fit items-center text-sm font-semibold underline underline-offset-4">
+          {t("hiddenLink")}
+        </Link>
       ) : null}
     </div>
   );

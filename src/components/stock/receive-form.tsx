@@ -39,13 +39,17 @@ export function ReceiveForm({
   items,
   mode = "delivery",
   initialLines = [],
+  initialItemId,
 }: {
   suppliers: SupplierDTO[];
   items: ReceivableItemDTO[];
   mode?: "delivery" | "order";
   /** A draft to start from (an order drafted from the buy list); each line stays editable. */
   initialLines?: { item: ReceivableItemDTO; qty: number }[];
+  /** The medicine already picked (coming from its own page). */
+  initialItemId?: string;
 }) {
+  const initialItem = initialItemId ? (items.find((it) => it.id === initialItemId) ?? null) : null;
   const t = useTranslations("receive");
   const tOrders = useTranslations("orders");
   const router = useRouter();
@@ -58,8 +62,10 @@ export function ReceiveForm({
   const [addingSupplier, setAddingSupplier] = useState(initialSuppliers.length === 0);
   const [supplierDraft, setSupplierDraft] = useState({ name: "", phone: "" });
   const [query, setQuery] = useState("");
-  const [item, setItem] = useState<ReceivableItemDTO | null>(null);
-  const [draft, setDraft] = useState(BLANK);
+  const [item, setItem] = useState<ReceivableItemDTO | null>(initialItem);
+  const [draft, setDraft] = useState(() =>
+    initialItem && initialItem.cost > 0 ? { ...BLANK, cost: String(initialItem.cost) } : BLANK,
+  );
   const [lines, setLines] = useState<Line[]>(() =>
     initialLines.map((l) => ({
       key: crypto.randomUUID(),
