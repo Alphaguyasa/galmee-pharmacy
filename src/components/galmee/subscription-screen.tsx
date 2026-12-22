@@ -49,8 +49,8 @@ export type SubscriptionViewProps = {
   status: BillingStatus | null;
   /** Monthly price per plan in birr, from the app's config. */
   prices: Partial<Record<BillingPlan, number>>;
-  /** The Telebirr name and number owners pay to, from the app's config. */
-  payTo: string;
+  /** The Telebirr name and number owners pay to, from the app's config; null while there is none, then no payment steps show. */
+  payTo: string | null;
   role: string | null;
   payments: BillingPayment[];
   onSubmit: (args: PaymentArgs) => Promise<SubmitResult>;
@@ -88,21 +88,27 @@ export function SubscriptionView({ lang, status, prices, payTo, role, payments, 
         {status?.status === "locked" ? <p className="text-sm">{b.lockedHelp}</p> : null}
       </section>
 
-      <section aria-labelledby="sub-how" id="pay" className="grid gap-2">
-        <h2 id="sub-how" className="text-lg font-bold">
-          {t.howTitle}
-        </h2>
-        <ol className="grid list-decimal gap-1.5 ps-5 text-sm">
-          {t.howSteps(payTo).map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ol>
-      </section>
+      {payTo ? (
+        <>
+          <section aria-labelledby="sub-how" id="pay" className="grid gap-2">
+            <h2 id="sub-how" className="text-lg font-bold">
+              {t.howTitle}
+            </h2>
+            <ol className="grid list-decimal gap-1.5 ps-5 text-sm">
+              {t.howSteps(payTo).map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ol>
+          </section>
 
-      {canSubmitPayment(role) ? (
-        <PaymentFormCard lang={lang} prices={prices} plan={plan} payments={payments} onSubmit={onSubmit} />
+          {canSubmitPayment(role) ? (
+            <PaymentFormCard lang={lang} prices={prices} plan={plan} payments={payments} onSubmit={onSubmit} />
+          ) : (
+            <p className="text-sm text-muted-foreground">{t.ownerOnly}</p>
+          )}
+        </>
       ) : (
-        <p className="text-sm text-muted-foreground">{t.ownerOnly}</p>
+        <p id="pay" className="rounded-md bg-band p-3 text-sm">{t.askUs}</p>
       )}
 
       <section aria-labelledby="sub-history" className="grid gap-2">
@@ -296,7 +302,7 @@ export function SubscriptionScreen({
 }: {
   lang: string;
   prices: Partial<Record<BillingPlan, number>>;
-  payTo: string;
+  payTo: string | null;
   role: string | null;
   loadPayments: () => Promise<{ data: unknown; error: unknown }>;
   submitPayment: (args: PaymentArgs) => Promise<{ error: { message?: string | null; code?: string | null } | null; status?: number }>;

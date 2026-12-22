@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ChevronRight, KeyRound } from "lucide-react";
+import { ChevronRight, CreditCard, KeyRound } from "lucide-react";
+import { subscriptionStrings } from "@/lib/galmee/billing-payments";
 import { signingKeyStrings } from "@/lib/galmee/signing-keys";
 import { getLocale } from "next-intl/server";
 import { DemoReset } from "@/components/demo-reset";
@@ -34,6 +35,11 @@ export default async function StaffPage() {
       >
         <KeyRound className="size-5 text-muted-foreground" aria-hidden />
         <span className="flex-1">{signingKeyStrings(locale).title}</span>
+        <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
+      </Link>
+      <Link href="/subscription" className="flex min-h-12 items-center gap-3 rounded-md border bg-card px-4 py-3 font-semibold md:max-w-md">
+        <CreditCard className="size-5 text-muted-foreground" aria-hidden />
+        <span className="flex-1">{subscriptionStrings(locale).title}</span>
         <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
       </Link>
       {session.profile.role === "owner" && isPracticeBook(session.tenant.name) ? <DemoReset /> : null}

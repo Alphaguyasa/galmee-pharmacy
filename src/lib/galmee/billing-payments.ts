@@ -103,6 +103,8 @@ export type SubscriptionStrings = {
   perMonth: (amount: string) => string;
   howTitle: string;
   howSteps: (payTo: string) => string[];
+  /** Shown instead of the steps while the app has no number to pay to. */
+  askUs: string;
   formTitle: string;
   months: string;
   monthsOption: (n: number) => string;
@@ -137,6 +139,7 @@ const STRINGS: Record<BillingLang, SubscriptionStrings> = {
       "Copy the transaction number from the Telebirr message.",
       "Type it below and send. We confirm within one working day.",
     ],
+    askUs: "Call the person who set up Galmee for you to pay or to ask about your plan.",
     formTitle: "I have paid",
     months: "Months",
     monthsOption: (n) => (n === 1 ? "1 month" : `${n} months`),
@@ -180,6 +183,7 @@ const STRINGS: Record<BillingLang, SubscriptionStrings> = {
       "ከቴሌብር መልዕክት የግብይት ቁጥሩን ይቅዱ።",
       "ከታች ያስገቡት እና ይላኩ። በአንድ የሥራ ቀን ውስጥ እናረጋግጣለን።",
     ],
+    askUs: "ለመክፈል ወይም ስለ ዕቅድዎ ለመጠየቅ ገልሜን ያስጀመረልዎትን ሰው ይደውሉ።",
     formTitle: "ከፍያለሁ",
     months: "ወራት",
     monthsOption: (n) => `${n} ወር`,
@@ -223,6 +227,7 @@ const STRINGS: Record<BillingLang, SubscriptionStrings> = {
       "Lakkoofsa daldalaa ergaa Telebirr irraa garagalchaa.",
       "Asii gadii galchaatii ergaa. Guyyaa hojii tokko keessatti ni mirkaneessina.",
     ],
+    askUs: "Kaffaluuf ykn waa'ee karoora keessanii gaafachuuf nama Galmee isiniif jalqabsiise bilbilaa.",
     formTitle: "Kaffaleera",
     months: "Ji'oota",
     monthsOption: (n) => `Ji'a ${n}`,

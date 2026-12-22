@@ -114,6 +114,13 @@ describe("SubscriptionView", () => {
     expect(h).not.toContain("ለማረጋገጫ ላክ");
     expect(h).toContain("ባለቤቱ ወይም ሥራ አስኪያጅ ብቻ");
   });
+  it("shows no payment steps or form while there is no number to pay to", () => {
+    const h = html({ payTo: null });
+    expect(h).toContain("Call the person who set up Galmee for you");
+    expect(h).not.toContain("Telebirr");
+    expect(h).not.toContain("Send for confirmation");
+    expect(h).toContain("Paid until");
+  });
   it("shows the trial countdown and the read-only explanation", () => {
     expect(html({ status: parseBillingStatus({ plan: "basic", status: "trial", days_left: 9, grace_days: 7 }) })).toContain(
       "Free trial: 9 days left",
