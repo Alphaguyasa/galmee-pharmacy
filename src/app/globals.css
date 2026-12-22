@@ -269,6 +269,12 @@
   body:has(.galmee-exam-pack[data-printing]) :not(:has([data-printing])):not([data-printing]):not([data-printing] *) {
     display: none !important;
   }
+  /* Inside a flex or grid box the browser gives every page the same width; as blocks, the landscape
+     list and the portrait cover sheets each fill their own page. */
+  body:has(.galmee-exam-pack[data-printing]) :has([data-printing]),
+  .galmee-exam-pack[data-printing] {
+    display: block;
+  }
   .galmee-exam-pack[data-printing] {
     gap: 0;
     padding: 0;

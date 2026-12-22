@@ -48,7 +48,7 @@ export function ExamManifest({ m, titleId }: { m: ExamPackModel; titleId: string
       <h2 id={titleId} className="text-center text-xl font-bold">
         <Bi label={x.title} />
       </h2>
-      <div className="relative min-w-0 overflow-x-auto print:overflow-visible">
+      <div role="group" tabIndex={0} aria-labelledby={titleId} className="relative min-w-0 overflow-x-auto print:overflow-visible">
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr>
