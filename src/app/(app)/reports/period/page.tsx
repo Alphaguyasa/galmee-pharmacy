@@ -140,6 +140,16 @@ export default async function PeriodReportPage({ searchParams }: { searchParams:
         </section>
       )}
 
+      {canSeeProfit ? (
+        <a
+          href={`/reports/period/xlsx${periodQuery(period.range === "week" ? { range: "week" } : { range: "month", offset: period.offset })}`}
+          download
+          className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 gap-2 whitespace-normal md:max-w-md")}
+        >
+          <Download className="size-5" aria-hidden />
+          {t("downloadXlsx")}
+        </a>
+      ) : null}
       <a
         href={`/reports/period/csv${periodQuery(period.range === "week" ? { range: "week" } : { range: "month", offset: period.offset })}`}
         download

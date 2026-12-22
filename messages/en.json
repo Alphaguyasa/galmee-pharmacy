@@ -401,7 +401,21 @@
     "daySales": "Sales and receipts",
     "daySalesHint": "Tap a sale to see or reprint its receipt.",
     "saleNoNumber": "Sale",
-    "profitLink": "What the sales earned"
+    "profitLink": "What the sales earned",
+    "downloadXlsx": "Download Excel with earnings",
+    "workbook": {
+      "summary": "Summary",
+      "days": "Days",
+      "medicines": "Medicines",
+      "business": "Pharmacy",
+      "period": "Period",
+      "amount": "Birr",
+      "medicine": "Medicine",
+      "total": "Total",
+      "percent": "Earned, % of sales",
+      "returned": "Returned to suppliers",
+      "unnamed": "Medicine no longer listed"
+    }
   },
   "walkouts": {
     "title": "Asked for, not in stock",
@@ -1067,5 +1081,12 @@
     "best": "Earned the most",
     "soldFor": "Sold for {amount}",
     "tooMany": "Too many sales to add up at once. Choose the last 7 days."
+  },
+  "demoReset": {
+    "title": "Reset the demo pharmacy",
+    "hint": "Removes everything typed into this demo and loads the sample medicines, customers and sales again. Staff accounts stay.",
+    "confirm": "Yes, remove everything",
+    "done": "The demo is back to its starting state.",
+    "failed": "Could not reset the demo. Nothing was changed."
   }
 }

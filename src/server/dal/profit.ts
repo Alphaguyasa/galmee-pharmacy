@@ -1,7 +1,7 @@
 import "server-only";
 import { computeProfit, type ItemProfit, type Profit } from "@/lib/profit";
 import { dayStartUtc, shiftDay } from "@/lib/galmee/eth-calendar";
-import { readPages } from "@/lib/read-pages";
+import { readByIds, readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "./session";
 
@@ -12,8 +12,11 @@ const TOP = 10;
 type Names = { en: string; am: string | null; om: string | null };
 export type ProfitDTO = Omit<Profit, "items"> & { best: (ItemProfit & { names: Names })[]; atLoss: (ItemProfit & { names: Names })[] };
 
-/** Owners and managers only: it shows what the pharmacy earns. `null` when the period holds too many sales to add up here. */
-export async function getProfit(from: string, to: string): Promise<ProfitDTO | null> {
+/**
+ * Owners and managers only: it shows what the pharmacy earns. `null` when the period holds too many sales to add up
+ * here. `pick` chooses the medicines whose names are needed.
+ */
+async function loadProfit(from: string, to: string, pick: (p: Profit) => ItemProfit[]): Promise<{ profit: Profit; names: Map<string, Names> } | null> {
   const { profile } = await getSession();
   if (profile.role !== "owner" && profile.role !== "manager") throw new Error("forbidden");
   const supabase = await createClient();
@@ -46,7 +49,7 @@ export async function getProfit(from: string, to: string): Promise<ProfitDTO | n
   ]);
   if (sales.capped || movements.capped) return null;
 
-  const { items, ...totals } = computeProfit(
+  const profit = computeProfit(
     sales.rows.flatMap((s) => s.sale_lines.map((l) => ({ itemId: l.item_id, qty: Number(l.qty), price: Number(l.price) }))),
     movements.rows.map((m) => ({
       itemId: m.item_id,
@@ -56,15 +59,28 @@ export async function getProfit(from: string, to: string): Promise<ProfitDTO | n
       cost: Number(m.stock_batches?.cost ?? 0),
     })),
   );
-  const best = items.filter((i) => i.earned > 0).slice(0, TOP);
-  const atLoss = items.filter((i) => i.earned < 0).reverse().slice(0, TOP);
-  const ids = [...best, ...atLoss].map((i) => i.itemId);
+  const ids = [...new Set(pick(profit).map((i) => i.itemId))];
   const names = new Map<string, Names>();
-  if (ids.length > 0) {
-    const { data, error } = await supabase.from("items").select("id, name_en, name_am, name_om").in("id", ids);
-    if (error) throw new Error("profit_names_failed");
-    for (const i of data) names.set(i.id, { en: i.name_en ?? "", am: i.name_am, om: i.name_om });
-  }
+  const found = await readByIds(ids, (some, a, b) => supabase.from("items").select("id, name_en, name_am, name_om").in("id", some).order("id").range(a, b));
+  for (const i of found) names.set(i.id, { en: i.name_en ?? "", am: i.name_am, om: i.name_om });
+  return { profit, names };
+}
+
+const bestOf = (p: Profit) => p.items.filter((i) => i.earned > 0).slice(0, TOP);
+const lossOf = (p: Profit) => p.items.filter((i) => i.earned < 0).reverse().slice(0, TOP);
+
+/** The earnings with the ten best and the ten worst medicines, for the screen. */
+export async function getProfit(from: string, to: string): Promise<ProfitDTO | null> {
+  const loaded = await loadProfit(from, to, (p) => [...bestOf(p), ...lossOf(p)]);
+  if (!loaded) return null;
+  const { profit, names } = loaded;
+  const { items: _items, ...totals } = profit;
+  void _items;
   const named = (list: ItemProfit[]) => list.flatMap((i) => (names.has(i.itemId) ? [{ ...i, names: names.get(i.itemId)! }] : []));
-  return { ...totals, best: named(best), atLoss: named(atLoss) };
+  return { ...totals, best: named(bestOf(profit)), atLoss: named(lossOf(profit)) };
+}
+
+/** The same earnings with every medicine, for the Excel file. */
+export async function getFullProfit(from: string, to: string) {
+  return loadProfit(from, to, (p) => p.items);
 }

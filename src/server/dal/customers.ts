@@ -110,7 +110,8 @@ export async function recordRepayment(input: {
     p_customer: input.customerId,
     p_amount: input.amount,
     p_method: input.method,
-    p_reference: input.reference ?? null,
+    // The function has no default here, so "none" must be sent as null; the generated type does not know that.
+    p_reference: (input.reference ?? null) as string,
     p_client_ref: input.clientRef,
   });
   if (!error) return { ok: true };

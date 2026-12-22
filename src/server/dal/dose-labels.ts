@@ -112,8 +112,8 @@ export async function setDoseLabel(input: {
     p_unit: input.unit,
     p_times: input.timesPerDay,
     p_food: input.food,
-    p_days: input.days,
-    p_note: input.note,
+    p_days: input.days ?? undefined,
+    p_note: input.note ?? undefined,
     p_lang: input.lang,
   });
   if (!error) return { ok: true };
@@ -165,7 +165,7 @@ export async function saveDosePreset(input: DoseRegimen & { id: string | null; s
     p_unit: input.unit,
     p_times: input.timesPerDay,
     p_food: input.food,
-    p_days: input.days,
+    p_days: input.days ?? undefined,
     p_sort: input.sort,
     ...(input.id ? { p_id: input.id } : {}),
   });

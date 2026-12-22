@@ -119,7 +119,7 @@
 
 - [x] Refills due (Customers → Refills due): customers who bought the same medicine three times or more at a steady pace (every 2 weeks to 3 months) and are due from a week before to two weeks after, overdue first, with a call button; worked out from the pharmacy's own named sales, nothing is sent
 - [x] Customer page lists the medicines that customer buys regularly, how often, when last and when next
-- [ ] Refill reminder by Telegram or SMS, only for customers who said yes, through the notification queue (screen built on the refills list: record the yes or the stop, preview, one reminder per medicine a week; switches on with the database part)
+- [x] Refill reminder by Telegram or SMS, only for customers who said yes, through the notification queue (on the refills list: record the yes or the stop, preview, one reminder per medicine a week)
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 
@@ -131,7 +131,7 @@
 - [x] Playwright screenshot script for 360 px and 1280 px
 - [x] `npm audit` clean, Dependabot active
 - [x] Self-audit (the security guidelines section 9) recorded in the dev log
-- [ ] Sign out all devices: the owner ends every session of a staff member (lost phone, someone who left) and anyone can end their own; old sign-ins lose access at once (screen built; switches on with the database part)
+- [x] Sign out all devices: the owner ends every session of a staff member (lost phone, someone who left) and anyone can end their own; old sign-ins lose access at once
 - [x] Password asked again for sensitive changes when it was last typed more than 15 minutes ago: staff roles, deactivating, signing someone else out, and the full-data download (checked on the server from the sign-in time in the session token)
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it, history that cannot be edited, offline selling, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped (claims checklist checked by tests). `/.well-known/security.txt` with a contact and an expiry that never runs out; link on the login, sign-up and receipt-check pages
 
@@ -158,5 +158,6 @@
 - [x] Stock screen opens on the money and the search: the nine lists and tools moved into one drawer
 - [x] Long lists are read completely: the run-out forecast, buy list, holiday history, refills and item lists now read past the first 1000 rows (a busy pharmacy's forecast used only part of its sales)
 - [x] What the sales earned (Reports → week or month, owners and managers): sales minus what those exact batches cost, sales without a known cost kept apart, stock lost by reason (expired, damaged, lost, count), medicines sold at a loss and the ten that earned the most
-- [ ] Profit on the monthly Excel download, so the owner's accountant gets the same figures
+- [x] Profit on the monthly Excel download, so the owner's accountant gets the same figures: a summary, each day and each medicine, for the week or any Ethiopian month
+- [x] Demo pharmacy reset to its starting state from the staff page (owner of the demo only)
 - [x] After receiving a delivery (or an order), the medicines whose price no longer covers what was just paid are shown right there, each with the suggested price and a field to change it

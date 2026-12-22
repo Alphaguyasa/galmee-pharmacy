@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { ChevronRight, KeyRound } from "lucide-react";
 import { signingKeyStrings } from "@/lib/galmee/signing-keys";
 import { getLocale } from "next-intl/server";
+import { DemoReset } from "@/components/demo-reset";
+import { isPracticeBook } from "@/lib/galmee/book-kind";
 import { StaffScreen } from "@/components/staff/staff-screen";
 import { getSession } from "@/server/dal/session";
 import { getStaffOverview } from "@/server/dal/staff";
@@ -34,6 +36,7 @@ export default async function StaffPage() {
         <span className="flex-1">{signingKeyStrings(locale).title}</span>
         <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
       </Link>
+      {session.profile.role === "owner" && isPracticeBook(session.tenant.name) ? <DemoReset /> : null}
     </div>
   );
 }

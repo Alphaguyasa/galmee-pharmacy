@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chunks, PAGE_ROWS, readPages } from "./read-pages";
+import { chunks, PAGE_ROWS, readByIds, readPages } from "./read-pages";
 
 /** An API that never answers more than 1000 rows, like the real one. */
 function api(total: number) {
@@ -40,5 +40,18 @@ describe("chunks", () => {
   it("splits without losing any", () => {
     expect(chunks([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]]);
     expect(chunks([])).toEqual([]);
+  });
+});
+
+describe("readByIds", () => {
+  it("asks for at most 100 ids at a time and keeps every row", async () => {
+    const ids = Array.from({ length: 250 }, (_, i) => `id${i}`);
+    const asked: number[] = [];
+    const rows = await readByIds(ids, async (some, from) => {
+      asked.push(some.length);
+      return { data: from === 0 ? some : [], error: null };
+    });
+    expect(asked).toEqual([100, 100, 50]);
+    expect(rows).toEqual(ids);
   });
 });

@@ -31,3 +31,13 @@ export function chunks<T>(list: readonly T[], size = 100): T[][] {
   for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
   return out;
 }
+
+/** `readPages` over a long id list: 100 ids per request, all rows of all of them, in no particular order. */
+export async function readByIds<T>(
+  ids: readonly string[],
+  page: (some: string[], from: number, to: number) => Page<T>,
+  cap = 50_000,
+): Promise<T[]> {
+  const reads = await Promise.all(chunks(ids).map((some) => readPages((from, to) => page(some, from, to), cap)));
+  return reads.flatMap((r) => r.rows);
+}

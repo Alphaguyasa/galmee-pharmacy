@@ -401,7 +401,21 @@
     "daySales": "Gurgurtaa fi nagahee",
     "daySalesHint": "Nagahee isaa ilaaluuf ykn irra deebiin maxxansuuf gurgurtaa tuqi.",
     "saleNoNumber": "Gurgurtaa",
-    "profitLink": "Bu'aa gurgurtaa"
+    "profitLink": "Bu'aa gurgurtaa",
+    "downloadXlsx": "Bu'aa wajjin Excel buusi",
+    "workbook": {
+      "summary": "Cuunfaa",
+      "days": "Guyyoota",
+      "medicines": "Qorichoota",
+      "business": "Faarmaasii",
+      "period": "Yeroo",
+      "amount": "Birrii",
+      "medicine": "Qoricha",
+      "total": "Waliigala",
+      "percent": "Bu'aa, gurgurtaa irraa %",
+      "returned": "Dhiyeessitootaaf kan deebi'e",
+      "unnamed": "Qoricha tarree keessaa ba'e"
+    }
   },
   "walkouts": {
     "title": "Gaafatame, hin jiru",
@@ -1067,5 +1081,12 @@
     "best": "Kan baay'ee buusan",
     "soldFor": "Kan ittiin gurgurame {amount}",
     "tooMany": "Gurgurtaan yeroo tokkotti ida'uuf baay'ee dha. Guyyoota 7 darban filadhu."
+  },
+  "demoReset": {
+    "title": "Faarmaasii agarsiisaa irra deebi'ii jalqabi",
+    "hint": "Waan agarsiisa kana keessatti barreeffame hunda haqee qorichoota, maamiltootaa fi gurgurtaa fakkeenyaa deebisee fe'a. Herregni hojjettootaa ni hafa.",
+    "confirm": "Eeyyee, hunda haqi",
+    "done": "Agarsiisni gara jalqabaatti deebi'eera.",
+    "failed": "Agarsiisa irra deebi'anii jalqabuun hin danda'amne. Wanti jijjiirame hin jiru."
   }
 }
