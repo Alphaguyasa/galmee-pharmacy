@@ -45,7 +45,7 @@ export async function GET(request: Request) {
       },
       day: {
         date: tDay("date"), ethiopianDate: tDay("ethiopianDate"), sales: tDay("sales"), salesTotal: tDay("salesTotal"), takenIn: tDay("takenIn"), cash: tDay("cash"),
-        repayments: tDay("repayments"), credit: tDay("credit"),
+        repayments: tDay("repayments"), credit: tDay("credit"), returned: tDay("returned"),
       },
     },
   });

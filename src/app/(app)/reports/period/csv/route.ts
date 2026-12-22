@@ -10,8 +10,10 @@ export async function GET(request: Request) {
   const period = resolvePeriod(params, addisToday());
   const [days, t] = await Promise.all([getSalesByDay(period.from, period.to), getTranslations("reports.csv")]);
 
+  // The column appears only when something was brought back in the period.
+  const returns = days.some((d) => d.returned > 0);
   const csv = toCsv([
-    [t("date"), t("ethiopianDate"), t("sales"), t("salesTotal"), t("takenIn"), t("cash"), t("repayments"), t("credit")],
+    [t("date"), t("ethiopianDate"), t("sales"), t("salesTotal"), t("takenIn"), t("cash"), t("repayments"), t("credit"), ...(returns ? [t("returned")] : [])],
     ...days.map((d) => [
       d.day,
       formatEthiopianDate(d.day, "en", { withEra: false }),
@@ -21,6 +23,7 @@ export async function GET(request: Request) {
       d.cashIn,
       d.repayments,
       d.creditGiven,
+      ...(returns ? [d.returned] : []),
     ]),
   ]);
 

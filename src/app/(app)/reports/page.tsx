@@ -42,7 +42,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   const methodRows = closing.rows.filter(
     (r) => r.method !== "credit" && (ALWAYS_SHOWN.has(r.method) || r.salesCount > 0 || r.salesCollected + r.repayments > 0),
   );
-  const nothing = closing.salesCount === 0 && closing.totalIn === 0;
+  const nothing = closing.salesCount === 0 && closing.totalIn === 0 && closing.returns.count === 0;
   const dayHref = (d: string) => (d === today ? "/reports" : `/reports?day=${d}`);
   const navLink = cn(buttonVariants({ variant: "outline", size: "lg" }), "shrink-0 px-3");
 
@@ -122,6 +122,31 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
           </ListSheet>
         </section>
       )}
+
+      {closing.returns.count > 0 ? (
+        <section aria-labelledby="returned" className="grid gap-2">
+          <div className="grid gap-0.5">
+            <h2 id="returned" className="font-semibold">{t("returnsTitle", { count: closing.returns.count })}</h2>
+            <p className="text-sm text-muted-foreground">{t("returnsHint")}</p>
+          </div>
+          <ListSheet>
+            {closing.returnRows.map((r) => (
+              <ListRow
+                key={`${r.method}-${r.staffName}`}
+                title={r.method ? t(`methods.${r.method}`) : t("returnsDebtOnly")}
+                className="items-center"
+                sub={
+                  <>
+                    <span>{r.staffName || t("unknownSeller")}</span>
+                    {r.offDebt > 0 ? <span className="num">{t("returnsOffDebt", { amount: formatBirr(r.offDebt, locale) })}</span> : null}
+                  </>
+                }
+                right={<span className="num font-bold">{r.moneyBack > 0 ? `−${formatBirr(r.moneyBack, locale)}` : formatBirr(0, locale)}</span>}
+              />
+            ))}
+          </ListSheet>
+        </section>
+      ) : null}
 
       {sellers.length > 0 ? (
         <section aria-labelledby="by-seller" className="grid gap-2">

@@ -31,8 +31,9 @@ export default async function PeriodReportPage({ searchParams }: { searchParams:
   const takenIn = sum((d) => d.collected + d.repayments);
   const cashIn = sum((d) => d.cashIn);
   const creditGiven = sum((d) => d.creditGiven);
+  const returned = sum((d) => d.returned);
   // Newest first, and only days with something in them: a quiet Sunday is not worth a row.
-  const busyDays = days.filter((d) => d.salesCount > 0 || d.collected + d.repayments > 0).reverse();
+  const busyDays = days.filter((d) => d.salesCount > 0 || d.collected + d.repayments > 0 || d.returned > 0).reverse();
 
   const heading =
     period.range === "week"
@@ -96,6 +97,9 @@ export default async function PeriodReportPage({ searchParams }: { searchParams:
             </span>
           }
         />
+        {returned > 0 ? (
+          <ListRow title={t("returnedInPeriod")} sub={t("returnsHint")} className="items-center" right={<span className="num font-bold">−{formatBirr(returned, locale)}</span>} />
+        ) : null}
       </ListSheet>
 
       {canSeeProfit ? (
@@ -131,6 +135,7 @@ export default async function PeriodReportPage({ searchParams }: { searchParams:
                         credit: formatBirr(d.creditGiven, locale),
                       })}
                     </span>
+                    {d.returned > 0 ? <span className="num">{t("dayReturned", { amount: formatBirr(d.returned, locale) })}</span> : null}
                   </>
                 }
                 right={<span className="num font-bold">{formatBirr(d.salesTotal, locale)}</span>}

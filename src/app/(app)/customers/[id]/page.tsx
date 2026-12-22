@@ -104,7 +104,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
             {entries.map((entry) => (
               <ListRow
                 key={entry.id}
-                title={t(entry.type === "debt" ? "debt" : "repayment")}
+                title={t(entry.type === "debt" ? "debt" : entry.isReturn ? "returned" : "repayment")}
                 sub={<span className="num">{formatEthiopianDate(entry.createdAt, locale)}</span>}
                 right={
                   <>

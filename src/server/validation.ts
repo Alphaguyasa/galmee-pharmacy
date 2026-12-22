@@ -2,6 +2,7 @@ import { z } from "zod";
 import { DOSE_UNITS, FOOD_RELATIONS } from "@/lib/galmee/dose-label";
 import { ITEM_UNITS } from "@/lib/item-units";
 import { ADJUST_REASONS } from "@/lib/medicine";
+import { RETURN_METHODS } from "@/lib/sale-return";
 
 export const MIN_PASSWORD = 10;
 
@@ -230,4 +231,13 @@ export const doseLabelSchema = z.object({
     .nullable()
     .transform((v) => (v ? v : null)),
   lang: z.enum(["am", "om", "en"]),
+});
+
+export const saleReturnSchema = z.object({
+  saleId: z.uuid(),
+  lines: z.array(z.object({ lineId: z.uuid(), qty: positiveNumber })).min(1).max(200),
+  reason: z.string().trim().min(3).max(200),
+  restock: z.boolean(),
+  method: z.enum(RETURN_METHODS).optional(),
+  clientRef: z.uuid(),
 });

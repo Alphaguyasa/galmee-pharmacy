@@ -247,7 +247,8 @@
     "notebookLink": "Galmee keessan suuraa kaasaa",
     "notebookTitle": "Galmee liqii keessanii galchaa",
     "notebookIntro": "Fuula galmee eenyu hammam liqii akka qabu itti barreessitan hunda suuraa kaasaa. Liqiin tokkollee osoo hin dabalamin sarara hunda ni mirkaneessitu.",
-    "refillsLink": "Irra deebiin ga'e"
+    "refillsLink": "Irra deebiin ga'e",
+    "returned": "Qoricha deebi'e"
   },
   "sell": {
     "title": "Gurgurtaa",
@@ -398,7 +399,8 @@
       "takenIn": "Kan galee (ETB)",
       "cash": "Qarshii (ETB)",
       "repayments": "Liqii deebi'e (ETB)",
-      "credit": "Liqii kenname (ETB)"
+      "credit": "Liqii kenname (ETB)",
+      "returned": "Kan deebi'e (ETB)"
     },
     "daySales": "Gurgurtaa fi nagahee",
     "daySalesHint": "Nagahee isaa ilaaluuf ykn irra deebiin maxxansuuf gurgurtaa tuqi.",
@@ -417,7 +419,13 @@
       "percent": "Bu'aa, gurgurtaa irraa %",
       "returned": "Dhiyeessitootaaf kan deebi'e",
       "unnamed": "Qoricha tarree keessaa ba'e"
-    }
+    },
+    "returnsTitle": "Deebii {count}",
+    "returnsHint": "Maallaqni deebi'e callaa fi waliigala galii irraa hir'ateera. Gurgurtaan akkuma gurgurametti hafa.",
+    "returnsDebtOnly": "Liqii irraa qofa",
+    "returnsOffDebt": "{amount} liqii irraa",
+    "returnedInPeriod": "Kan deebi'e",
+    "dayReturned": "Kan deebi'e {amount}"
   },
   "walkouts": {
     "title": "Gaafatame, hin jiru",
@@ -993,7 +1001,8 @@
       "damaged": "Miidhame",
       "lost": "Bade",
       "returned": "Dhiyeessaaf deebi'e",
-      "other": "Jijjiirame"
+      "other": "Jijjiirame",
+      "broughtBack": "Maamilatu deebise"
     },
     "priceHistory": "Jijjiirama gatii",
     "priceFromTo": "{from} irraa gara {to}",
@@ -1090,5 +1099,53 @@
     "confirm": "Eeyyee, hunda haqi",
     "done": "Agarsiisni gara jalqabaatti deebi'eera.",
     "failed": "Agarsiisa irra deebi'anii jalqabuun hin danda'amne. Wanti jijjiirame hin jiru."
+  },
+  "saleReturn": {
+    "wrongTitle": "Gurgurtaa kana irra dogoggorri jiraa?",
+    "returnedTitle": "Kan deebi'e",
+    "take": "Deebisii fudhu",
+    "title": "Gurgurtaa deebisuu",
+    "backToSale": "Gara nagaheetti deebi'i",
+    "what": "Maaltu deebi'a?",
+    "everything": "Hunda",
+    "sold": "{qty} gurgurame, {price}",
+    "alreadyBack": "{qty} duraan deebi'eera",
+    "allBack": "Gurgurtaa kana irraa hundi duraan deebi'eera.",
+    "why": "Maaliif?",
+    "reasons": {
+      "wrongMedicine": "Qoricha dogoggoraatu gurgurame",
+      "wrongQty": "Hamma dogoggoraatu gurgurame",
+      "broughtBack": "Maamilatu deebisee fide",
+      "other": "Sababa biraa"
+    },
+    "otherLabel": "Sababa barreessi",
+    "shelf": "Deebi'ee gurguramuu danda'aa?",
+    "restock": "Eeyyee, gara tarreetti haa deebi'u",
+    "restockHint": "Bakka gurgurtaatii hin baane, ykn saanduqni cufaadha, akka gaariittis eegame.",
+    "noRestock": "Lakki, deebi'ee hin gurguramu",
+    "noRestockHint": "Banameera, miidhameera ykn qabbana hin eegamne. Kuusaan akkuma jirutti hafa.",
+    "howBack": "Maallaqa akkamitti deebista?",
+    "offDebt": "Liqii {name} irraa hir'ifama",
+    "moneyBack": "Maallaqa deebi'u",
+    "save": "Deebisii fudhu",
+    "saving": "Olkaa'aa jira…",
+    "gave": "{amount} deebi'e ({method})",
+    "tookOffDebt": "{amount} liqii irraa hir'ate",
+    "wentBack": "gara tarreetti deebi'e",
+    "notBack": "deebi'ee hin gurguramu",
+    "errors": {
+      "nothing": "Meeqa akka deebi'u barreessi.",
+      "tooMany": "Kan gurgurame irra caala.",
+      "restock": "Deebi'ee gurguramuu akka danda'u filadhu.",
+      "notAllowed": "Gurgurtaa deebisuu kan danda'u abbaa qabeenyaa ykn hoggansa qofa.",
+      "moreThanSold": "Kana keessaa gariin duraan deebi'eera. Nagahee irra deebi'ii bani.",
+      "batchExpired": "Yeroon garee sanaa erga sana darbeera. «Deebi'ee hin gurguramu» filadhu.",
+      "methodRequired": "Maamilli gidduutti gar tokko kaffaleera. Meeqa akka deebi'u ilaaluuf fuula irra deebi'ii bani.",
+      "reasonRequired": "Sababa filadhu ykn barreessi.",
+      "notFound": "Gurgurtaan kun hin argamne.",
+      "locked": "Ilaaluuf qofa: kaffaltiin hin kaffalamne.",
+      "paused": "Galmeessuun yeroof Galmeedhaan dhaabbateera. Maaloo nuuf bilbilaa.",
+      "generic": "Hin olkaa'amne. Neetworkii ilaaliitii irra deebi'ii yaali."
+    }
   }
 }

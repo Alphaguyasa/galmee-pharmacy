@@ -146,6 +146,12 @@
 - [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); the choice is kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (checked by the contrast test and by axe in the screenshots script in both themes)
 - [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
 
+## M-returns: putting a sale right
+
+- [ ] Take a sale back from its receipt (owner and managers), all of it or some lines, with a reason: what the customer still owes from it comes off the debt first, the rest is given back by cash, Telebirr or bank; the boxes go back to the batches they came from, or not when they cannot be sold again. The sale and its receipt stay as they were (screens built; switches on by itself with the returns tables in the database)
+- [ ] Returns in the daily closing (money given back is off the drawer), week, month, CSV, Excel, earnings, customer statement and medicine history (built, same switch)
+- [x] A record that does not exist shows the "not found" page inside the app, with the menu around it
+
 ## M-shelf: every medicine has its own page
 
 - [x] Medicine page (tap a name in the stock list): batches on the shelf in the order they are sold with expiry, batch number and received date, the last 30 stock changes with who and when (a sale opens its receipt), and for owners and managers the cost, what each one sold earns, and past price changes

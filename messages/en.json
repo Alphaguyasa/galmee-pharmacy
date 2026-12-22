@@ -247,7 +247,8 @@
     "notebookLink": "Photograph your notebook",
     "notebookTitle": "Bring in your credit notebook",
     "notebookIntro": "Photograph each page of the notebook where you write who owes what. You check every line before any balance is added.",
-    "refillsLink": "Refills due"
+    "refillsLink": "Refills due",
+    "returned": "Medicine brought back"
   },
   "sell": {
     "title": "Sell",
@@ -398,7 +399,8 @@
       "takenIn": "Taken in (ETB)",
       "cash": "Cash (ETB)",
       "repayments": "Repayments (ETB)",
-      "credit": "Credit given (ETB)"
+      "credit": "Credit given (ETB)",
+      "returned": "Brought back (ETB)"
     },
     "daySales": "Sales and receipts",
     "daySalesHint": "Tap a sale to see or reprint its receipt.",
@@ -417,7 +419,13 @@
       "percent": "Earned, % of sales",
       "returned": "Returned to suppliers",
       "unnamed": "Medicine no longer listed"
-    }
+    },
+    "returnsTitle": "{count, plural, one {# return} other {# returns}}",
+    "returnsHint": "Money given back is already taken off the cash and the total taken in. Sales stay as they were sold.",
+    "returnsDebtOnly": "Off debts only",
+    "returnsOffDebt": "{amount} off debts",
+    "returnedInPeriod": "Brought back",
+    "dayReturned": "Brought back {amount}"
   },
   "walkouts": {
     "title": "Asked for, not in stock",
@@ -993,7 +1001,8 @@
       "damaged": "Damaged",
       "lost": "Lost",
       "returned": "Returned to supplier",
-      "other": "Changed"
+      "other": "Changed",
+      "broughtBack": "Brought back by a customer"
     },
     "priceHistory": "Price changes",
     "priceFromTo": "{from} to {to}",
@@ -1090,5 +1099,53 @@
     "confirm": "Yes, remove everything",
     "done": "The demo is back to its starting state.",
     "failed": "Could not reset the demo. Nothing was changed."
+  },
+  "saleReturn": {
+    "wrongTitle": "Something wrong with this sale?",
+    "returnedTitle": "Brought back",
+    "take": "Take it back",
+    "title": "Take a sale back",
+    "backToSale": "Back to the receipt",
+    "what": "What comes back?",
+    "everything": "Everything",
+    "sold": "{qty} sold at {price}",
+    "alreadyBack": "{qty} already back",
+    "allBack": "Everything from this sale has already been taken back.",
+    "why": "Why?",
+    "reasons": {
+      "wrongMedicine": "Wrong medicine sold",
+      "wrongQty": "Wrong quantity sold",
+      "broughtBack": "Customer brought it back",
+      "other": "Another reason"
+    },
+    "otherLabel": "Write the reason",
+    "shelf": "Can it be sold again?",
+    "restock": "Yes, put it back on the shelf",
+    "restockHint": "It never left the counter, or the box is closed and was kept well.",
+    "noRestock": "No, do not sell it again",
+    "noRestockHint": "Opened, damaged or not kept cold. The stock stays as it is.",
+    "howBack": "How do you give the money back?",
+    "offDebt": "Taken off what {name} owes",
+    "moneyBack": "Money to give back",
+    "save": "Take back",
+    "saving": "Saving…",
+    "gave": "gave back {amount} ({method})",
+    "tookOffDebt": "{amount} off the debt",
+    "wentBack": "back on the shelf",
+    "notBack": "not sold again",
+    "errors": {
+      "nothing": "Type how many come back.",
+      "tooMany": "More than was sold.",
+      "restock": "Say if it can be sold again.",
+      "notAllowed": "Only the owner or a manager can take a sale back.",
+      "moreThanSold": "Part of this was already taken back. Open the receipt again.",
+      "batchExpired": "That batch has expired since. Choose \"do not sell it again\".",
+      "methodRequired": "The customer has paid part of this meanwhile. Open the page again to see how much to give back.",
+      "reasonRequired": "Choose or write a reason.",
+      "notFound": "This sale was not found.",
+      "locked": "Read-only: the subscription is not paid.",
+      "paused": "Recording is paused by Galmee for now. Please call us.",
+      "generic": "Not saved. Check the connection and try again."
+    }
   }
 }

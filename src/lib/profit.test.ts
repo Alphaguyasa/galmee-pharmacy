@@ -33,4 +33,13 @@ describe("computeProfit", () => {
     const p = computeProfit([{ itemId: "a", qty: 0.333, price: 10 }], [out("a", 0.333, 7.77)]);
     expect(p).toMatchObject({ sold: 3.33, cost: 2.59, earned: 0.74 });
   });
+
+  it("takes a return off the sales, and its cost only when the box went back on the shelf", () => {
+    const back = (qty: number, cost: number) => ({ itemId: "a", type: "in", qty, reason: "return", cost });
+    const line = { itemId: "a", price: 15 };
+    expect(computeProfit([{ ...line, qty: 5 }], [out("a", 5, 10), back(2, 10)], [{ ...line, qty: 2 }])).toMatchObject({ sold: 45, cost: 30, earned: 15 });
+    expect(computeProfit([{ ...line, qty: 5 }], [out("a", 5, 10)], [{ ...line, qty: 2 }])).toMatchObject({ sold: 45, cost: 50, earned: -5 });
+    // Sold last month, brought back spoiled this month: this month carries the loss.
+    expect(computeProfit([], [], [{ ...line, qty: 2 }])).toMatchObject({ sold: -30, earned: -30, percent: null });
+  });
 });

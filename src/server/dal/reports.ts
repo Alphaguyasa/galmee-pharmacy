@@ -1,5 +1,7 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { returnTotals, type DayReturnRow, type ReturnTotals } from "@/lib/sale-return";
+import { getReturnsByDay } from "./returns";
 import { getSession } from "./session";
 
 /** Payment methods in the order the closing screen lists them. `credit` is the unpaid part of sales. */
@@ -23,6 +25,9 @@ export type DailyClosingDTO = {
   cashIn: number;
   creditGiven: number;
   salesCount: number;
+  /** Money and debts given back for returned medicines that day; already taken off `totalIn` and `cashIn`. */
+  returns: ReturnTotals;
+  returnRows: DayReturnRow[];
 };
 
 const isMethod = (m: string): m is ClosingMethod => (CLOSING_METHODS as readonly string[]).includes(m);
@@ -31,7 +36,7 @@ const isMethod = (m: string): m is ClosingMethod => (CLOSING_METHODS as readonly
 export async function getDailyClosing(day: string): Promise<DailyClosingDTO> {
   await getSession();
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("ph_daily_closing", { p_day: day });
+  const [{ data, error }, returnRows] = await Promise.all([supabase.rpc("ph_daily_closing", { p_day: day }), getReturnsByDay(day, day)]);
   if (error) throw new Error("closing_failed");
 
   const rows = data
@@ -47,13 +52,16 @@ export async function getDailyClosing(day: string): Promise<DailyClosingDTO> {
 
   const sum = (pick: (r: ClosingRowDTO) => number) => rows.reduce((total, r) => total + pick(r), 0);
   const cash = rows.find((r) => r.method === "cash");
+  const returns = returnTotals(returnRows);
   return {
     day,
     rows,
-    totalIn: round2(sum((r) => r.salesCollected + r.repayments)),
-    cashIn: round2((cash?.salesCollected ?? 0) + (cash?.repayments ?? 0)),
+    totalIn: round2(sum((r) => r.salesCollected + r.repayments) - returns.moneyBack),
+    cashIn: round2((cash?.salesCollected ?? 0) + (cash?.repayments ?? 0) - returns.cashBack),
     creditGiven: round2(sum((r) => r.creditGiven)),
     salesCount: sum((r) => r.salesCount),
+    returns,
+    returnRows,
   };
 }
 
@@ -116,29 +124,35 @@ export type DayTotalsDTO = {
   day: string;
   salesCount: number;
   salesTotal: number;
-  /** Paid at the till for that day's sales, all methods. */
+  /** Paid at the till for that day's sales, all methods, minus the money given back that day. */
   collected: number;
   repayments: number;
   creditGiven: number;
-  /** Cash sales + cash repayments. */
+  /** Cash sales + cash repayments, minus cash given back. */
   cashIn: number;
+  /** Worth of the medicines brought back that day (money and debts together). */
+  returned: number;
 };
 
 /** One row per Addis Ababa day from `from` to `to` (both 'YYYY-MM-DD', at most 62 days). */
 export async function getSalesByDay(from: string, to: string): Promise<DayTotalsDTO[]> {
   await getSession();
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("ph_sales_by_day", { p_from: from, p_to: to });
+  const [{ data, error }, returnRows] = await Promise.all([supabase.rpc("ph_sales_by_day", { p_from: from, p_to: to }), getReturnsByDay(from, to)]);
   if (error) throw new Error("sales_by_day_failed");
-  return data.map((r) => ({
-    day: r.day,
-    salesCount: Number(r.sales_count),
-    salesTotal: Number(r.sales_total),
-    collected: Number(r.collected),
-    repayments: Number(r.repayments),
-    creditGiven: Number(r.credit_given),
-    cashIn: Number(r.cash_in),
-  }));
+  return data.map((r) => {
+    const back = returnTotals(returnRows.filter((x) => x.day === r.day));
+    return {
+      day: r.day,
+      salesCount: Number(r.sales_count),
+      salesTotal: Number(r.sales_total),
+      collected: round2(Number(r.collected) - back.moneyBack),
+      repayments: Number(r.repayments),
+      creditGiven: Number(r.credit_given),
+      cashIn: round2(Number(r.cash_in) - back.cashBack),
+      returned: back.returned,
+    };
+  });
 }
 
 export type TodaySummaryDTO = {

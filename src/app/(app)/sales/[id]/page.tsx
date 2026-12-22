@@ -6,6 +6,7 @@ import { DoseLabel } from "@/components/galmee/dose-label";
 import { Receipt } from "@/components/galmee/receipt";
 import { PrintReceiptButton } from "@/components/galmee/print-receipt-button";
 import { buttonVariants } from "@/components/ui/button";
+import { SaleReturns } from "@/components/sales/sale-returns";
 import { TelegramReceipt } from "@/components/receipts/telegram-receipt";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
@@ -14,6 +15,7 @@ import { doseSentence } from "@/lib/galmee/dose-label";
 import { cn } from "@/lib/utils";
 import { listSaleDoseLabels } from "@/server/dal/dose-labels";
 import { TELEGRAM_SEND_LIMIT } from "@/server/dal/receipts";
+import { getSaleReturns } from "@/server/dal/returns";
 import { saleReceiptView } from "@/server/sale-receipt-view";
 
 const RECEIPT_ID = "sale-receipt";
@@ -30,8 +32,9 @@ export default async function SaleReceiptPage({
   if (!parsed.success) notFound();
   const width = (await searchParams).w === "80" ? 80 : 58;
 
-  const [view, labels, t, tLabel, locale] = await Promise.all([
+  const [view, back, labels, t, tLabel, locale] = await Promise.all([
     saleReceiptView(parsed.data),
+    getSaleReturns(parsed.data),
     listSaleDoseLabels(parsed.data),
     getTranslations("receipt"),
     getTranslations("doseLabel"),
@@ -122,6 +125,8 @@ export default async function SaleReceiptPage({
           })}
         </ul>
       </section>
+
+      {back ? <SaleReturns sale={sale} back={back} canReturn={role === "owner" || role === "manager"} /> : null}
 
       {sale.receiptNo && sale.customerId && sale.customerName ? (
         <TelegramReceipt

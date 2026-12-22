@@ -17,6 +17,8 @@ export type StatementEntryDTO = {
   dueDate: string | null;
   createdAt: string;
   balanceAfter: number;
+  /** Medicine brought back, not money paid. */
+  isReturn: boolean;
 };
 export type RepaymentResult =
   | { ok: true }
@@ -81,6 +83,7 @@ export async function getStatement(customerId: string): Promise<StatementEntryDT
     dueDate: row.due_date,
     createdAt: row.created_at,
     balanceAfter: row.balance_after,
+    isReturn: (row as { is_return?: boolean }).is_return === true,
   }));
 }
 

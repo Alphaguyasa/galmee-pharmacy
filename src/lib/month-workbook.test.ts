@@ -6,9 +6,9 @@ const labels = {
   sheet: { summary: "Summary", days: "Days", medicines: "Medicines" }, business: "Pharmacy", period: "Period", amount: "Birr", medicine: "Medicine", total: "Total",
   profit: { sold: "Sold", cost: "Cost", unknownCost: "No cost", earned: "Earned", percent: "Percent", lostTotal: "Lost", returned: "Returned", explain: "Before rent", tooMany: "Too many" },
   loss: { expired: "Expired", damaged: "Damaged", lost: "Missing", count: "Count", other: "Other" },
-  day: { date: "Date", ethiopianDate: "Eth", sales: "Sales", salesTotal: "Sales total", takenIn: "Taken in", cash: "Cash", repayments: "Repaid", credit: "Credit" },
+  day: { date: "Date", ethiopianDate: "Eth", sales: "Sales", salesTotal: "Sales total", takenIn: "Taken in", cash: "Cash", repayments: "Repaid", credit: "Credit", returned: "Brought back" },
 } satisfies WorkbookLabels;
-const day = (d: string, over: Partial<WorkbookDay> = {}): WorkbookDay => ({ day: d, ethiopian: `e ${d}`, salesCount: 2, salesTotal: 100.1, collected: 80.1, repayments: 20.2, cashIn: 60, creditGiven: 20, ...over });
+const day = (d: string, over: Partial<WorkbookDay> = {}): WorkbookDay => ({ day: d, ethiopian: `e ${d}`, salesCount: 2, salesTotal: 100.1, collected: 80.1, repayments: 20.2, cashIn: 60, returned: 0, creditGiven: 20, ...over });
 const profit = computeProfit(
   [{ itemId: "a", qty: 2, price: 50 }, { itemId: "b", qty: 1, price: 30 }, { itemId: "c", qty: 1, price: 70.2 }],
   [
@@ -37,5 +37,14 @@ describe("monthWorkbook", () => {
     const sheets = make(null);
     expect(sheets.map((s) => s.name)).toEqual(["Summary", "Days"]);
     expect(sheets[0].rows.at(-1)).toEqual(["Too many"]);
+  });
+
+  it("adds what was brought back only when something was", () => {
+    const flat = (sheets: ReturnType<typeof make>) => JSON.stringify(sheets.map((x) => x.rows));
+    expect(flat(make(profit))).not.toContain("Brought back");
+    const [summary, days] = monthWorkbook({ business: "P", period: "T", days: [day("2026-12-10", { returned: 40 }), day("2026-12-11", { returned: 2.5 })], profit: null, nameOf: String, labels });
+    expect(summary.rows).toContainEqual(["Brought back", 42.5]);
+    expect(days.rows[0].at(-1)).toBe("Brought back");
+    expect(days.rows.slice(1).map((r) => r.at(-1))).toEqual([40, 2.5, 42.5]);
   });
 });

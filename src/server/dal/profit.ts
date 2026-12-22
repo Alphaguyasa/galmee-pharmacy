@@ -3,6 +3,7 @@ import { computeProfit, type ItemProfit, type Profit } from "@/lib/profit";
 import { dayStartUtc, shiftDay } from "@/lib/galmee/eth-calendar";
 import { readByIds, readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
+import { getReturnedLines } from "./returns";
 import { getSession } from "./session";
 
 /** Rows read for one period. Past this the figures would be partial, so none are shown. */
@@ -39,7 +40,8 @@ async function loadProfit(from: string, to: string, pick: (p: Profit) => ItemPro
         supabase
           .from("stock_movements")
           .select("item_id, type, qty, reason, stock_batches(cost)")
-          .in("type", ["out", "adjust"])
+          // Sales and corrections, and boxes put back after a return; deliveries are not a cost of sales.
+          .or("type.in.(out,adjust),ref_table.eq.ph_sale_returns")
           .gte("created_at", start)
           .lt("created_at", end)
           .order("id")
@@ -48,6 +50,7 @@ async function loadProfit(from: string, to: string, pick: (p: Profit) => ItemPro
     ),
   ]);
   if (sales.capped || movements.capped) return null;
+  const takenBack = await getReturnedLines(start, end);
 
   const profit = computeProfit(
     sales.rows.flatMap((s) => s.sale_lines.map((l) => ({ itemId: l.item_id, qty: Number(l.qty), price: Number(l.price) }))),
@@ -58,6 +61,7 @@ async function loadProfit(from: string, to: string, pick: (p: Profit) => ItemPro
       reason: m.reason,
       cost: Number(m.stock_batches?.cost ?? 0),
     })),
+    takenBack,
   );
   const ids = [...new Set(pick(profit).map((i) => i.itemId))];
   const names = new Map<string, Names>();

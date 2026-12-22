@@ -37,10 +37,11 @@ export function parseQty(text: string): number | null {
   return Number(v);
 }
 
-export type MovementKind = "received" | "sold" | "expired" | AdjustReason | "other";
+export type MovementKind = "received" | "sold" | "broughtBack" | "expired" | AdjustReason | "other";
 
 /** Sales are stored as a positive "out"; corrections carry their own sign. Returns the signed change. */
 export function describeMovement(m: { type: string; qty: number; reason: string | null }): { kind: MovementKind; change: number } {
+  if (m.type === "in" && m.reason === "return") return { kind: "broughtBack", change: m.qty };
   if (m.type === "in") return { kind: "received", change: m.qty };
   if (m.type === "out") return { kind: m.reason === "sale" || m.reason === null ? "sold" : "other", change: -Math.abs(m.qty) };
   if (m.reason === "expired") return { kind: "expired", change: m.qty };
