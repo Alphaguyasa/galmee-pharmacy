@@ -248,7 +248,19 @@
     "notebookTitle": "Bring in your credit notebook",
     "notebookIntro": "Photograph each page of the notebook where you write who owes what. You check every line before any balance is added.",
     "refillsLink": "Refills due",
-    "returned": "Medicine brought back"
+    "returned": "Medicine brought back",
+    "edit": "Edit",
+    "editTitle": "Edit customer",
+    "backToCustomer": "Back to the customer",
+    "notes": "Note (optional)",
+    "notesHint": "Only your staff see it, for example who else may collect.",
+    "errorNotes": "The note is too long.",
+    "errorPhoneTaken": "{name} already has this phone number.",
+    "openOther": "Open that customer",
+    "noLimit": "No credit limit",
+    "noCredit": "No credit for this customer",
+    "limitLeft": "Limit {limit}, {amount} left",
+    "limitOver": "Limit {limit}, over by {amount}"
   },
   "sell": {
     "title": "Sell",

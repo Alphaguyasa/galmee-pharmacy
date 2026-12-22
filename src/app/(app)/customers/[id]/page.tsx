@@ -2,15 +2,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
-import { Phone } from "lucide-react";
+import { Pencil, Phone } from "lucide-react";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { RepaymentForm } from "@/components/customers/repayment-form";
+import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { getCustomer, getStatement } from "@/server/dal/customers";
+import { getCustomer, getCustomerDetails, getStatement } from "@/server/dal/customers";
 import { RefillConsentCard } from "@/components/refill-reminder-control";
 import { getReminderState } from "@/server/dal/refill-reminders";
 import { getCustomerRepeats } from "@/server/dal/refills";
@@ -24,8 +25,9 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
   if (!parsed.success) notFound();
   const id = parsed.data;
 
-  const [customer, entries, repeats, reminders, t, tr, locale, session] = await Promise.all([
+  const [customer, details, entries, repeats, reminders, t, tr, locale, session] = await Promise.all([
     getCustomer(id),
+    getCustomerDetails(id),
     getStatement(id),
     getCustomerRepeats(id).catch(() => []),
     getReminderState([id]),
@@ -35,6 +37,8 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
     getSession(),
   ]);
   if (!customer) notFound();
+  const canEdit = session.profile.role === "owner" || session.profile.role === "manager";
+  const limit = details?.creditLimit ?? null;
 
   return (
     <div className="grid max-w-2xl gap-5">
@@ -49,12 +53,26 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
             {customer.phone}
           </a>
         ) : null}
+        {details?.notes ? <p className="break-words whitespace-pre-line text-muted-foreground">{details.notes}</p> : null}
+        {canEdit ? (
+          <Link href={`/customers/${customer.id}/edit`} className={cn(buttonVariants({ variant: "outline" }), "mt-2 justify-self-start")}>
+            <Pencil aria-hidden />
+            {t("edit")}
+          </Link>
+        ) : null}
       </div>
 
       <MoneySummaryCard
         tone={customer.balance > 0 ? "owed" : "in"}
         label={t("balance")}
         figure={formatBirr(customer.balance, locale)}
+        sub={
+          limit === null
+            ? t("noLimit")
+            : limit === 0
+              ? t("noCredit")
+              : t(customer.balance > limit ? "limitOver" : "limitLeft", { limit: formatBirr(limit, locale), amount: formatBirr(Math.abs(limit - customer.balance), locale) })
+        }
       />
 
       {customer.balance > 0 ? <RepaymentForm customerId={customer.id} /> : null}

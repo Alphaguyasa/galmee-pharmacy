@@ -87,18 +87,55 @@ export async function getStatement(customerId: string): Promise<StatementEntryDT
   }));
 }
 
-export async function createCustomer(input: {
-  name: string;
-  phone?: string;
-  creditLimit?: number;
-}): Promise<{ ok: true; id: string } | { ok: false }> {
+export type CustomerInput = { name: string; phone?: string; creditLimit?: number; notes?: string };
+export type CustomerSaveResult = { ok: true; id: string } | { ok: false; code: "generic" } | { ok: false; code: "phoneTaken"; other: { id: string; name: string } };
+
+/** The customer who already has this phone, however it was written (0911..., +251911...), or null. */
+async function phoneOwner(phone: string, exceptId?: string): Promise<{ id: string; name: string } | null> {
+  const supabase = await createClient();
+  const digits = phone.replace(/^(\+251|0)/, "");
+  let query = supabase.from("customers").select("id, name").in("phone", [`0${digits}`, `+251${digits}`]).order("created_at").limit(1);
+  if (exceptId) query = query.neq("id", exceptId);
+  const { data } = await query;
+  return data?.[0] ?? null;
+}
+
+export type CustomerDetailsDTO = { id: string; name: string; phone: string | null; creditLimit: number | null; notes: string | null };
+
+/** What the edit screen changes. */
+export async function getCustomerDetails(id: string): Promise<CustomerDetailsDTO | null> {
+  await getSession();
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("customers").select("id, name, phone, credit_limit, notes").eq("id", id).maybeSingle();
+  if (error) throw new Error("customer_failed");
+  return data ? { id: data.id, name: data.name, phone: data.phone, creditLimit: data.credit_limit === null ? null : Number(data.credit_limit), notes: data.notes } : null;
+}
+
+/** Owner and managers only (the database refuses anyone else). Every change is kept in the change log. */
+export async function updateCustomer(id: string, input: CustomerInput): Promise<CustomerSaveResult> {
+  const { profile } = await getSession();
+  if (profile.role !== "owner" && profile.role !== "manager") return { ok: false, code: "generic" };
+  const other = input.phone ? await phoneOwner(input.phone, id) : null;
+  if (other) return { ok: false, code: "phoneTaken", other };
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("customers")
-    .insert({ name: input.name, phone: input.phone ?? null, credit_limit: input.creditLimit ?? null })
+    .update({ name: input.name, phone: input.phone ?? null, credit_limit: input.creditLimit ?? null, notes: input.notes ?? null })
+    .eq("id", id)
+    .select("id");
+  return error || data?.length !== 1 ? { ok: false, code: "generic" } : { ok: true, id };
+}
+
+export async function createCustomer(input: CustomerInput): Promise<CustomerSaveResult> {
+  const other = input.phone ? await phoneOwner(input.phone) : null;
+  if (other) return { ok: false, code: "phoneTaken", other };
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("customers")
+    .insert({ name: input.name, phone: input.phone ?? null, credit_limit: input.creditLimit ?? null, notes: input.notes ?? null })
     .select("id")
     .single();
-  return error ? { ok: false } : { ok: true, id: data.id };
+  return error ? { ok: false, code: "generic" } : { ok: true, id: data.id };
 }
 
 export async function recordRepayment(input: {

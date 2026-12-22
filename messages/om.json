@@ -248,7 +248,19 @@
     "notebookTitle": "Galmee liqii keessanii galchaa",
     "notebookIntro": "Fuula galmee eenyu hammam liqii akka qabu itti barreessitan hunda suuraa kaasaa. Liqiin tokkollee osoo hin dabalamin sarara hunda ni mirkaneessitu.",
     "refillsLink": "Irra deebiin ga'e",
-    "returned": "Qoricha deebi'e"
+    "returned": "Qoricha deebi'e",
+    "edit": "Sirreessi",
+    "editTitle": "Maamila sirreessi",
+    "backToCustomer": "Gara maamilaatti deebi'i",
+    "notes": "Yaadannoo (filannoo)",
+    "notesHint": "Hojjettoota kee qofatu arga, fakkeenyaaf eenyu akka fudhachuu danda'u.",
+    "errorNotes": "Yaadannoon baay'ee dheeraadha.",
+    "errorPhoneTaken": "Lakkoofsi bilbilaa kun maqaa {name}tiin galmaa'eera.",
+    "openOther": "Maamila sana bani",
+    "noLimit": "Daangaan liqii hin jiru",
+    "noCredit": "Maamila kanaaf liqiin hin kennamu",
+    "limitLeft": "Daangaa {limit}, {amount} hafe",
+    "limitOver": "Daangaa {limit}, {amount} darbe"
   },
   "sell": {
     "title": "Gurgurtaa",

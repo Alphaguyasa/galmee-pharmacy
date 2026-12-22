@@ -152,6 +152,12 @@
 - [ ] Returns in the daily closing (money given back is off the drawer), week, month, CSV, Excel, earnings, customer statement and medicine history (built, same switch)
 - [x] A record that does not exist shows the "not found" page inside the app, with the menu around it
 
+## M-customers: the credit book stays right
+
+- [x] Edit a customer (owner and managers): name, phone, credit limit and a note only the staff see; until now a wrong phone or an old limit could not be changed
+- [x] The credit limit and what is left of it on the customer's page
+- [x] The same phone twice is refused, however it is written, with a link to the customer who has it
+
 ## M-shelf: every medicine has its own page
 
 - [x] Medicine page (tap a name in the stock list): batches on the shelf in the order they are sold with expiry, batch number and received date, the last 30 stock changes with who and when (a sale opens its receipt), and for owners and managers the cost, what each one sold earns, and past price changes

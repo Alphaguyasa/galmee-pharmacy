@@ -129,6 +129,7 @@ export const customerSchema = z.object({
   name: z.string().trim().min(2).max(120),
   phone: z.union([z.literal(""), phoneSchema]).transform((v) => v || undefined),
   creditLimit: z.number().finite().min(0).max(10_000_000).optional(),
+  notes: z.string().trim().max(500).optional().transform((v) => v || undefined),
 });
 
 export const PAY_METHODS = ["cash", "telebirr", "cbe_birr", "bank"] as const;
