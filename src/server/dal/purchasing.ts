@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { chunks, readPages } from "@/lib/read-pages";
 import { getSession } from "./session";
 import type { ImportItem } from "@/lib/item-import";
 import type { HistoryOrder } from "@/lib/supplier-history";
@@ -56,14 +57,18 @@ export async function listSuppliers(): Promise<SupplierDTO[]> {
 export async function listReceivableItems(): Promise<ReceivableItemDTO[]> {
   await getSession();
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("items")
-    .select("id, name_en, name_am, name_om, sku, unit, cost, tracks_expiry")
-    .eq("active", true)
-    .order("name_en")
-    .limit(2000);
-  if (error) throw new Error("items_failed");
-  return data.map((row) => ({
+  const { rows } = await readPages(
+    (from, to) =>
+      supabase
+        .from("items")
+        .select("id, name_en, name_am, name_om, sku, unit, cost, tracks_expiry")
+        .eq("active", true)
+        .order("name_en")
+        .order("id")
+        .range(from, to),
+    10_000,
+  );
+  return rows.map((row) => ({
     id: row.id,
     names: { en: row.name_en, am: row.name_am, om: row.name_om },
     sku: row.sku,
@@ -156,9 +161,11 @@ export async function createItem(input: {
 /** Codes already used in this business (lower-case), so an import reports clashes before saving. */
 export async function listItemSkus(): Promise<Set<string>> {
   const supabase = await createClient();
-  const { data, error } = await supabase.from("items").select("sku").not("sku", "is", null).limit(20000);
-  if (error) throw new Error("item_skus_failed");
-  return new Set(data.map((r) => String(r.sku).toLowerCase()));
+  const { rows } = await readPages(
+    (from, to) => supabase.from("items").select("sku").not("sku", "is", null).order("id").range(from, to),
+    20_000,
+  );
+  return new Set(rows.map((r) => String(r.sku).toLowerCase()));
 }
 
 /** Creates all imported items in one insert: either every row is saved or none is. */
@@ -291,15 +298,17 @@ async function loadOrders(limit: number, supplierId?: string): Promise<{ order: 
   if (error) throw new Error("orders_failed");
   if (orders.length === 0) return [];
 
-  const { data: lines, error: linesError } = await supabase
-    .from("ph_purchase_lines")
-    .select("po_id, qty, received_qty, unit_cost")
-    .in(
-      "po_id",
-      orders.map((o) => o.id),
+  const lines = (
+    await Promise.all(
+      chunks(orders.map((o) => o.id)).map((ids) =>
+        readPages(
+          (from, to) =>
+            supabase.from("ph_purchase_lines").select("po_id, qty, received_qty, unit_cost").in("po_id", ids).order("id").range(from, to),
+          50_000,
+        ),
+      ),
     )
-    .limit(50000);
-  if (linesError) throw new Error("order_lines_failed");
+  ).flatMap((r) => r.rows);
 
   const byOrder = new Map<string, OrderLineFigures[]>();
   for (const line of lines) {

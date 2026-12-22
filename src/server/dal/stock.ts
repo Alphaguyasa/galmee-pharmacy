@@ -2,6 +2,7 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { addisToday } from "@/lib/ethiopian-date";
 import { forecastStockOut, LEAD_DAYS, type StockForecast } from "@/lib/stock-forecast";
+import { chunks, readPages } from "@/lib/read-pages";
 import { getSession } from "./session";
 
 export const STOCK_FILTERS = ["all", "urgent", "expiring", "low"] as const;
@@ -93,14 +94,25 @@ export async function getStockForecasts(rows: { itemId: string; qtyOnHand: numbe
   const today = addisToday();
   const since = new Date(Date.parse(`${today}T00:00:00+03:00`) - 90 * 86_400_000).toISOString();
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("stock_movements")
-    .select("item_id, qty, created_at")
-    .eq("type", "out")
-    .gte("created_at", since)
-    .in("item_id", ids)
-    .limit(FORECAST_ROW_LIMIT);
-  if (error || !data) return {};
+  const reads = await Promise.all(
+    chunks(ids).map((some) =>
+      readPages(
+        (from, to) =>
+          supabase
+            .from("stock_movements")
+            .select("item_id, qty, created_at")
+            .eq("type", "out")
+            .gte("created_at", since)
+            .in("item_id", some)
+            .order("id")
+            .range(from, to),
+        FORECAST_ROW_LIMIT,
+      ),
+    ),
+  ).catch(() => null);
+  // Half of the sales would make a wrong forecast, so it is all of them or no chips.
+  if (!reads || reads.some((r) => r.capped)) return {};
+  const data = reads.flatMap((r) => r.rows);
   const sold = new Map<string, Map<string, number>>();
   for (const m of data) {
     const q = Number(m.qty);

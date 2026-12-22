@@ -2,6 +2,7 @@ import "server-only";
 import { addisToday } from "@/lib/ethiopian-date";
 import { refillsDue, steadyRepeats, type Purchase, type RefillDue } from "@/lib/refills";
 import { createClient } from "@/lib/supabase/server";
+import { readPages } from "@/lib/read-pages";
 import { getSession } from "./session";
 
 /** Sales to named customers read for the refill list. A pharmacy makes far fewer named sales than this in 200 days. */
@@ -21,20 +22,21 @@ async function readPurchases(now: Date, customerId?: string): Promise<{ purchase
   const supabase = await createClient();
   const today = addisToday(now);
   const since = new Date(Date.parse(`${today}T00:00:00+03:00`) - LOOKBACK_DAYS * 86_400_000).toISOString();
-  let q = supabase
-    .from("sales")
-    .select("customer_id, created_at, sale_lines(item_id)")
-    .not("customer_id", "is", null)
-    .gte("created_at", since);
-  if (customerId) q = q.eq("customer_id", customerId);
-  const { data, error } = await q.order("created_at", { ascending: false }).limit(SALES_CAP);
-  if (error) throw new Error("refills_failed");
-  const purchases: Purchase[] = data.flatMap((s) =>
+  const { rows, capped } = await readPages((from, to) => {
+    let q = supabase
+      .from("sales")
+      .select("customer_id, created_at, sale_lines(item_id)")
+      .not("customer_id", "is", null)
+      .gte("created_at", since);
+    if (customerId) q = q.eq("customer_id", customerId);
+    return q.order("created_at", { ascending: false }).order("id").range(from, to);
+  }, SALES_CAP);
+  const purchases: Purchase[] = rows.flatMap((s) =>
     s.customer_id && s.created_at
       ? s.sale_lines.filter((l) => l.item_id).map((l) => ({ customerId: s.customer_id!, itemId: l.item_id!, day: addisToday(new Date(s.created_at)) }))
       : [],
   );
-  return { purchases, today, capped: data.length >= SALES_CAP };
+  return { purchases, today, capped };
 }
 
 /** One customer's steady repeat medicines, due or not, soonest due first (customer page). */

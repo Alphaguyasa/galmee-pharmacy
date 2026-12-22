@@ -4,6 +4,7 @@ import type { HolidayWindow } from "@/lib/galmee/holidays";
 import { holidayHistoryRows, type HolidaySoldLine } from "@/lib/holiday-history";
 import type { HolidayHistoryRow } from "@/lib/galmee/holiday-checklist";
 import { createClient } from "@/lib/supabase/server";
+import { readPages } from "@/lib/read-pages";
 import { getSession } from "./session";
 
 /** Sales read for one holiday window (three weeks). A busy pharmacy stays well under this. */
@@ -20,15 +21,19 @@ export async function getHolidayHistory(
   const { profile } = await getSession();
   if (profile.role !== "owner" && profile.role !== "manager") return null;
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("sales")
-    .select("id, sale_lines(item_id, qty, items(name_en, name_am, name_om, unit))")
-    .gte("created_at", dayStartUtc(window.fromDay))
-    .lt("created_at", dayStartUtc(shiftDay(window.toDay, 1)))
-    .order("created_at", { ascending: false })
-    .limit(WINDOW_SALES_CAP);
-  if (error) throw new Error("holiday_history_failed");
-  const lines: HolidaySoldLine[] = data.flatMap((s) =>
+  const { rows: sales, capped } = await readPages(
+    (from, to) =>
+      supabase
+        .from("sales")
+        .select("id, sale_lines(item_id, qty, items(name_en, name_am, name_om, unit))")
+        .gte("created_at", dayStartUtc(window.fromDay))
+        .lt("created_at", dayStartUtc(shiftDay(window.toDay, 1)))
+        .order("created_at", { ascending: false })
+        .order("id")
+        .range(from, to),
+    WINDOW_SALES_CAP,
+  );
+  const lines: HolidaySoldLine[] = sales.flatMap((s) =>
     s.sale_lines.map((l) => ({
       itemId: l.item_id,
       qty: Number(l.qty),
@@ -36,5 +41,5 @@ export async function getHolidayHistory(
       unit: l.items?.unit ?? null,
     })),
   );
-  return { rows: holidayHistoryRows(lines, lang), capped: data.length >= WINDOW_SALES_CAP };
+  return { rows: holidayHistoryRows(lines, lang), capped };
 }

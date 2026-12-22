@@ -2,6 +2,7 @@ import "server-only";
 import { buildBuyList, orderByRunOut, topSoldItemIds, type BuyList, type SoldLineInput } from "@/lib/buy-list";
 import type { StockForecast } from "@/lib/stock-forecast";
 import { createClient } from "@/lib/supabase/server";
+import { readPages } from "@/lib/read-pages";
 import { getSession } from "./session";
 import { getStockForecasts, listStock } from "./stock";
 import { walkoutRanking } from "./walkouts";
@@ -23,16 +24,20 @@ export async function getBuyList(
   const [walkouts, expiring, sales] = await Promise.all([
     walkoutRanking(7),
     listStock({ filter: "expiring" }),
-    supabase
-      .from("sales")
-      .select("id, sale_lines(item_id, qty)")
-      .gte("created_at", since)
-      .order("created_at", { ascending: false })
-      .limit(WEEK_SALES_CAP),
+    readPages(
+      (from, to) =>
+        supabase
+          .from("sales")
+          .select("id, sale_lines(item_id, qty)")
+          .gte("created_at", since)
+          .order("created_at", { ascending: false })
+          .order("id")
+          .range(from, to),
+      WEEK_SALES_CAP,
+    ),
   ]);
-  if (sales.error) throw new Error("buy_list_sales_failed");
 
-  const sold: SoldLineInput[] = sales.data.flatMap((s) => s.sale_lines.map((l) => ({ itemId: l.item_id, qty: Number(l.qty) })));
+  const sold: SoldLineInput[] = sales.rows.flatMap((s) => s.sale_lines.map((l) => ({ itemId: l.item_id, qty: Number(l.qty) })));
   const topIds = topSoldItemIds(sold);
 
   let stock: { itemId: string; names: { en: string; am: string | null; om: string | null }; qtyOnHand: number; reorderLevel: number }[] = [];
@@ -70,6 +75,6 @@ export async function getBuyList(
     ...list,
     fastMovers: orderByRunOut(list.fastMovers, forecasts),
     forecasts,
-    salesCapped: sales.data.length >= WEEK_SALES_CAP,
+    salesCapped: sales.capped,
   };
 }
