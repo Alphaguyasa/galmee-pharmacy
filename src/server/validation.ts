@@ -165,6 +165,12 @@ export const itemIdSchema = z.uuid();
 
 export const itemActiveSchema = z.object({ itemId: z.uuid(), active: z.boolean() });
 
+export const priceChangeSchema = z.object({
+  itemId: z.uuid(),
+  expected: z.number().finite().min(0),
+  price: z.number().finite().positive().max(10_000_000).refine((n) => Math.abs(n * 100 - Math.round(n * 100)) < 1e-6),
+});
+
 const stockQty = z
   .number()
   .finite()

@@ -123,7 +123,10 @@
     "orders": "Orders",
     "suppliers": "Suppliers",
     "shelfLabels": "Shelf labels",
-    "hiddenLink": "Hidden drugs"
+    "hiddenLink": "Hidden drugs",
+    "tools": "Lists, orders and tools",
+    "priceCheck": "Price check",
+    "slowStock": "Not selling"
   },
   "receive": {
     "title": "Receive stock",
@@ -984,5 +987,35 @@
     "hiddenTitle": "Hidden drugs",
     "hiddenEmpty": "No hidden drugs.",
     "hiddenExplain": "Not in the stock list and not for sale. Open one to show it again."
+  },
+  "priceCheck": {
+    "title": "Price check",
+    "intro": "Selling prices compared with what the last delivery cost.",
+    "none": "Every price covers its cost. Nothing to fix.",
+    "found": "{count, plural, one {# price to look at} other {# prices to look at}}",
+    "usual": "You usually add about {percent}% to the cost. The suggested prices use that.",
+    "noPrice": "No selling price yet",
+    "cost": "Last cost {amount}",
+    "now": "Sells for {amount}",
+    "newPrice": "New price for {name}",
+    "use": "Use {amount}",
+    "save": "Save price",
+    "saved": "Saved: {amount}",
+    "errorPrice": "Type a price above zero, for example 12.50.",
+    "errorChanged": "The price was changed somewhere else. Open this page again.",
+    "errorForbidden": "Only the owner or a manager can change prices.",
+    "errorGeneric": "Could not save. Check your connection and try again."
+  },
+  "slowStock": {
+    "title": "Not selling",
+    "intro": "On the shelf, but not sold for a while. Offer them, return them to the supplier, or buy less next time.",
+    "rangeLabel": "No sale for",
+    "days": "{days} days",
+    "total": "Money sitting in them",
+    "count": "{count, plural, one {# medicine} other {# medicines}}",
+    "none": "Everything on the shelf has sold in the last {days} days, or arrived since.",
+    "idle": "Last sold {days} days ago",
+    "never": "Not sold in {days} days on the shelf",
+    "expires": "Expires {date}"
   }
 }

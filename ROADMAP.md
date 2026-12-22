@@ -152,6 +152,8 @@
 - [x] Edit a medicine: names, code, selling price, cost, reorder level; says before saving when the price is below the cost; the unit is fixed while there is stock; a refused save keeps what was typed (also when adding a medicine)
 - [x] Correct the count of a batch with a reason (counted, damaged, lost, returned to the supplier); refused when a sale changed the stock meanwhile
 - [x] Hide a medicine no longer sold (only at zero stock) and show it again from "Hidden drugs"
-- [ ] Price check: medicines sold below cost or with almost no margin after the last delivery, worst first, with a one-tap way to the new price
+- [x] Price check (Stock → Lists, orders and tools): medicines without a price, sold below the last delivery's cost, or earning under 10%, worst first; a suggested price from the pharmacy's own usual markup in one tap, saved on the spot
 - [ ] Shelf count: walk along the shelf and count medicine by medicine, scan or search, with the differences listed and valued before anything is saved
-- [ ] Slow stock: medicines with stock on the shelf and no sale for 60 days, with the money sitting in them
+- [x] Not selling: medicines on the shelf with no sale for 60, 90 or 180 days, most money first, with the total sitting in them; new deliveries are not counted
+- [x] Stock screen opens on the money and the search: the nine lists and tools moved into one drawer
+- [x] Long lists are read completely: the run-out forecast, buy list, holiday history, refills and item lists now read past the first 1000 rows (a busy pharmacy's forecast used only part of its sales)

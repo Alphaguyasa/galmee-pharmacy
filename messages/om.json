@@ -123,7 +123,10 @@
     "orders": "Ajajawwan",
     "suppliers": "Dhiyeessitoota",
     "shelfLabels": "Mallattoo gatii",
-    "hiddenLink": "Qorichoota dhokfaman"
+    "hiddenLink": "Qorichoota dhokfaman",
+    "tools": "Tarreewwan, ajajaa fi meeshaalee",
+    "priceCheck": "Sakatta'a gatii",
+    "slowStock": "Kan hin gurguramne"
   },
   "receive": {
     "title": "Meeshaa fudhachuu",
@@ -984,5 +987,35 @@
     "hiddenTitle": "Qorichoota dhokfaman",
     "hiddenEmpty": "Qorichi dhokfame hin jiru.",
     "hiddenExplain": "Tarree kuusaa keessa hin jiran, hin gurguraman. Irra deebi'ii agarsiisuuf tokko bani."
+  },
+  "priceCheck": {
+    "title": "Sakatta'a gatii",
+    "intro": "Gatiin gurgurtaa gatii bittaa dhumaa waliin yoo madaalamu.",
+    "none": "Gatiin hundi gatii bittaa isaa ni haguuga. Kan sirreeffamu hin jiru.",
+    "found": "{count, plural, one {gatii ilaalamuu qabu #} other {gatiiwwan ilaalamuu qaban #}}",
+    "usual": "Yeroo baay'ee gatii bittaa irratti gara {percent}% dabalta. Gatiiwwan dhiyaatan kanaan shallagaman.",
+    "noPrice": "Gatii gurgurtaa ammallee hin qabu",
+    "cost": "Gatii bittaa dhumaa {amount}",
+    "now": "Kan gurguramu {amount}",
+    "newPrice": "Gatii haaraa {name}",
+    "use": "{amount} godhi",
+    "save": "Gatii galmeessi",
+    "saved": "Galmaa'eera: {amount}",
+    "errorPrice": "Gatii zeeroo ol galchi, fakkeenyaaf 12.50.",
+    "errorChanged": "Gatiin bakka biraatti jijjiirameera. Fuula kana irra deebi'ii bani.",
+    "errorForbidden": "Gatii jijjiiruu kan danda'an abbaa qabeenyaa ykn hoggantoota qofa.",
+    "errorGeneric": "Galmeessuun hin danda'amne. Quunnamtii kee mirkaneessii irra deebi'ii yaali."
+  },
+  "slowStock": {
+    "title": "Kan hin gurguramne",
+    "intro": "Shelfii irra jiru, garuu yeroo dheeraaf hin gurguramne. Maamilaaf dhiyeessi, dhiyeessaaf deebisi, ykn yeroo itti aanu xiqqeessii biti.",
+    "rangeLabel": "Yeroo hin gurguramne",
+    "days": "Guyyaa {days}",
+    "total": "Qarshii isaan keessa jiru",
+    "count": "{count, plural, one {qoricha #} other {qorichoota #}}",
+    "none": "Kan shelfii irra jiru hundi guyyoota {days} darban keessatti gurgurameera ykn dhiyoo gale.",
+    "idle": "Guyyaa {days} dura dhuma gurgurame",
+    "never": "Guyyaa {days} shelfii irra ture, hin gurguramne",
+    "expires": "Kan darbu {date}"
   }
 }

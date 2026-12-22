@@ -20,6 +20,7 @@ import {
 } from "@/server/dal/purchasing";
 import { getSession } from "@/server/dal/session";
 import { adjustBatch, setItemActive, updateItem } from "@/server/dal/medicine";
+import { setPrice } from "@/server/dal/shelf";
 import { writeOffExpiredStock } from "@/server/dal/stock";
 import { adjustProblem } from "@/lib/medicine";
 import { previewItemImport, type ImportPreview } from "@/lib/item-import";
@@ -30,6 +31,7 @@ import {
   itemIdSchema,
   itemSchema,
   orderIdSchema,
+  priceChangeSchema,
   purchaseOrderSchema,
   receiveOrderSchema,
   supplierSchema,
@@ -166,6 +168,22 @@ export async function editItem(_prev: ItemFormState, formData: FormData): Promis
   revalidatePath("/stock");
   revalidatePath("/sell");
   redirect(`/stock/${id.data}`);
+}
+
+/** Sets one selling price from the price check. */
+export async function changePrice(
+  input: unknown,
+): Promise<{ ok: true } | { ok: false; code: "invalid" | "forbidden" | "changed" | "generic" }> {
+  const parsed = priceChangeSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "invalid" };
+  if (!(await canManageStock())) return { ok: false, code: "forbidden" };
+  const result = await setPrice(parsed.data);
+  // The price check itself is not refreshed, so the saved row stays in view with its new price.
+  if (result.ok) {
+    revalidatePath("/sell");
+    revalidatePath(`/stock/${parsed.data.itemId}`);
+  }
+  return result;
 }
 
 /** Hides a medicine that is no longer sold, or shows it again. */

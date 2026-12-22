@@ -1,7 +1,20 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
-import { ClipboardList, PackagePlus, PackageX, Pill, Search, Tag, Truck } from "lucide-react";
+import {
+  ChevronDown,
+  ClipboardList,
+  Coins,
+  EyeOff,
+  Hourglass,
+  PackagePlus,
+  PackageX,
+  Pill,
+  Search,
+  Tag,
+  Truck,
+  Users,
+} from "lucide-react";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ExpiryLabel } from "@/components/stock/expiry-label";
@@ -42,49 +55,57 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
   const forecasts = await getStockForecasts(rows);
   const canReceive = profile.role === "owner" || profile.role === "manager";
   const unitLabel = (unit: string) => (t.has(`units.${unit}`) ? t(`units.${unit}`) : unit);
+  const tools = [
+    { href: "/stock/buy-list", label: t("buyList"), icon: ClipboardList },
+    { href: "/stock/walkouts", label: t("walkouts"), icon: PackageX },
+    { href: "/stock/labels", label: t("shelfLabels"), icon: Tag },
+    ...(canReceive
+      ? [
+          { href: "/stock/orders", label: t("orders"), icon: Truck },
+          { href: "/stock/suppliers", label: t("suppliers"), icon: Users },
+          { href: "/stock/prices", label: t("priceCheck"), icon: Coins },
+          { href: "/stock/slow", label: t("slowStock"), icon: Hourglass },
+          { href: "/stock/dose-presets", label: tp("stockLink"), icon: Pill },
+          { href: "/stock/hidden", label: t("hiddenLink"), icon: EyeOff },
+        ]
+      : []),
+  ];
   const nothingAtAll = rows.length === 0 && !q && filter === "all";
 
   return (
     <div className="grid gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
-        <div className="flex flex-wrap gap-2">
-          <Link href="/stock/walkouts" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
-            <PackageX className="size-5" aria-hidden />
-            {t("walkouts")}
-          </Link>
-          <Link href="/stock/buy-list" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
-            <ClipboardList className="size-5" aria-hidden />
-            {t("buyList")}
-          </Link>
-          <Link href="/stock/labels" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
-            <Tag className="size-5" aria-hidden />
-            {t("shelfLabels")}
-          </Link>
-          {canReceive ? (
-            <>
-              <Link href="/stock/orders" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
-                <Truck className="size-5" aria-hidden />
-                {t("orders")}
-              </Link>
-              <Link href="/stock/suppliers" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
-                {t("suppliers")}
-              </Link>
-              <Link href="/stock/dose-presets" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
-                <Pill className="size-5" aria-hidden />
-                {tp("stockLink")}
-              </Link>
-              <Link href="/stock/new" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
-                {t("newItem")}
-              </Link>
-              <Link href="/stock/receive" className={cn(buttonVariants({ size: "lg" }))}>
-                <PackagePlus className="size-5" aria-hidden />
-                {t("receive")}
-              </Link>
-            </>
-          ) : null}
-        </div>
+        {canReceive ? (
+          <div className="flex flex-wrap gap-2">
+            <Link href="/stock/receive" className={cn(buttonVariants({ size: "lg" }))}>
+              <PackagePlus className="size-5" aria-hidden />
+              {t("receive")}
+            </Link>
+            <Link href="/stock/new" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
+              {t("newItem")}
+            </Link>
+          </div>
+        ) : null}
       </div>
+
+      {/* Closed on a phone, so the money and the search are on the first screen. */}
+      <details className="group rounded-md border bg-card">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-3 font-semibold focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+          {t("tools")}
+          <ChevronDown className="size-5 shrink-0 group-open:rotate-180" aria-hidden />
+        </summary>
+        <ul className="grid border-t sm:grid-cols-2 lg:grid-cols-3">
+          {tools.map(({ href, label, icon: Icon }) => (
+            <li key={href}>
+              <Link href={href} className="flex min-h-12 items-center gap-3 px-3 py-2 hover:bg-band focus-visible:bg-band focus-visible:outline-none">
+                <Icon className="size-5 shrink-0 text-primary" aria-hidden />
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </details>
 
       <section aria-label={t("moneyHeading")} className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <MoneySummaryCard
@@ -219,11 +240,6 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
       )}
       {rows.length === STOCK_PAGE_LIMIT ? (
         <p className="num text-sm text-muted-foreground">{t("capped", { count: STOCK_PAGE_LIMIT })}</p>
-      ) : null}
-      {canReceive ? (
-        <Link href="/stock/hidden" className="flex min-h-12 w-fit items-center text-sm font-semibold underline underline-offset-4">
-          {t("hiddenLink")}
-        </Link>
       ) : null}
     </div>
   );
