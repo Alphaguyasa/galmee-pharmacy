@@ -1,7 +1,7 @@
 import "fake-indexeddb/auto";
 import { afterEach, describe, expect, it } from "vitest";
 import { createOfflineQueue, type OfflineQueue } from "@/lib/galmee/offline-queue";
-import { createSyncEngine, type RpcResult } from "@/lib/galmee/offline-sync";
+import { createSyncEngine, QueueClosedError, type RpcResult } from "@/lib/galmee/offline-sync";
 import { saleRpcArgs, sendSaleOrQueue, type SaleInput } from "./offline-sale";
 
 let n = 0;
@@ -126,5 +126,12 @@ describe("sendSaleOrQueue", () => {
     const [dead] = await q.list("dead");
     expect(dead.error).toBe("item_not_found");
     expect(p.order).toEqual(["good"]);
+  });
+
+  it("says the pharmacy is read-only, whether the till knows it or the server does", async () => {
+    const closed = { callOrQueue: () => Promise.reject(new QueueClosedError()) };
+    expect(await sendSaleOrQueue(closed, sale("x"))).toEqual({ ok: false, code: "locked" });
+    const refused = { callOrQueue: () => Promise.resolve({ status: "rejected" as const, client_ref: "x", error: { message: "locked" } }) };
+    expect(await sendSaleOrQueue(refused, sale("x"))).toEqual({ ok: false, code: "locked" });
   });
 });

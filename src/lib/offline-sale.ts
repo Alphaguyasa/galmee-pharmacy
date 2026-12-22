@@ -1,4 +1,4 @@
-import type { SyncEngine } from "@/lib/galmee/offline-sync";
+import { QueueClosedError, type SyncEngine } from "@/lib/galmee/offline-sync";
 import { parseAmountOver, saleErrorCode, type SaleErrorCode } from "@/lib/sale-errors";
 
 export type SaleInput = {
@@ -43,7 +43,8 @@ export async function sendSaleOrQueue(engine: Pick<SyncEngine, "callOrQueue">, i
     const row = Array.isArray(res.data) ? (res.data[0] as { sale_id?: unknown; total?: unknown } | undefined) : undefined;
     if (!row || typeof row.sale_id !== "string") return { ok: false, code: "generic" };
     return { ok: true, saleId: row.sale_id, total: Number(row.total) };
-  } catch {
-    return { ok: false, code: "generic" };
+  } catch (e) {
+    // The till knows the pharmacy is read-only: nothing new may wait on the phone either.
+    return { ok: false, code: e instanceof QueueClosedError ? "locked" : "generic" };
   }
 }

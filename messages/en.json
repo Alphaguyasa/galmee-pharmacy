@@ -291,6 +291,8 @@
     "sellAnyway": "Sell on credit anyway",
     "erroroverrideNotPermitted": "Only the owner or a manager can go over a credit limit.",
     "errorbadReason": "Write a reason of 3 to 200 characters.",
+    "errorlocked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page.",
+    "errorpaused": "Recording is paused by Galmee for now. Please call us.",
     "errorgeneric": "The sale did not go through. Check your connection and try again.",
     "scan": "Scan barcode",
     "scanTitle": "Point the camera at the barcode",

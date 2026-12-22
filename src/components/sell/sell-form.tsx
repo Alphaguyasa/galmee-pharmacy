@@ -19,6 +19,7 @@ import { WalkoutButton } from "@/components/walkouts/walkout-button";
 import type { Locale } from "@/i18n/config";
 import { formatBirr, formatQty, itemName } from "@/lib/format";
 import type { SellableItemDTO } from "@/server/dal/sales";
+import { useBilling } from "@/lib/galmee/use-billing";
 import { getOffline } from "@/lib/offline";
 import { loadCatalogue, saveCatalogue, searchCatalogue, type SellCatalogue } from "@/lib/sell-catalogue";
 import { sendSaleOrQueue, type QueuedSaleResult, type SaleInput } from "@/lib/offline-sale";
@@ -65,6 +66,8 @@ export function SellForm({
   const [courses, setCourses] = useState<Record<string, Course>>({});
   // After an unanswered attempt the cart stays as sent: the sale may already be recorded.
   const [locked, setLocked] = useState(false);
+  // Unpaid after the grace days: looking up prices and stock still works, recording does not.
+  const readOnly = useBilling().locked;
   const [message, setMessage] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
   // The sale just recorded, so its receipt is one tap away.
   const [lastSaleId, setLastSaleId] = useState<string | null>(null);
@@ -584,7 +587,7 @@ export function SellForm({
               type="button"
               variant="outline"
               size="lg"
-              disabled={pending || reason.trim().length < 3}
+              disabled={pending || readOnly || reason.trim().length < 3}
               aria-busy={pending}
               onClick={() => submit(true)}
             >
@@ -614,12 +617,14 @@ export function SellForm({
             </Link>
           ) : null}
 
+          {readOnly ? <p id="sell-read-only" className="rounded-md bg-urgent/10 p-3 text-sm font-semibold text-urgent">{t("errorlocked")}</p> : null}
+
           {/* Labels may wrap to two lines (Afaan Oromo ones are long): the row must never push the page wider than the phone. */}
           <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-2">
             <Button type="button" variant="outline" size="lg" className="h-auto min-h-12 px-4 py-2 leading-tight whitespace-normal" disabled={pending || (cart.length === 0 && !locked)} onClick={() => { reset(); setMessage(null); }}>
               {t("clear")}
             </Button>
-            <Button type="button" size="lg" className="h-auto min-h-12 py-2 leading-tight whitespace-normal" disabled={pending || cart.length === 0} aria-busy={pending} onClick={() => submit()}>
+            <Button type="button" size="lg" className="h-auto min-h-12 py-2 leading-tight whitespace-normal" disabled={pending || readOnly || cart.length === 0} aria-busy={pending} aria-describedby={readOnly ? "sell-read-only" : undefined} onClick={() => submit()}>
               {t("confirm")}
             </Button>
           </div>

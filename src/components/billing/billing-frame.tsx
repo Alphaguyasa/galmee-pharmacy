@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createBillingStore, type FeatureMap } from "@/lib/galmee/billing";
 import { BillingProvider } from "@/lib/galmee/use-billing";
+import { getOffline, setWriteLock } from "@/lib/offline";
 import { createClient } from "@/lib/supabase/client";
 
 /** Nothing is on the Plus plan only yet. */
@@ -19,6 +20,21 @@ export function BillingFrame({ tenantId, children }: { tenantId: string; childre
     }
     return createBillingStore({ fetchStatus: async () => createClient().rpc("billing_status"), storage, storageKey: `galmee.billing.${tenantId}` });
   });
+  // The offline till follows the last known state: read-only means nothing new is queued, and what waits is held.
+  useEffect(() => {
+    setWriteLock(store.isLocked);
+    let was = store.isLocked();
+    const stop = store.subscribe(() => {
+      const now = store.isLocked();
+      // Paid: the sales that waited go now, not at the next minute.
+      if (was && !now) void getOffline().engine.replayNow();
+      was = now;
+    });
+    return () => {
+      stop();
+      setWriteLock(null);
+    };
+  }, [store]);
   return (
     <BillingProvider store={store} features={FEATURES}>
       {children}

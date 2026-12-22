@@ -291,6 +291,8 @@
     "sellAnyway": "Haa ta'u malee liqiin gurguri",
     "erroroverrideNotPermitted": "Daangaa liqii caaluu kan danda'an abbaa qabeenyaa ykn hoggantaa qofa.",
     "errorbadReason": "Sababa qubee 3 hanga 200 qabu barreessi.",
+    "errorlocked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a.",
+    "errorpaused": "Galmeessuun yeroof Galmeedhaan dhaabbateera. Maaloo nuuf bilbilaa.",
     "errorgeneric": "Gurgurtaan hin galmoofne. Quunnamtii kee mirkaneessii irra deebi'ii yaali.",
     "scan": "Baarkoodii dubbisi",
     "scanTitle": "Kaameraa gara baarkoodichaatti qajeelchi",
