@@ -60,7 +60,7 @@ export function NotebookReviewScreen({
               key={r.line}
               className={cn(
                 "grid gap-2 rounded-md border p-3",
-                !r.include && "opacity-60",
+                !r.include && "border-dashed bg-muted/50",
                 isBlocking(r) && "border-destructive",
                 needsLook(r) && !isBlocking(r) && "border-amber-500",
               )}
