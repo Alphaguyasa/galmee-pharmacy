@@ -123,7 +123,7 @@ export function DayCloseCard({
                     ? "border-2 border-primary font-semibold"
                     : c.state === "notClosed"
                       ? "bg-muted text-muted-foreground"
-                      : "text-muted-foreground/40")
+                      : "text-muted-foreground")
               }
             >
               {c.state === "closed" ? <Check className="size-4" aria-hidden /> : c.ethDay}

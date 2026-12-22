@@ -40,7 +40,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
 
   return (
     <div className="grid gap-5">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
         <Link href="/customers/new" className={cn(buttonVariants({ size: "lg" }))}>
           <UserPlus className="size-5" aria-hidden />
