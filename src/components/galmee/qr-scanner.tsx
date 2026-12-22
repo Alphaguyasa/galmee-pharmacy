@@ -178,7 +178,7 @@ export function QrScanner({
         </p>
       ) : null}
       {open ? (
-        <div role="dialog" aria-modal="true" aria-labelledby="qr-scan-title" className="fixed inset-0 z-50 flex flex-col bg-black text-white">
+        <div role="dialog" aria-modal="true" aria-labelledby="qr-scan-title" className="fixed inset-0 z-50 m-0 flex flex-col bg-black text-white">
           <div className="flex items-center justify-between gap-3 p-3">
             <h2 id="qr-scan-title" className="min-w-0 font-semibold">
               {t.title}
