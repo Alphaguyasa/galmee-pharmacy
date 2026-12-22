@@ -35,8 +35,10 @@ export function suggestPrice(cost: number, markup: number | null): number | null
 }
 
 /** Medicines with no price, sold below cost, or with almost nothing left, in that order; the worst share first. */
-export function findPriceProblems<T extends PricedItem>(items: readonly T[]): { problems: PriceProblem<T>[]; markup: number | null } {
-  const markup = usualMarkup(items);
+export function findPriceProblems<T extends PricedItem>(
+  items: readonly T[],
+  markup: number | null = usualMarkup(items),
+): { problems: PriceProblem<T>[]; markup: number | null } {
   const rank = { none: 0, loss: 1, thin: 2 } as const;
   const problems: PriceProblem<T>[] = [];
   for (const i of items) {
@@ -48,4 +50,18 @@ export function findPriceProblems<T extends PricedItem>(items: readonly T[]): { 
   const share = (p: PriceProblem) => (p.cost > 0 ? p.earned / p.cost : 0);
   problems.sort((a, b) => rank[a.state] - rank[b.state] || share(a) - share(b));
   return { problems, markup };
+}
+
+/**
+ * After a delivery: medicines whose selling price no longer covers what was just paid (or barely does).
+ * `markup` is the pharmacy's usual one, worked out over all its medicines, not just this delivery.
+ * A medicine on two lines is judged by the dearer one, since that is the one the price must cover.
+ */
+export function pricesAfterDelivery<T extends PricedItem>(lines: readonly T[], markup: number | null): PriceProblem<T>[] {
+  const dearest = new Map<string, T>();
+  for (const l of lines) {
+    const seen = dearest.get(l.id);
+    if (!seen || l.cost > seen.cost) dearest.set(l.id, l);
+  }
+  return findPriceProblems([...dearest.values()], markup).problems;
 }

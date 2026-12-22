@@ -159,4 +159,4 @@
 - [x] Long lists are read completely: the run-out forecast, buy list, holiday history, refills and item lists now read past the first 1000 rows (a busy pharmacy's forecast used only part of its sales)
 - [x] What the sales earned (Reports → week or month, owners and managers): sales minus what those exact batches cost, sales without a known cost kept apart, stock lost by reason (expired, damaged, lost, count), medicines sold at a loss and the ten that earned the most
 - [ ] Profit on the monthly Excel download, so the owner's accountant gets the same figures
-- [ ] After receiving a delivery that costs more than before, show the medicines whose price no longer covers it, right there
+- [x] After receiving a delivery (or an order), the medicines whose price no longer covers what was just paid are shown right there, each with the suggested price and a field to change it

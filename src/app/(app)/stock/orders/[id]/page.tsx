@@ -6,13 +6,16 @@ import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { CancelOrderButton } from "@/components/orders/cancel-order-button";
 import { OrderStatusBadge } from "@/components/orders/order-status";
 import { OrderMessage } from "@/components/orders/order-message";
+import { PriceAlerts } from "@/components/stock/price-alerts";
+import { pricesAfterDelivery } from "@/lib/price-check";
 import { ReceiveOrderForm } from "@/components/orders/receive-order-form";
 import { remainingQty } from "@/lib/purchase-orders";
 import type { MessageLang } from "@/lib/supplier-order-message";
 import type { Locale } from "@/i18n/config";
-import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { daysBetween, formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr, formatQty, itemName } from "@/lib/format";
 import { getPurchaseOrder } from "@/server/dal/purchasing";
+import { getPriceCheck } from "@/server/dal/shelf";
 import { getSession } from "@/server/dal/session";
 
 export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {
@@ -50,6 +53,14 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
     ]),
   ) as Record<MessageLang, { date: string; expected: string | null; lines: { name: string; qty: number; unit: string }[] }>;
   const unitLabel = (unit: string) => (tStock.has(`units.${unit}`) ? tStock(`units.${unit}`) : unit);
+  // For two weeks after the goods came in; later the price has had its own history.
+  const fresh = !order.receivedAt || daysBetween(new Date(), order.receivedAt) <= 14;
+  const arrived = fresh
+    ? order.lines.filter((l) => l.receivedQty > 0).map((l) => ({ id: l.itemId, names: l.names, price: l.price, cost: l.unitCost }))
+    : [];
+  // The usual markup needs every price in the pharmacy, so it is only read when there is something to suggest.
+  const priceAlerts =
+    pricesAfterDelivery(arrived, null).length > 0 ? pricesAfterDelivery(arrived, (await getPriceCheck()).markup) : [];
   const canReceive = order.status === "ordered" || order.status === "partial";
 
   return (
@@ -119,6 +130,8 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
           ))}
         </ListSheet>
       </section>
+
+      <PriceAlerts rows={priceAlerts} />
 
       {canReceive && stillToCome.length > 0 ? (
         <OrderMessage

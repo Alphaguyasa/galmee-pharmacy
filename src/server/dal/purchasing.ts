@@ -20,6 +20,7 @@ export type ReceivableItemDTO = {
   sku: string | null;
   unit: string;
   cost: number;
+  price: number;
   tracksExpiry: boolean;
 };
 export type DeliveryLine = {
@@ -61,7 +62,7 @@ export async function listReceivableItems(): Promise<ReceivableItemDTO[]> {
     (from, to) =>
       supabase
         .from("items")
-        .select("id, name_en, name_am, name_om, sku, unit, cost, tracks_expiry")
+        .select("id, name_en, name_am, name_om, sku, unit, cost, price, tracks_expiry")
         .eq("active", true)
         .order("name_en")
         .order("id")
@@ -74,6 +75,7 @@ export async function listReceivableItems(): Promise<ReceivableItemDTO[]> {
     sku: row.sku,
     unit: row.unit,
     cost: row.cost,
+    price: Number(row.price ?? 0),
     tracksExpiry: row.tracks_expiry,
   }));
 }
@@ -231,6 +233,8 @@ export type OrderLineDTO = {
   qty: number;
   receivedQty: number;
   unitCost: number;
+  /** Selling price today. */
+  price: number;
   batchNo: string | null;
   expiryDate: string | null;
 };
@@ -376,7 +380,7 @@ export async function getPurchaseOrder(id: string): Promise<OrderDetailDTO | nul
 
   const itemIds = [...new Set(lines.map((l) => l.item_id))];
   const { data: items, error: itemsError } = itemIds.length
-    ? await supabase.from("items").select("id, name_en, name_am, name_om, unit, tracks_expiry").in("id", itemIds)
+    ? await supabase.from("items").select("id, name_en, name_am, name_om, unit, price, tracks_expiry").in("id", itemIds)
     : { data: [], error: null };
   if (itemsError) throw new Error("items_failed");
   const itemById = new Map(items.map((i) => [i.id, i]));
@@ -396,6 +400,7 @@ export async function getPurchaseOrder(id: string): Promise<OrderDetailDTO | nul
       qty: Number(l.qty),
       receivedQty: Number(l.received_qty),
       unitCost: Number(l.unit_cost),
+      price: Number(item?.price ?? 0),
       batchNo: l.batch_no,
       expiryDate: l.expiry_date,
     };

@@ -1006,7 +1006,9 @@
     "errorPrice": "Type a price above zero, for example 12.50.",
     "errorChanged": "The price was changed somewhere else. Open this page again.",
     "errorForbidden": "Only the owner or a manager can change prices.",
-    "errorGeneric": "Could not save. Check your connection and try again."
+    "errorGeneric": "Could not save. Check your connection and try again.",
+    "alertTitle": "Check these prices",
+    "alertHint": "This delivery cost more than the selling price allows for."
   },
   "slowStock": {
     "title": "Not selling",

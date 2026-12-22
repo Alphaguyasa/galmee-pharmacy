@@ -15,6 +15,8 @@ import { formatBirr, formatQty, itemName } from "@/lib/format";
 import { pickOnEnter } from "@/lib/sell-enter";
 import { BarcodeScanner } from "@/components/sell/barcode-scanner";
 import { cn } from "@/lib/utils";
+import { PriceAlerts, type PriceAlertRow } from "@/components/stock/price-alerts";
+import { pricesAfterDelivery, usualMarkup } from "@/lib/price-check";
 import type { ReceivableItemDTO, SupplierDTO } from "@/server/dal/purchasing";
 
 type Line = {
@@ -80,6 +82,7 @@ export function ReceiveForm({
   const [clientRef, setClientRef] = useState(() => crypto.randomUUID());
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const [priceAlerts, setPriceAlerts] = useState<PriceAlertRow[]>([]);
   const [pending, startTransition] = useTransition();
 
   const unitLabel = (unit: string) => (tStock.has(`units.${unit}`) ? tStock(`units.${unit}`) : unit);
@@ -196,6 +199,9 @@ export function ReceiveForm({
         })),
       });
       if (result.ok) {
+        setPriceAlerts(
+          pricesAfterDelivery(lines.map((l) => ({ id: l.item.id, names: l.item.names, price: l.item.price, cost: l.unitCost })), usualMarkup(items)),
+        );
         setLines([]);
         setClientRef(crypto.randomUUID());
         setDone(true);
@@ -214,16 +220,19 @@ export function ReceiveForm({
 
   if (done) {
     return (
-      <div className="grid justify-items-start gap-3 rounded-md border p-5" role="status">
-        <p className="font-semibold">{t("success")}</p>
-        <div className="flex flex-wrap gap-2">
-          <Link href="/stock" className={cn(buttonVariants({ size: "lg" }))}>
-            {t("viewStock")}
-          </Link>
-          <Button size="lg" variant="outline" onClick={() => setDone(false)}>
-            {t("another")}
-          </Button>
+      <div className="grid gap-5">
+        <div className="grid justify-items-start gap-3 rounded-md border p-5" role="status">
+          <p className="font-semibold">{t("success")}</p>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/stock" className={cn(buttonVariants({ size: "lg" }))}>
+              {t("viewStock")}
+            </Link>
+            <Button size="lg" variant="outline" onClick={() => setDone(false)}>
+              {t("another")}
+            </Button>
+          </div>
         </div>
+        <PriceAlerts rows={priceAlerts} />
       </div>
     );
   }

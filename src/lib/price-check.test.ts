@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findPriceProblems, suggestPrice, usualMarkup } from "./price-check";
+import { findPriceProblems, pricesAfterDelivery, suggestPrice, usualMarkup } from "./price-check";
 
 const item = (id: string, price: number, cost: number) => ({ id, price, cost });
 const healthy = [item("a", 12, 10), item("b", 12.5, 10), item("c", 26, 20), item("d", 25, 20), item("e", 150, 100)];
@@ -35,5 +35,12 @@ describe("findPriceProblems", () => {
   });
   it("an unknown cost is not a problem by itself", () => {
     expect(findPriceProblems([item("a", 10, 0)]).problems).toEqual([]);
+  });
+});
+
+describe("pricesAfterDelivery", () => {
+  it("judges each medicine once, by the dearest line, and is silent when prices still fit", () => {
+    expect(pricesAfterDelivery([item("a", 12, 8), item("a", 12, 13), item("b", 20, 10)], 0.25).map((p) => [p.id, p.state, p.cost, p.suggested])).toEqual([["a", "loss", 13, 16.5]]);
+    expect(pricesAfterDelivery([item("b", 20, 10)], null)).toEqual([]);
   });
 });

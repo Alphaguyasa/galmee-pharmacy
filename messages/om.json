@@ -1006,7 +1006,9 @@
     "errorPrice": "Gatii zeeroo ol galchi, fakkeenyaaf 12.50.",
     "errorChanged": "Gatiin bakka biraatti jijjiirameera. Fuula kana irra deebi'ii bani.",
     "errorForbidden": "Gatii jijjiiruu kan danda'an abbaa qabeenyaa ykn hoggantoota qofa.",
-    "errorGeneric": "Galmeessuun hin danda'amne. Quunnamtii kee mirkaneessii irra deebi'ii yaali."
+    "errorGeneric": "Galmeessuun hin danda'amne. Quunnamtii kee mirkaneessii irra deebi'ii yaali.",
+    "alertTitle": "Gatiiwwan kana ilaali",
+    "alertHint": "Gatiin meeshaan kun ittiin gale gatii gurgurtaa waliin wal hin madaalu."
   },
   "slowStock": {
     "title": "Kan hin gurguramne",

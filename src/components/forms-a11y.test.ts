@@ -40,8 +40,8 @@ const cases: [string, () => ReactElement][] = [
       createElement(ReceiveOrderForm, {
         orderId: "o1",
         lines: [
-          { id: "l1", itemId: "i1", names: { en: "Amoxicillin 500 mg", am: null, om: null }, unit: "box", tracksExpiry: true, qty: 10, receivedQty: 4, unitCost: 25000, batchNo: null, expiryDate: null },
-          { id: "l2", itemId: "i2", names: { en: "ORS", am: null, om: null }, unit: "sachet", tracksExpiry: false, qty: 50, receivedQty: 0, unitCost: 500, batchNo: null, expiryDate: null },
+          { id: "l1", itemId: "i1", names: { en: "Amoxicillin 500 mg", am: null, om: null }, unit: "box", tracksExpiry: true, qty: 10, receivedQty: 4, unitCost: 25000, price: 20, batchNo: null, expiryDate: null },
+          { id: "l2", itemId: "i2", names: { en: "ORS", am: null, om: null }, unit: "sachet", tracksExpiry: false, qty: 50, receivedQty: 0, unitCost: 500, price: 20, batchNo: null, expiryDate: null },
         ],
       }),
   ],
