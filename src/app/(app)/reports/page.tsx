@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
-import { CalendarDays, ChevronLeft, ChevronRight, Download, HandCoins, ReceiptText } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, Download, HandCoins, Printer, ReceiptText } from "lucide-react";
 import { CashCount } from "@/components/reports/cash-count";
 import { ReportTabs } from "@/components/reports/report-tabs";
 import { checkRecentAuth, confirmPassword } from "@/actions/reauth";
@@ -261,6 +261,12 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
       ) : null}
 
       {isToday || closing.cashIn > 0 || moved.count > 0 ? <CashCount key={day} expected={Math.max(0, drawer)} /> : null}
+      {nothing && moved.count === 0 ? null : (
+        <Link href={isToday ? "/reports/closing" : `/reports/closing?day=${day}`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-self-start whitespace-normal")}>
+          <Printer className="size-5" aria-hidden />
+          {t("slipTitle")}
+        </Link>
+      )}
 
       {session.profile.role === "owner" ? (
         <section aria-labelledby="export-all" className="grid gap-2 border-t border-border pt-5 md:max-w-md">

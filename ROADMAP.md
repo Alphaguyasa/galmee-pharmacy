@@ -170,6 +170,7 @@
 ## M-receipt: somebody comes back with a paper, or without one
 
 - [x] Find a sale (from the till and the daily closing): the receipt number however it is typed (PS-000123, 123) opens the sale to reprint it or take it back; without the paper, a medicine or a customer's name lists the sales of the last 90 days, newest first
+- [x] Print the closing on the receipt roll (from the daily closing, any day): money by method, credit given, money given back, what should be in the drawer, what was counted and the difference, each seller, and two lines to sign
 
 ## M-customers: the credit book stays right
 

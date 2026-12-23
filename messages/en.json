@@ -469,7 +469,15 @@
     "returnsDebtOnly": "Off debts only",
     "returnsOffDebt": "{amount} off debts",
     "returnedInPeriod": "Brought back",
-    "dayReturned": "Brought back {amount}"
+    "dayReturned": "Brought back {amount}",
+    "slipTitle": "Print the closing",
+    "slipHint": "Count the drawer first: the amount and the difference are printed too. Left empty, there is room to write them.",
+    "slipPrint": "Print on the receipt roll",
+    "slipReturned": "Given back for returns",
+    "slipCounted": "Counted",
+    "slipDifference": "Difference",
+    "slipClosedBy": "Closed by, signature",
+    "slipCheckedBy": "Checked by, signature"
   },
   "walkouts": {
     "title": "Asked for, not in stock",

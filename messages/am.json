@@ -469,7 +469,15 @@
     "returnsDebtOnly": "ከዕዳ ብቻ የተቀነሰ",
     "returnsOffDebt": "{amount} ከዕዳ ተቀንሷል",
     "returnedInPeriod": "የተመለሰ",
-    "dayReturned": "የተመለሰ {amount}"
+    "dayReturned": "የተመለሰ {amount}",
+    "slipTitle": "መዝጊያውን አትም",
+    "slipHint": "መጀመሪያ መሳቢያውን ይቁጠሩ፤ መጠኑና ልዩነቱም ይታተማል። ባዶ ከተተወ በእጅ የሚጻፍበት ቦታ አለ።",
+    "slipPrint": "በደረሰኝ ወረቀት አትም",
+    "slipReturned": "ለተመለሱ የተመለሰ ገንዘብ",
+    "slipCounted": "የተቆጠረ",
+    "slipDifference": "ልዩነት",
+    "slipClosedBy": "የዘጋው፣ ፊርማ",
+    "slipCheckedBy": "ያረጋገጠው፣ ፊርማ"
   },
   "walkouts": {
     "title": "የተጠየቁ ግን የሌሉ",

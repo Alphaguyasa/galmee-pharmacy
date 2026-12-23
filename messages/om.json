@@ -469,7 +469,15 @@
     "returnsDebtOnly": "Liqii irraa qofa",
     "returnsOffDebt": "{amount} liqii irraa",
     "returnedInPeriod": "Kan deebi'e",
-    "dayReturned": "Kan deebi'e {amount}"
+    "dayReturned": "Kan deebi'e {amount}",
+    "slipTitle": "Cufiinsa maxxansi",
+    "slipHint": "Dura sanduuqa lakkaa'aa: hammi fi garaagarummaan ni maxxanfama. Duwwaa yoo dhiifame bakki harkaan itti barreessan jira.",
+    "slipPrint": "Waraqaa nagahee irratti maxxansi",
+    "slipReturned": "Kan deebi'eef kan kenname",
+    "slipCounted": "Kan lakkaa'ame",
+    "slipDifference": "Garaagarummaa",
+    "slipClosedBy": "Kan cufe, mallattoo",
+    "slipCheckedBy": "Kan mirkaneesse, mallattoo"
   },
   "walkouts": {
     "title": "Gaafatame, hin jiru",
