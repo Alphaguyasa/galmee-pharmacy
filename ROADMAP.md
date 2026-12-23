@@ -201,3 +201,11 @@
 - [ ] Payment steps and the "I have paid" form on that page (shown once the number to pay to is set)
 - [x] An unpaid pharmacy becomes read-only after the grace days, on the server and in the offline till: the till says why, sales already waiting on the phone are held (not refused) and go by themselves once it is paid
 - [x] After receiving a delivery (or an order), the medicines whose price no longer covers what was just paid are shown right there, each with the suggested price and a field to change it
+
+## M-reach: customers hear from the pharmacy
+
+- [x] Reminders to everyone who owes, from the pharmacy's own phone: longest first, the amount and since when in the reader's language, one tap opens the SMS app with the words filled in, and the list remembers who was written to this week
+- [x] Regular customers who said yes to reminders and have no Telegram get one too; it never names a medicine
+- [x] The sale as a text message or shared: number, total, what is on credit and what is owed in all, without what was bought
+- [x] Shelf labels by scanning along the shelf, with the camera or a scanner; "/" jumps to the search on the sell screen
+- [x] Amounts with a comma are read the way they were meant (1,250 and 12,5) in every form

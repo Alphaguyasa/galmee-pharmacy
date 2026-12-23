@@ -63,6 +63,13 @@ export function matchLabelItems<T extends LabelItem>(items: T[], query: string):
   return items.filter((i) => [i.names.en, i.names.am, i.names.om, i.sku].some((v) => v != null && normalise(v).includes(q)));
 }
 
+/** The one medicine with exactly this code; null when there is none or two share it. */
+export function itemByCode<T extends LabelItem>(items: readonly T[], code: string): T | null {
+  const q = normalise(code);
+  const hits = q === "" ? [] : items.filter((i) => i.sku != null && normalise(i.sku) === q);
+  return hits.length === 1 ? hits[0] : null;
+}
+
 /** The labels to print, in name order for the label language, one per picked item. */
 export function shelfLabels(items: LabelItem[], picked: ReadonlySet<string>, lang: Locale): ShelfLabel[] {
   return items

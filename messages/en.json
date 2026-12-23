@@ -883,7 +883,8 @@
     "preview": "Labels to print",
     "previewEmpty": "Pick medicines above to see their labels here.",
     "print": "Print labels",
-    "error": "Could not load the medicines. Check your connection and try again."
+    "error": "Could not load the medicines. Check your connection and try again.",
+    "scanned": "{name} is on the sheet."
   },
   "doseLabel": {
     "sectionTitle": "Dose labels",

@@ -497,6 +497,20 @@ export function SellForm({
             : { key: `q:${typed}`, label: typed, itemId: undefined, displayName: typed }
           : null;
 
+  // "/" goes to the search from anywhere on a computer, like the till's own scanner field; not while something is typed.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target instanceof HTMLElement && e.target.closest("input, textarea, select, [contenteditable=true], dialog")) return;
+      const field = document.getElementById("sell-search");
+      if (!field) return;
+      e.preventDefault();
+      field.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const unitLabel = (unit: string) => (tStock.has(`units.${unit}`) ? tStock(`units.${unit}`) : unit);
 
   return (
@@ -508,6 +522,7 @@ export function SellForm({
             <Search className="absolute top-1/2 left-3 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden />
             <Input
               id="sell-search"
+              aria-keyshortcuts="/"
               className="pl-10"
               placeholder={t("searchPlaceholder")}
               autoComplete="off"

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchLabelItems, perUnitText, shelfLabels, splitPriced, type LabelItem } from "./shelf-labels";
+import { itemByCode, matchLabelItems, perUnitText, shelfLabels, splitPriced, type LabelItem } from "./shelf-labels";
 
 const items: LabelItem[] = [
   { itemId: "p", names: { en: "Paracetamol 500mg", am: "ፓራሲታሞል 500", om: null }, sku: "PCM500", unit: "strip", price: 25 },
@@ -24,6 +24,13 @@ describe("matchLabelItems", () => {
   });
   it("returns everything for empty text", () => {
     expect(matchLabelItems(items, "  ")).toHaveLength(3);
+  });
+});
+
+describe("itemByCode", () => {
+  it("finds a scanned code, not a part of one, and nothing for an empty or shared code", () => {
+    expect(itemByCode(items, " pcm500 ")?.itemId).toBe("p");
+    expect([itemByCode(items, "PCM5"), itemByCode(items, " "), itemByCode([...items, { ...items[1], sku: "PCM500" }], "PCM500")]).toEqual([null, null, null]);
   });
 });
 

@@ -57,17 +57,17 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
 
       <div className="flex flex-wrap gap-2">
         {totals.customersOwing > 0 ? (
-          <Link href="/customers/messages" prefetch={false} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 w-full whitespace-normal sm:w-fit")}>
+          <Link href="/customers/messages" prefetch={false} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 flex-1 basis-40 whitespace-normal sm:flex-none sm:basis-auto")}>
             <MessageSquareText className="size-5" aria-hidden />
             {t("messagesLink")}
           </Link>
         ) : null}
-        <Link href="/customers/refills" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full sm:w-fit")}>
+        <Link href="/customers/refills" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 flex-1 basis-40 whitespace-normal sm:flex-none sm:basis-auto")}>
           <Repeat className="size-5" aria-hidden />
           {t("refillsLink")}
         </Link>
         {canImport(session.profile.role) ? (
-          <Link href="/customers/notebook" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full sm:w-fit")}>
+          <Link href="/customers/notebook" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 flex-1 basis-40 whitespace-normal sm:flex-none sm:basis-auto")}>
             <Camera className="size-5" aria-hidden />
             {t("notebookLink")}
           </Link>

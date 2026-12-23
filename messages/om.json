@@ -883,7 +883,8 @@
     "preview": "Mallattoo maxxanfaman",
     "previewEmpty": "Mallattoo isaanii asitti arguuf olitti qorichoota filadhu.",
     "print": "Mallattoo maxxansi",
-    "error": "Qorichoota fe'uun hin danda'amne. Walqunnamtii mirkaneessiitii irra deebi'ii yaali."
+    "error": "Qorichoota fe'uun hin danda'amne. Walqunnamtii mirkaneessiitii irra deebi'ii yaali.",
+    "scanned": "{name} waraqaa irra ka’ameera."
   },
   "doseLabel": {
     "sectionTitle": "Mallattoo itti fayyadama qorichaa",

@@ -3,13 +3,14 @@
 import { useId, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Printer, Search } from "lucide-react";
+import { BarcodeScanner } from "@/components/sell/barcode-scanner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { printReceipt } from "@/components/galmee/print-receipt-button";
 import { locales, type Locale } from "@/i18n/config";
 import { itemName } from "@/lib/format";
-import { LABEL_PAPERS, matchLabelItems, shelfLabels, type LabelItem, type LabelPaper } from "@/lib/shelf-labels";
+import { itemByCode, LABEL_PAPERS, matchLabelItems, shelfLabels, type LabelItem, type LabelPaper } from "@/lib/shelf-labels";
 import { cn } from "@/lib/utils";
 
 const LANG_NAMES: Record<Locale, string> = { am: "አማርኛ", om: "Afaan Oromoo", en: "English" };
@@ -21,11 +22,20 @@ export function ShelfLabelsScreen({ items, unpriced, initialLang }: { items: Lab
   const sheetRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const [picked, setPicked] = useState<ReadonlySet<string>>(() => new Set());
+  const [note, setNote] = useState<string | null>(null);
   const [paper, setPaper] = useState<LabelPaper>("58");
   const [lang, setLang] = useState<Locale>(initialLang);
 
   const shown = useMemo(() => matchLabelItems(items, query), [items, query]);
   const labels = useMemo(() => shelfLabels(items, picked, lang), [items, picked, lang]);
+
+  /** A scanned box goes straight onto the sheet, so a shelf is labelled by walking along it; an unknown code is searched. */
+  function scanned(raw: string) {
+    const hit = itemByCode(items, raw);
+    if (hit) setPicked((prev) => new Set([...prev, hit.itemId]));
+    setNote(hit ? t("scanned", { name: itemName(hit.names, lang) }) : null);
+    setQuery(hit ? "" : raw.trim().slice(0, 80));
+  }
 
   function toggle(itemId: string) {
     setPicked((prev) => {
@@ -93,9 +103,15 @@ export function ShelfLabelsScreen({ items, unpriced, initialLang }: { items: Lab
               autoComplete="off"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                // A scanner that types like a keyboard ends the code with Enter.
+                if (e.key === "Enter" && !e.nativeEvent.isComposing) scanned(e.currentTarget.value);
+              }}
             />
           </div>
         </div>
+        <BarcodeScanner onCode={scanned} />
+        <p role="status" className="text-sm font-semibold text-primary empty:hidden">{note}</p>
 
         <div className="flex flex-wrap items-center gap-2">
           <Button
