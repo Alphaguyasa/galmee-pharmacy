@@ -1,5 +1,6 @@
 "use server";
 
+import { typedNumber } from "@/lib/galmee/typed-number";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -14,11 +15,11 @@ export type CustomerFormState = {
 };
 
 function readCustomer(formData: FormData) {
-  const limitText = String(formData.get("creditLimit") ?? "").trim().replace(",", ".");
+  const limitText = String(formData.get("creditLimit") ?? "").trim();
   const parsed = customerSchema.safeParse({
     name: formData.get("name") ?? "",
     phone: formData.get("phone") ?? "",
-    creditLimit: limitText === "" ? undefined : Number(limitText),
+    creditLimit: limitText === "" ? undefined : (typedNumber(limitText) ?? Number.NaN),
     notes: formData.get("notes") ?? "",
   });
   if (parsed.success) return { ok: true, data: parsed.data } as const;

@@ -6,6 +6,7 @@
  * Self-contained on purpose: other Galmee apps copy src/lib/galmee unchanged. The form and the list are
  * `src/components/galmee/cash-moves-card.tsx`.
  */
+import { typedNumber } from "./typed-number";
 export const MOVE_KINDS = ["expense", "owner", "bank", "float"] as const;
 export type MoveKind = (typeof MOVE_KINDS)[number];
 export const EXPENSE_CATEGORIES = ["supplies", "transport", "food", "utilities", "wages", "rent", "repairs", "tax", "other"] as const;
@@ -116,8 +117,7 @@ export function readMove(raw: Record<string, unknown>): { ok: true; move: MoveIn
   const kind = text("kind");
   const category = text("category");
   const method = text("method") || "cash";
-  const typed = text("amount").replace(/,/g, "");
-  const amount = /^\d+(\.\d{1,2})?$/.test(typed) ? Number(typed) : NaN;
+  const amount = typedNumber(text("amount")) ?? NaN;
   const note = text("note").replace(/\s+/g, " ");
   if (!has(MOVE_KINDS, kind) || !has(MOVE_METHODS, method) || !UUID.test(text("clientRef"))) return { ok: false, problem: "generic" };
   if (!(amount > 0 && amount <= 100_000_000)) return { ok: false, problem: "amount" };

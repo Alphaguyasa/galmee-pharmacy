@@ -1,5 +1,6 @@
 "use server";
 
+import { plainNumber } from "@/lib/galmee/typed-number";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import {
@@ -123,8 +124,8 @@ export type ItemFormState = { error?: "errorName" | "errorNumbers" | "errorForbi
 
 /** Blank money fields must fail validation: Number("") would silently become 0. */
 function numberField(formData: FormData, name: string): string | number {
-  const value = String(formData.get(name) ?? "").trim().replace(",", ".");
-  return value === "" ? Number.NaN : value;
+  const value = String(formData.get(name) ?? "").trim();
+  return value === "" ? Number.NaN : plainNumber(value);
 }
 
 function parseItemForm(formData: FormData) {

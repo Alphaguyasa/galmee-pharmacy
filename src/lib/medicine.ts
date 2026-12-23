@@ -1,3 +1,5 @@
+import { typedNumber } from "@/lib/galmee/typed-number";
+
 /**
  * Pure rules for the medicine page: what one unit earns, what a stock movement was,
  * which price changes the change log holds, and which corrections of a batch are allowed.
@@ -32,9 +34,8 @@ export function adjustProblem(input: { from: number; to: number; reason: AdjustR
 
 /** Typed quantity ("12", "7,5") as a number with at most 3 decimals, or null. */
 export function parseQty(text: string): number | null {
-  const v = text.trim().replace(",", ".");
-  if (!/^\d{1,7}(\.\d{1,3})?$/.test(v)) return null;
-  return Number(v);
+  const n = typedNumber(text, 3);
+  return n !== null && n < 10_000_000 ? n : null;
 }
 
 export type MovementKind = "received" | "sold" | "broughtBack" | "expired" | AdjustReason | "other";

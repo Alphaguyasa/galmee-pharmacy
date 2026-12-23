@@ -458,7 +458,7 @@ export function ReceiveForm({
                       aria-label={t("qtyFor", { name: itemName(line.item.names, locale) })}
                       defaultValue={line.qty}
                       onChange={(e) => {
-                        const qty = Number(e.target.value.replace(",", "."));
+                        const qty = typedNumber(e.target.value, 3) ?? NaN;
                         setLines((list) => list.map((l) => (l.key === line.key ? { ...l, qty } : l)));
                       }}
                     />

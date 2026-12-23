@@ -33,6 +33,7 @@ describe("parseQty", () => {
   it("reads whole and half quantities with a dot or a comma", () => {
     expect(parseQty(" 12 ")).toBe(12);
     expect(parseQty("7,5")).toBe(7.5);
+    expect(parseQty("1,250")).toBe(1250);
     expect(parseQty("0")).toBe(0);
   });
   it("refuses blanks, signs, words and too many decimals", () => {

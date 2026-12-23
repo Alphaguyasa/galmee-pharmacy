@@ -1,5 +1,6 @@
 "use client";
 
+import { typedNumber } from "@/lib/galmee/typed-number";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { BirrInput } from "@/components/galmee/birr-input";
@@ -17,7 +18,7 @@ export function CashCount({ expected }: { expected: number }) {
   const locale = useLocale() as Locale;
   const [counted, setCounted] = useState("");
 
-  const value = Number(counted.replace(/,/g, ""));
+  const value = typedNumber(counted) ?? NaN;
   const valid = counted.trim() !== "" && Number.isFinite(value) && value >= 0;
   // Compare in cents so 0.1 + 0.2 style float noise never shows as "short by 0.00".
   const diff = valid ? Math.round(value * 100) - Math.round(expected * 100) : 0;
