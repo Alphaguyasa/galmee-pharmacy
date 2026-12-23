@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { readByIds, readPages } from "@/lib/read-pages";
 import { returnTotals, type DayReturnRow, type ReturnTotals } from "@/lib/sale-return";
 import { getReturnsByDay } from "./returns";
 import { getSession } from "./session";
@@ -182,7 +183,8 @@ export async function getTodaySummary(): Promise<TodaySummaryDTO> {
   };
 }
 
-export const DAY_SALES_LIMIT = 200;
+/** More sales than one till can ring up in a day; only a guard against reading for ever. */
+const DAY_SALES_CAP = 5000;
 
 export type DaySaleDTO = {
   saleId: string;
@@ -198,22 +200,25 @@ export async function getSalesForDay(day: string): Promise<DaySaleDTO[]> {
   const supabase = await createClient();
   const start = new Date(`${day}T00:00:00+03:00`);
   const end = new Date(start.getTime() + 24 * 3600 * 1000);
-  const { data, error } = await supabase
-    .from("sales")
-    .select("id, total, paid, method, customer_id, created_at")
-    .gte("created_at", start.toISOString())
-    .lt("created_at", end.toISOString())
-    .order("created_at", { ascending: false })
-    .limit(DAY_SALES_LIMIT);
-  if (error) throw new Error("day_sales_failed");
-  if (data.length === 0) return [];
-  const receipts = await supabase
-    .from("ph_sale_receipts")
-    .select("sale_id, receipt_no")
-    .in("sale_id", data.map((s) => s.id));
+  const { rows } = await readPages(
+    (from, to) =>
+      supabase
+        .from("sales")
+        .select("id, total, paid, method, customer_id, created_at")
+        .gte("created_at", start.toISOString())
+        .lt("created_at", end.toISOString())
+        .order("created_at", { ascending: false })
+        .order("id")
+        .range(from, to),
+    DAY_SALES_CAP,
+  );
+  if (rows.length === 0) return [];
   // Numbers are optional: a day before numbering started still lists its sales.
-  const numbers = new Map((receipts.error ? [] : receipts.data).map((r) => [r.sale_id, r.receipt_no]));
-  return data.map((s) => {
+  const receipts = await readByIds(rows.map((s) => s.id), (some, from, to) =>
+    supabase.from("ph_sale_receipts").select("sale_id, receipt_no").in("sale_id", some).order("sale_id").range(from, to),
+  ).catch(() => []);
+  const numbers = new Map(receipts.map((r) => [r.sale_id, r.receipt_no]));
+  return rows.map((s) => {
     const total = Number(s.total);
     const method = Number(s.paid) < total && s.customer_id ? "credit" : String(s.method);
     return {

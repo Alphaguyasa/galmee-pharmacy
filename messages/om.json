@@ -260,7 +260,9 @@
     "noLimit": "Daangaan liqii hin jiru",
     "noCredit": "Maamila kanaaf liqiin hin kennamu",
     "limitLeft": "Daangaa {limit}, {amount} hafe",
-    "limitOver": "Daangaa {limit}, {amount} darbe"
+    "limitOver": "Daangaa {limit}, {amount} darbe",
+    "olderEntries": "Kan duraaniis argisiisi",
+    "lastEntries": "Galmee dhumaa {count}."
   },
   "sell": {
     "title": "Gurgurtaa",

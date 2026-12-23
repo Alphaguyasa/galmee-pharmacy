@@ -260,7 +260,9 @@
     "noLimit": "No credit limit",
     "noCredit": "No credit for this customer",
     "limitLeft": "Limit {limit}, {amount} left",
-    "limitOver": "Limit {limit}, over by {amount}"
+    "limitOver": "Limit {limit}, over by {amount}",
+    "olderEntries": "Show older entries",
+    "lastEntries": "The last {count} entries."
   },
   "sell": {
     "title": "Sell",

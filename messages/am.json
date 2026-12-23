@@ -260,7 +260,9 @@
     "noLimit": "የዱቤ ጣሪያ የለውም",
     "noCredit": "ለዚህ ደንበኛ ዱቤ አይሰጥም",
     "limitLeft": "ጣሪያ {limit}፣ {amount} ቀርቷል",
-    "limitOver": "ጣሪያ {limit}፣ በ{amount} አልፏል"
+    "limitOver": "ጣሪያ {limit}፣ በ{amount} አልፏል",
+    "olderEntries": "የቆዩትንም አሳይ",
+    "lastEntries": "የመጨረሻዎቹ {count} መዝገቦች።"
   },
   "sell": {
     "title": "ሽያጭ",

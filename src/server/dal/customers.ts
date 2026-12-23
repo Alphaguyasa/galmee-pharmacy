@@ -71,10 +71,14 @@ export async function getCustomer(id: string): Promise<CustomerRowDTO | null> {
   };
 }
 
-export async function getStatement(customerId: string): Promise<StatementEntryDTO[]> {
+/** Lines of the credit book shown at first, and at most (the database gives no more than 500). */
+export const STATEMENT_FIRST = 100;
+export const STATEMENT_ALL = 500;
+
+export async function getStatement(customerId: string, limit: number = STATEMENT_FIRST): Promise<StatementEntryDTO[]> {
   await getSession();
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("ph_customer_statement", { p_customer: customerId, p_limit: 100 });
+  const { data, error } = await supabase.rpc("ph_customer_statement", { p_customer: customerId, p_limit: limit });
   if (error) throw new Error("statement_failed");
   return data.map((row) => ({
     id: row.id,

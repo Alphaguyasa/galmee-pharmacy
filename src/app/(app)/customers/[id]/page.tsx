@@ -11,7 +11,7 @@ import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { getCustomer, getCustomerDetails, getStatement } from "@/server/dal/customers";
+import { getCustomer, getCustomerDetails, getStatement, STATEMENT_ALL, STATEMENT_FIRST } from "@/server/dal/customers";
 import { RefillConsentCard } from "@/components/refill-reminder-control";
 import { getReminderState } from "@/server/dal/refill-reminders";
 import { getCustomerRepeats } from "@/server/dal/refills";
@@ -22,15 +22,16 @@ import { countsForCustomer, voidStrings } from "@/lib/galmee/repayment-void";
 import { getStatementMarks } from "@/server/dal/repayment-voids";
 import { getSession } from "@/server/dal/session";
 
-export default async function CustomerPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function CustomerPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Record<string, unknown>> }) {
   const parsed = z.uuid().safeParse((await params).id);
   if (!parsed.success) notFound();
   const id = parsed.data;
+  const lines = (await searchParams).all === "1" ? STATEMENT_ALL : STATEMENT_FIRST;
 
   const [customer, details, entries, marks, repeats, reminders, t, tr, locale, session] = await Promise.all([
     getCustomer(id),
     getCustomerDetails(id),
-    getStatement(id),
+    getStatement(id, lines),
     getStatementMarks(id),
     getCustomerRepeats(id).catch(() => []),
     getReminderState([id]),
@@ -154,6 +155,13 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
               );
             })}
           </ListSheet>
+        )}
+        {entries.length < lines ? null : lines === STATEMENT_FIRST ? (
+          <Link href={`/customers/${customer.id}?all=1`} scroll={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-12 justify-self-start whitespace-normal")}>
+            {t("olderEntries")}
+          </Link>
+        ) : (
+          <p className="num text-sm text-muted-foreground">{t("lastEntries", { count: STATEMENT_ALL })}</p>
         )}
       </section>
     </div>

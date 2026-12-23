@@ -1,4 +1,5 @@
 import "server-only";
+import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import { parseAmountOver, saleErrorCode, type SaleErrorCode } from "@/lib/sale-errors";
 import { getSession } from "./session";
@@ -51,16 +52,21 @@ export async function searchSellable(q: string): Promise<SellableItemDTO[]> {
   return data.map(toSellable);
 }
 
-/** Most medicines the till keeps on the phone for searching without a network (the database caps a list at 500). */
-export const SELL_CATALOGUE_LIMIT = 500;
+/** Far more medicines than any pharmacy keeps; only a guard against reading for ever. */
+const SELL_CATALOGUE_CAP = 20_000;
 
-/** The whole sellable list, for the till's offline search. Same rows and order as a search, without the filter. */
+/**
+ * The whole sellable list, for the till's offline search (the phone sorts what it finds). Read page by page from the
+ * view behind `ph_stock_list`, which stops at 500: a medicine past that could not be sold without a network.
+ */
 export async function sellableCatalogue(): Promise<SellableItemDTO[]> {
   await getSession();
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("ph_stock_list", { p_filter: "all", p_limit: SELL_CATALOGUE_LIMIT });
-  if (error) throw new Error("sell_catalogue_failed");
-  return data.map(toSellable);
+  const { rows } = await readPages(
+    (from, to) => supabase.from("ph_item_expiry").select("item_id, name_en, name_am, name_om, sku, unit, price, qty_on_hand, days_left").order("item_id").range(from, to),
+    SELL_CATALOGUE_CAP,
+  );
+  return rows.map(toSellable);
 }
 
 /** Prices and the total are decided by the database; the phone only sends items and quantities. */
