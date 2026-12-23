@@ -14,6 +14,7 @@ export type SaleErrorCode =
   | "creditLimit"
   | "overrideNotPermitted"
   | "badReason"
+  | "paidInFull"
   | "locked"
   | "paused"
   | "generic";
@@ -27,6 +28,7 @@ const CODES: [prefix: string, code: SaleErrorCode][] = [
   ["credit_limit", "creditLimit"],
   ["override_not_permitted", "overrideNotPermitted"],
   ["bad_reason", "badReason"],
+  ["paid_in_full", "paidInFull"],
   ["locked", "locked"],
   ["paused", "paused"],
 ];

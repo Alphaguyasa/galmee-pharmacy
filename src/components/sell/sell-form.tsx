@@ -16,6 +16,7 @@ import { readSpokenSale } from "@/actions/voice";
 import { CashGiven } from "./cash-given";
 import { CourseCalculator } from "./course-calculator";
 import { HeldSales } from "./held-sales";
+import { PaidNow, isPaidMethod, type PaidMethod } from "./paid-now";
 import { rememberCourses, type Course } from "@/lib/course-memory";
 import { WalkoutButton } from "@/components/walkouts/walkout-button";
 import type { Locale } from "@/i18n/config";
@@ -26,6 +27,7 @@ import { getOffline } from "@/lib/offline";
 import { loadCatalogue, saveCatalogue, searchCatalogue, type SellCatalogue } from "@/lib/sell-catalogue";
 import { sendSaleOrQueue, type QueuedSaleResult, type SaleInput } from "@/lib/offline-sale";
 import { pickOnEnter } from "@/lib/sell-enter";
+import { parseAmount } from "@/lib/offline-repayment";
 import { EMPTY, freshLines, MAX_HELD, readTill, saleTotal, writeTill, type HeldSale, type TillLine, type TillSale } from "@/lib/till-memory";
 
 const PAYMENTS = ["cash", "telebirr", "cbe_birr", "bank", "credit"] as const;
@@ -44,6 +46,7 @@ export function SellForm({
   userId,
   customers,
   canOverride,
+  partPayment = false,
   voice = false,
 }: {
   /** Whose till this is: what is on it is remembered on the phone per login. */
@@ -51,6 +54,8 @@ export function SellForm({
   customers: { id: string; name: string }[];
   /** Owners and managers may sell on credit past a customer's limit with a reason. */
   canOverride: boolean;
+  /** A credit customer may pay part of the sale at once (the database can record it). */
+  partPayment?: boolean;
   /** Show the hold-to-talk button (the deployment has voice switched on; each recording is capped per business). */
   voice?: boolean;
 }) {
@@ -66,6 +71,9 @@ export function SellForm({
   const [cart, setCart] = useState<CartLine[]>([]);
   const [payment, setPayment] = useState<Payment>("cash");
   const [customerId, setCustomerId] = useState("");
+  // On credit: the part paid now, as typed, and how.
+  const [paidText, setPaidText] = useState("");
+  const [paidMethod, setPaidMethod] = useState<PaidMethod>("cash");
   // Same id on a retry, so a lost reply can never record the sale twice.
   const [clientRef, setClientRef] = useState(() => crypto.randomUUID());
   // Courses worked out with the calculator, per item, kept for the dose stickers of the sale.
@@ -131,6 +139,8 @@ export function SellForm({
     setCart(sale.lines);
     setPayment((PAYMENTS as readonly string[]).includes(sale.payment) ? (sale.payment as Payment) : "cash");
     setCustomerId(customers.some((c) => c.id === sale.customerId) ? sale.customerId : "");
+    setPaidText(sale.paidNow?.text ?? "");
+    setPaidMethod(isPaidMethod(sale.paidNow?.method) ? sale.paidNow.method : "cash");
     setCourses(sale.courses);
     setClientRef(sale.clientRef);
     setLocked(sale.unanswered);
@@ -152,7 +162,7 @@ export function SellForm({
     });
   }
 
-  const onTill = (unanswered: boolean): TillSale => ({ lines: cart, payment, customerId, clientRef, courses, unanswered });
+  const onTill = (unanswered: boolean): TillSale => ({ lines: cart, payment, customerId, paidNow: paidText ? { text: paidText, method: paidMethod } : undefined, clientRef, courses, unanswered });
 
   // What was on the till when this screen was left (a tap on Stock, a closed browser) comes back.
   useEffect(() => {
@@ -179,13 +189,14 @@ export function SellForm({
 
   useEffect(() => {
     if (!remembered) return;
-    const current = cart.length > 0 ? { lines: cart, payment, customerId, clientRef, courses, unanswered: locked || pending } : null;
+    const paidNow = paidText ? { text: paidText, method: paidMethod } : undefined;
+    const current = cart.length > 0 ? { lines: cart, payment, customerId, paidNow, clientRef, courses, unanswered: locked || pending } : null;
     try {
       writeTill(window.localStorage, userId, { current, held }, Date.now());
     } catch {
       // storage switched off in this browser
     }
-  }, [remembered, userId, cart, payment, customerId, clientRef, courses, locked, pending, held]);
+  }, [remembered, userId, cart, payment, customerId, paidText, paidMethod, clientRef, courses, locked, pending, held]);
 
   useEffect(() => {
     onFreshList.current = (items) => {
@@ -378,6 +389,8 @@ export function SellForm({
     setCourses({});
     setPayment("cash");
     setCustomerId("");
+    setPaidText("");
+    setPaidMethod("cash");
     setClientRef(crypto.randomUUID());
     setLocked(false);
     clearOver();
@@ -390,10 +403,22 @@ export function SellForm({
     return result;
   }
 
+  // Display only: the database prices the sale and returns the total that is shown afterwards.
+  const total = saleTotal(cart);
+
   function submit(withOverride = false) {
     setMessage(null);
     if (payment === "credit" && !customerId) {
       setMessage({ tone: "error", text: t("errorCustomer") });
+      return;
+    }
+    const paidNow = partPayment && payment === "credit" && paidText.trim() !== "" ? parseAmount(paidText) : undefined;
+    if (paidNow === null) {
+      setMessage({ tone: "error", text: t("paidNow.wrong") });
+      return;
+    }
+    if (paidNow !== undefined && paidNow >= total) {
+      setMessage({ tone: "error", text: t("errorpaidInFull") });
       return;
     }
     const overrideReason = withOverride ? reason.trim() : undefined;
@@ -408,6 +433,7 @@ export function SellForm({
         customerId: payment === "credit" ? customerId : undefined,
         clientRef,
         overrideReason,
+        paidNow: paidNow === undefined ? undefined : { amount: paidNow, method: paidMethod },
       };
       // No network, or older sales still waiting: this one waits behind them, in order.
       const { engine } = getOffline();
@@ -471,8 +497,6 @@ export function SellForm({
             : { key: `q:${typed}`, label: typed, itemId: undefined, displayName: typed }
           : null;
 
-  // Display only: the database prices the sale and returns the total that is shown afterwards.
-  const total = saleTotal(cart);
   const unitLabel = (unit: string) => (tStock.has(`units.${unit}`) ? tStock(`units.${unit}`) : unit);
 
   return (
@@ -680,6 +704,18 @@ export function SellForm({
               </select>
             </div>
           )
+        ) : null}
+
+        {partPayment && payment === "credit" && customers.length > 0 && cart.length > 0 ? (
+          <PaidNow
+            total={total}
+            text={paidText}
+            method={paidMethod}
+            disabled={locked}
+            locale={locale}
+            onText={(v) => { setPaidText(v); clearOver(); }}
+            onMethod={setPaidMethod}
+          />
         ) : null}
 
         {payment === "cash" && cart.length > 0 ? <CashGiven key={clientRef} total={total} locale={locale} /> : null}

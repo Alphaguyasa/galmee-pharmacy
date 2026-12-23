@@ -14,6 +14,8 @@ export type TillSale = {
   lines: TillLine[];
   payment: string;
   customerId: string;
+  /** What is typed as paid now on a credit sale, and how it is paid. */
+  paidNow?: { text: string; method: string };
   /** Goes with the sale for good: a resend under the same reference is never recorded twice. */
   clientRef: string;
   courses: Record<string, Course>;
@@ -48,6 +50,7 @@ function isSale(s: unknown): s is TillSale {
   return (
     !!o && typeof o === "object" && Array.isArray(o.lines) && o.lines.length > 0 && o.lines.every(isLine) &&
     typeof o.payment === "string" && typeof o.customerId === "string" && typeof o.clientRef === "string" && o.clientRef !== "" &&
+    (o.paidNow === undefined || (typeof o.paidNow?.text === "string" && typeof o.paidNow.method === "string")) &&
     typeof o.unanswered === "boolean" && !!o.courses && typeof o.courses === "object"
   );
 }

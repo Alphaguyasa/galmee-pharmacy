@@ -20,6 +20,12 @@ describe("what the till remembers", () => {
     expect(readTill(s, "other", 20)).toEqual(EMPTY);
   });
 
+  it("keeps what was typed as paid now", () => {
+    const s = memory();
+    writeTill(s, "me", { current: sale({ payment: "credit", paidNow: { text: "60", method: "cash" } }), held: [] }, 0);
+    expect(readTill(s, "me", 1).current?.paidNow).toEqual({ text: "60", method: "cash" });
+  });
+
   it("forgets after half a day, except a sale that may already be recorded", () => {
     const s = memory();
     writeTill(s, "me", { current: sale(), held: [{ sale: sale(), at: 0 }] }, 0);

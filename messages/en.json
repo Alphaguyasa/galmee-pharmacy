@@ -370,7 +370,14 @@
       "birr": "birr",
       "back": "Give back",
       "missing": "{amount} is missing"
-    }
+    },
+    "paidNow": {
+      "label": "Paid now (optional)",
+      "how": "Paid how",
+      "rest": "{amount} goes on credit",
+      "wrong": "Check the amount paid now."
+    },
+    "errorpaidInFull": "That covers the whole sale: choose Cash or another payment instead of Credit."
   },
   "reports": {
     "title": "Daily closing",

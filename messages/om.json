@@ -370,7 +370,14 @@
       "birr": "qarshii",
       "back": "Deebii",
       "missing": "{amount} hir'ata"
-    }
+    },
+    "paidNow": {
+      "label": "Amma kan kaffalamu (filannoo)",
+      "how": "Akkaataa kaffaltii",
+      "rest": "{amount} liqii ta'a",
+      "wrong": "Hamma amma kaffalame mirkaneessaa."
+    },
+    "errorpaidInFull": "Kun gurgurtaa guutuu haguuga: bakka liqii maallaqa callaa ykn kaffaltii biraa filadhaa."
   },
   "reports": {
     "title": "Cufiinsa guyyaa",

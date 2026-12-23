@@ -154,7 +154,9 @@ export const saleSchema = z
     clientRef: z.uuid(),
     // Only owners and managers may use it; the database checks the role itself.
     overrideReason: z.string().trim().min(3).max(200).optional(),
+    paidNow: z.object({ amount: z.number().finite().positive().max(10_000_000).multipleOf(0.01), method: z.enum(PAY_METHODS) }).optional(),
   })
+  .refine((v) => v.paidNow === undefined || v.payment === "credit", { path: ["paidNow"] })
   .refine((v) => v.payment !== "credit" || v.customerId !== undefined, { path: ["customerId"] })
   .refine((v) => v.overrideReason === undefined || v.payment === "credit", { path: ["overrideReason"] })
   .refine((v) => new Set(v.lines.map((l) => l.itemId)).size === v.lines.length, { path: ["lines"] });

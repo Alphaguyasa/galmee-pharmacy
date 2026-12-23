@@ -64,6 +64,13 @@ describe("saleRpcArgs", () => {
       p_override_reason: "known",
     });
   });
+
+  it("sends the part paid now only on a credit sale that has one", () => {
+    const paidNow = { amount: 60, method: "telebirr" };
+    expect(saleRpcArgs(sale("a", 2, { payment: "credit", customerId: "c1", paidNow }))).toMatchObject({ p_paid: 60, p_paid_method: "telebirr" });
+    expect(saleRpcArgs(sale("a", 2, { paidNow }))).not.toHaveProperty("p_paid");
+    expect(saleRpcArgs(sale("a", 2, { payment: "credit", customerId: "c1" }))).not.toHaveProperty("p_paid");
+  });
 });
 
 describe("sendSaleOrQueue", () => {

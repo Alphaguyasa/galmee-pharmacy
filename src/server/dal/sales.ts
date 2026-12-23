@@ -76,6 +76,7 @@ export async function recordSale(input: {
   customerId?: string;
   clientRef: string;
   overrideReason?: string;
+  paidNow?: { amount: number; method: string };
 }): Promise<SaleResult> {
   await getSession();
   const supabase = await createClient();
@@ -85,6 +86,7 @@ export async function recordSale(input: {
     p_customer: input.customerId,
     p_client_ref: input.clientRef,
     p_override_reason: input.overrideReason,
+    ...(input.paidNow ? { p_paid: input.paidNow.amount, p_paid_method: input.paidNow.method } : {}),
   });
   if (error || !data?.[0]) {
     const code = saleErrorCode(error?.message);
@@ -93,4 +95,12 @@ export async function recordSale(input: {
     return { ok: false, code };
   }
   return { ok: true, saleId: data[0].sale_id, total: data[0].total };
+}
+
+/** Whether the database can split a sale into a part paid now and a part on credit. The till shows the field only then. */
+export async function partPaymentOn(): Promise<boolean> {
+  await getSession();
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("ph_part_payment_on" as never);
+  return !error && (data as unknown) === true;
 }

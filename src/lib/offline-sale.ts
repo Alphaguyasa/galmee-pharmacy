@@ -7,6 +7,8 @@ export type SaleInput = {
   customerId?: string;
   clientRef: string;
   overrideReason?: string;
+  /** On a credit sale: what the customer pays now, and how; the rest goes on credit. */
+  paidNow?: { amount: number; method: string };
 };
 
 export type QueuedSaleResult =
@@ -22,6 +24,8 @@ export function saleRpcArgs(input: SaleInput): Record<string, unknown> {
     p_customer: input.payment === "credit" ? (input.customerId ?? null) : null,
     p_client_ref: input.clientRef,
     p_override_reason: input.overrideReason ?? null,
+    // Sent only when used, so a database that does not know it yet still takes every other sale.
+    ...(input.payment === "credit" && input.paidNow ? { p_paid: input.paidNow.amount, p_paid_method: input.paidNow.method } : {}),
   };
 }
 

@@ -18,6 +18,7 @@ import { RepaymentForm } from "./customers/repayment-form";
 import { ReceiveOrderForm } from "./orders/receive-order-form";
 import { CashGiven } from "./sell/cash-given";
 import { HeldSales } from "./sell/held-sales";
+import { PaidNow } from "./sell/paid-now";
 import { ItemForm } from "./stock/item-form";
 import { WalkoutQuickLog } from "./walkouts/walkout-quick-log";
 
@@ -43,7 +44,8 @@ const cases: [string, () => ReactElement][] = [
           held: [{ at: 0, sale: { lines: [{ item: { itemId: "i1", names: { en: "ORS", am: null, om: null }, sku: null, unit: "sachet", price: 15, qtyOnHand: 9, daysLeft: 90 }, qty: 2 }], payment: "cash", customerId: "", clientRef: "r1", courses: {}, unanswered: false } }],
           locale: "en", disabled: false, onOpen: () => undefined, onDrop: () => undefined,
         }),
-        createElement(CashGiven, { total: 47.5, locale: "en" })),
+        createElement(CashGiven, { total: 47.5, locale: "en" }),
+        createElement(PaidNow, { total: 100, text: "60", method: "cash", disabled: false, locale: "en", onText: () => undefined, onMethod: () => undefined })),
   ],
   ["WalkoutQuickLog", () => createElement(WalkoutQuickLog)],
   [

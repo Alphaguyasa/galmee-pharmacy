@@ -118,6 +118,7 @@
 - [x] The sale on the till survives leaving the screen, closing the browser or a dead battery (kept per login on the phone for half a day); a sale that got no answer comes back unchanged under the same number, so it is never rung up twice
 - [x] Put a sale aside for the next customer (up to eight, each with its time, medicines and total) and open it again with the prices and stock of now; what sold out meanwhile is taken off and named
 - [x] Change at the till: what the customer hands over (the likely sums are one tap) and what to give back, or what is missing; nothing of it is recorded
+- [ ] Part of a sale paid now and the rest on credit, in one sale: the receipt shows both and the credit limit counts only the credit part (built; switches on by itself with its change in the database)
 
 ## M-repeat: customers who come back
 

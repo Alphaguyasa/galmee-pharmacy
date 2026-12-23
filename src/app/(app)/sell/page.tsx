@@ -3,11 +3,12 @@ import { getTranslations } from "next-intl/server";
 import { ReceiptText } from "lucide-react";
 import { SellForm } from "@/components/sell/sell-form";
 import { listCustomers } from "@/server/dal/customers";
+import { partPaymentOn } from "@/server/dal/sales";
 import { getSession } from "@/server/dal/session";
 import { voiceCounterAvailable } from "@/server/dal/voice";
 
 export default async function SellPage() {
-  const [session, customers, t, tFind] = await Promise.all([getSession(), listCustomers({ owing: false }), getTranslations("sell"), getTranslations("findSale")]);
+  const [session, customers, partPayment, t, tFind] = await Promise.all([getSession(), listCustomers({ owing: false }), partPaymentOn(), getTranslations("sell"), getTranslations("findSale")]);
   // Only shows or hides the reason field; the database refuses an override from anyone else.
   const canOverride = session.profile.role === "owner" || session.profile.role === "manager";
 
@@ -20,7 +21,7 @@ export default async function SellPage() {
           {tFind("title")}
         </Link>
       </div>
-      <SellForm userId={session.userId} customers={customers.map((c) => ({ id: c.id, name: c.name }))} canOverride={canOverride} voice={voiceCounterAvailable()} />
+      <SellForm userId={session.userId} customers={customers.map((c) => ({ id: c.id, name: c.name }))} canOverride={canOverride} partPayment={partPayment} voice={voiceCounterAvailable()} />
     </div>
   );
 }
