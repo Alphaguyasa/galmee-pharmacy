@@ -115,6 +115,10 @@
 - [x] Printed buy list shows the suggested quantity above each blank (two weeks of sales or the reorder level, minus the shelf; what was asked for on walk-outs), the same figure the order screen starts from
 - [ ] Spoken sales: hold the mic on the sell screen and say "ሁለት ፓራሲታሞል በዱቤ"; the medicine is looked up, the quantity and payment are filled in, and the sale is only recorded after the usual tap. Spoken Amharic numbers understood; a daily voice allowance per pharmacy; off until switched on for the deployment (screen and speech reading built; waits for the allowance in the database and a speech key)
 
+- [x] The sale on the till survives leaving the screen, closing the browser or a dead battery (kept per login on the phone for half a day); a sale that got no answer comes back unchanged under the same number, so it is never rung up twice
+- [x] Put a sale aside for the next customer (up to eight, each with its time, medicines and total) and open it again with the prices and stock of now; what sold out meanwhile is taken off and named
+- [x] Change at the till: what the customer hands over (the likely sums are one tap) and what to give back, or what is missing; nothing of it is recorded
+
 ## M-repeat: customers who come back
 
 - [x] Refills due (Customers → Refills due): customers who bought the same medicine three times or more at a steady pace (every 2 weeks to 3 months) and are due from a week before to two weeks after, overdue first, with a call button; worked out from the pharmacy's own named sales, nothing is sent
