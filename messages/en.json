@@ -973,7 +973,7 @@
     "regularTitle": "Regular medicines",
     "nextOn": "Next about {date}",
     "remind": "Remind",
-    "remindFor": "Send {name} a reminder",
+    "remindFor": "Remind {name}",
     "reminderSent": "Reminder sent this week",
     "consentButton": "Said yes to reminders",
     "consentTitle": "Reminders for this customer",

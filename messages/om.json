@@ -973,7 +973,7 @@
     "regularTitle": "Dawaawwan yeroo idileen bitaman",
     "nextOn": "Kan itti aanu gara {date}",
     "remind": "Yaadachiisi",
-    "remindFor": "{name}f yaadachiisa ergi",
+    "remindFor": "Yaadachiisi: {name}",
     "reminderSent": "Torban kana yaadachiisni ergameera",
     "consentButton": "Yaadachiisaaf eeyyamaniiru",
     "consentTitle": "Yaadachiisa maamila kanaaf",

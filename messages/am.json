@@ -973,7 +973,7 @@
     "regularTitle": "በመደበኛ የሚገዙ መድኃኒቶች",
     "nextOn": "ቀጣዩ በ{date} አካባቢ",
     "remind": "አስታውስ",
-    "remindFor": "ለ{name} ማስታወሻ ይላኩ",
+    "remindFor": "{name}ን አስታውስ",
     "reminderSent": "በዚህ ሳምንት ማስታወሻ ተልኳል",
     "consentButton": "ማስታወሻ ለመቀበል ተስማምተዋል",
     "consentTitle": "ለዚህ ደንበኛ ማስታወሻ",

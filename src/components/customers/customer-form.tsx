@@ -7,6 +7,7 @@ import { addCustomer, editCustomer, type CustomerFormState } from "@/actions/cus
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { steadily } from "@/lib/galmee/steady";
 
 export type CustomerFormValues = { id: string; name: string; phone: string | null; creditLimit: number | null; notes: string | null };
 
@@ -21,7 +22,7 @@ export function CustomerForm({ customer }: { customer?: CustomerFormValues }) {
       onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
-        startTransition(async () => setState((customer ? await editCustomer(customer.id, {}, data) : await addCustomer({}, data)) ?? {}));
+        startTransition(steadily(async () => setState((customer ? await editCustomer(customer.id, {}, data) : await addCustomer({}, data)) ?? {})));
       }}
     >
       <div className="grid gap-1.5">
