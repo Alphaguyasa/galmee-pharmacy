@@ -264,7 +264,11 @@
     "limitLeft": "ጣሪያ {limit}፣ {amount} ቀርቷል",
     "limitOver": "ጣሪያ {limit}፣ በ{amount} አልፏል",
     "olderEntries": "የቆዩትንም አሳይ",
-    "lastEntries": "የመጨረሻዎቹ {count} መዝገቦች።"
+    "lastEntries": "የመጨረሻዎቹ {count} መዝገቦች።",
+    "repaidOnPhone": "ግንኙነት የለም። ክፍያው በዚህ ስልክ ላይ ተቀምጧል፤ ኔትወርክ ሲመለስ ይላካል።",
+    "paymentWaiting": "{amount} ክፍያ በዚህ ስልክ ላይ እየጠበቀ ነው። ከዚያ በኋላ ቀሪ ዕዳ {left}።",
+    "queuedRepayment": "የዱቤ ክፍያ፣ {amount}",
+    "errorLocked": "ለማየት ብቻ፦ የደንበኝነት ክፍያ ስላልተከፈለ አዲስ ነገር መመዝገብ አይቻልም።"
   },
   "sell": {
     "title": "ሽያጭ",

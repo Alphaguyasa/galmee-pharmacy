@@ -8,6 +8,8 @@ import { SyncChip } from "@/components/galmee/sync-chip";
 import type { QueueEntry } from "@/lib/galmee/offline-queue";
 import { startSyncTriggers } from "@/lib/galmee/sync-triggers";
 import { useQueueEntries, useSyncState } from "@/lib/galmee/use-sync-state";
+import type { Locale } from "@/i18n/config";
+import { formatBirr } from "@/lib/format";
 import { getOffline } from "@/lib/offline";
 import { saleErrorCode } from "@/lib/sale-errors";
 
@@ -26,8 +28,9 @@ export function OfflineSync({
   /** The shell shows the chip twice (phone header, desktop sidebar); only one copy runs the replays. */
   replays?: boolean;
 }) {
-  const locale = useLocale();
+  const locale = useLocale() as Locale;
   const t = useTranslations("sell");
+  const tCustomers = useTranslations("customers");
   const router = useRouter();
   const [{ queue, engine }] = useState(getOffline);
   const [open, setOpen] = useState(false);
@@ -51,10 +54,12 @@ export function OfflineSync({
   }, []);
 
   const summarize = (e: QueueEntry) => {
+    if (e.rpc === "ph_record_repayment") return tCustomers("queuedRepayment", { amount: formatBirr(Number(e.args.p_amount ?? 0), locale) });
     const count = Array.isArray(e.args.p_lines) ? e.args.p_lines.length : 0;
     return e.args.p_payment === "credit" ? t("queuedCreditSale", { count }) : t("queuedSale", { count });
   };
   const describeError = (message: string) => {
+    if (message === "over_balance") return tCustomers("errorOverBalance");
     const code = saleErrorCode(message);
     return code === "generic" ? t("queueRefused") : t(`error${code}`);
   };

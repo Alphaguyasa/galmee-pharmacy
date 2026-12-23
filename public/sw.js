@@ -11,7 +11,7 @@
 /** Pages that must open without a network from the first visit on; the first one is the "no internet" page. */
 const PRECACHE_PAGES = ["/offline", "/verify"];
 /** Kept screens whose listed records are kept too: { "/": { under: "/jobs/", limit: 12 } }; `also` adds pages under each. */
-const FOLLOW = {};
+const FOLLOW = { "/customers": { under: "/customers/", limit: 12 } };
 
 const VERSION = "v2";
 const SHELL_CACHE = `galmee-shell-${VERSION}`;

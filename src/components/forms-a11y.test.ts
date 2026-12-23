@@ -33,7 +33,7 @@ const Intl = NextIntlClientProvider as unknown as FC<{ locale: string; messages:
 
 const cases: [string, () => ReactElement][] = [
   ["CustomerForm", () => createElement(CustomerForm)],
-  ["RepaymentForm", () => createElement(RepaymentForm, { customerId: "c1" })],
+  ["RepaymentForm", () => createElement(RepaymentForm, { customerId: "c1", balance: 120 })],
   ["ItemForm", () => createElement(ItemForm)],
   [
     "Till: cash given and sales put aside",

@@ -162,6 +162,7 @@
 ## M-offline: a phone that opens anywhere, and a phone that is shared
 
 - [x] Every screen a person opened by tapping also opens without a network, with its scripts; the till and home are kept even before they are opened. Until now only a screen loaded whole (the first one, or after a reload) was kept, so the till could answer "no internet" in the middle of a power cut
+- [x] A payment on credit without a network: it waits on the phone behind the sales, the customer's page keeps saying so and counts it off, and it is recorded once when the internet is back; the first twelve customers of the credit list open without having been opened before
 - [x] Log out removes the kept screens from the phone, also those of anyone who was logged in before; until now the next person could open the last one's customers and takings in airplane mode
 - [x] Log out waits until sales recorded without a network are sent, so they never go out under the next person's name
 

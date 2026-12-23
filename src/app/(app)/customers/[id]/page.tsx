@@ -80,7 +80,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
         }
       />
 
-      {customer.balance > 0 ? <RepaymentForm customerId={customer.id} /> : null}
+      {customer.balance > 0 ? <RepaymentForm customerId={customer.id} balance={customer.balance} /> : null}
 
       {repeats.length > 0 ? (
         <section aria-labelledby="regular-meds" className="grid gap-2">

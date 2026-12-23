@@ -8,8 +8,8 @@ import { PageKeeper } from "@/components/galmee/page-keeper";
 import { bookKind } from "@/lib/galmee/book-kind";
 import { getSession } from "@/server/dal/session";
 
-/** Screens the till needs without a network, kept on the phone even before they are opened. */
-const KEEP = ["/", "/sell"];
+/** Screens the counter needs without a network, kept on the phone even before they are opened. */
+const KEEP = ["/", "/sell", "/customers"];
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const [{ userId, profile, tenant }, tRoles, locale] = await Promise.all([getSession(), getTranslations("roles"), getLocale()]);

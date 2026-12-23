@@ -264,7 +264,11 @@
     "limitLeft": "Limit {limit}, {amount} left",
     "limitOver": "Limit {limit}, over by {amount}",
     "olderEntries": "Show older entries",
-    "lastEntries": "The last {count} entries."
+    "lastEntries": "The last {count} entries.",
+    "repaidOnPhone": "No connection. The payment is saved on this phone and will be sent as soon as the network is back.",
+    "paymentWaiting": "{amount} paid is still waiting on this phone. After that {left} is owed.",
+    "queuedRepayment": "Payment on credit, {amount}",
+    "errorLocked": "Read-only: the subscription is not paid, so nothing new can be recorded."
   },
   "sell": {
     "title": "Sell",

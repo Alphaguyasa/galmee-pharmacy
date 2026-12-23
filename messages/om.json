@@ -264,7 +264,11 @@
     "limitLeft": "Daangaa {limit}, {amount} hafe",
     "limitOver": "Daangaa {limit}, {amount} darbe",
     "olderEntries": "Kan duraaniis argisiisi",
-    "lastEntries": "Galmee dhumaa {count}."
+    "lastEntries": "Galmee dhumaa {count}.",
+    "repaidOnPhone": "Quunnamtiin hin jiru. Kaffaltiin bilbila kana irratti kaa'ameera; yeroo networkiin deebi'u ergama.",
+    "paymentWaiting": "Kaffaltiin {amount} bilbila kana irra eegaa jira. Sana booda liqiin hafu {left}.",
+    "queuedRepayment": "Kaffaltii liqii, {amount}",
+    "errorLocked": "Ilaaluu qofa: kaffaltiin miseensummaa waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u."
   },
   "sell": {
     "title": "Gurgurtaa",
