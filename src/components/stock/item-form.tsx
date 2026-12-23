@@ -1,5 +1,6 @@
 "use client";
 
+import { typedNumber } from "@/lib/galmee/typed-number";
 import { startTransition, useActionState, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { addItem, editItem, type ItemFormState } from "@/actions/stock";
@@ -38,7 +39,7 @@ function Field({ id, label, ...props }: { id: string; label: string } & React.Co
   );
 }
 
-const amount = (text: string) => (text.trim() === "" ? Number.NaN : Number(text.trim().replace(",", ".")));
+const amount = (text: string) => typedNumber(text) ?? Number.NaN;
 
 /** What one unit earns at the typed prices, so a price under the cost is seen before it is saved. */
 export function MarginLine({ price, cost }: { price: number; cost: number }) {

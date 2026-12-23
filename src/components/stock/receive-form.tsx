@@ -1,5 +1,6 @@
 "use client";
 
+import { typedNumber } from "@/lib/galmee/typed-number";
 import { useMemo, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -150,8 +151,8 @@ export function ReceiveForm({
 
   function addLine() {
     setError(null);
-    const qty = Number(draft.qty.replace(",", "."));
-    const unitCost = Number(draft.cost.replace(",", "."));
+    const qty = typedNumber(draft.qty, 3) ?? Number.NaN;
+    const unitCost = typedNumber(draft.cost) ?? Number.NaN;
     if (!item) return setError(t("errorItem"));
     if (!Number.isFinite(qty) || qty <= 0) return setError(t("errorQty"));
     if (draft.cost.trim() === "" || !Number.isFinite(unitCost) || unitCost < 0) return setError(t("errorCost"));

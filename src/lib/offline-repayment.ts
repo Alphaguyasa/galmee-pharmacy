@@ -2,6 +2,7 @@
  * A payment on a customer's credit, taken with or without a network. Without one it waits on this phone behind the
  * sales already waiting, in the order things happened, under one reference, so it is never counted twice.
  */
+import { typedNumber } from "@/lib/galmee/typed-number";
 import type { QueueEntry } from "@/lib/galmee/offline-queue";
 import { QueueClosedError, type SyncEngine } from "@/lib/galmee/offline-sync";
 
@@ -11,11 +12,8 @@ export type RepaymentOutcome = { ok: true } | { ok: false; code: RepaymentCode }
 
 /** "200", "1,250.50" and "47,5" as typed; null when it is no amount above zero. */
 export function parseAmount(text: string): number | null {
-  const s = text.replace(/\s/g, "");
-  const plain = /^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(s) ? s.replace(/,/g, "") : s.replace(",", ".");
-  if (!/^\d{1,8}(\.\d{1,2})?$/.test(plain)) return null;
-  const n = Number(plain);
-  return n > 0 && n <= 10_000_000 ? n : null;
+  const n = typedNumber(text);
+  return n !== null && n > 0 && n <= 10_000_000 ? n : null;
 }
 
 export function repaymentCode(message: string | null | undefined): RepaymentCode {

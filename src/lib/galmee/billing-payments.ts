@@ -4,6 +4,7 @@
  * error codes in plain words, and the screen's am/om/en strings.
  * Self-contained apart from billing.ts, so other Galmee apps copy it unchanged.
  */
+import { plainNumber } from "./typed-number";
 import type { BillingLang, BillingPlan } from "./billing";
 
 export type PaymentStatus = "submitted" | "approved" | "rejected";
@@ -62,7 +63,7 @@ export function checkPaymentForm(
   history: BillingPayment[] = [],
 ): { ok: true; args: PaymentArgs } | { ok: false; errors: PaymentFormErrors } {
   const errors: PaymentFormErrors = {};
-  const raw = form.amount.replace(/[,\s]/g, "");
+  const raw = plainNumber(form.amount).trim();
   const amount = Number(raw);
   if (!raw) errors.amount = "required";
   else if (!/^\d+(\.\d{1,2})?$/.test(raw) || !(amount > 0)) errors.amount = "invalid";

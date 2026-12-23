@@ -1,3 +1,5 @@
+import { typedNumber } from "@/lib/galmee/typed-number";
+
 /**
  * Purchase orders: what was ordered from a supplier, what has arrived, and the check of
  * one "receive" form before it goes to the server. Pure, so it is tested without a database.
@@ -81,8 +83,7 @@ export type ReceiveCheck =
   | { ok: false; error: ReceiveLineError; lineId: string };
 
 function toNumber(value: string): number {
-  const trimmed = value.trim().replace(",", ".");
-  return trimmed === "" ? Number.NaN : Number(trimmed);
+  return typedNumber(value, 3) ?? Number.NaN;
 }
 
 /**

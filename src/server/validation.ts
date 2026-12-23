@@ -3,6 +3,10 @@ import { DOSE_UNITS, FOOD_RELATIONS } from "@/lib/galmee/dose-label";
 import { ITEM_UNITS } from "@/lib/item-units";
 import { ADJUST_REASONS } from "@/lib/medicine";
 import { RETURN_METHODS } from "@/lib/sale-return";
+import { plainTyped } from "@/lib/galmee/typed-number";
+
+/** Numbers as people type them: "1,250.50" and "12,5". */
+const typed = <T extends z.ZodType>(number: T) => z.preprocess(plainTyped, number);
 
 export const MIN_PASSWORD = 10;
 
@@ -100,7 +104,7 @@ export const receiveOrderSchema = z.object({
     .max(200),
 });
 
-const moneyField = z.coerce.number().finite().min(0).max(10_000_000);
+const moneyField = typed(z.coerce.number().finite().min(0).max(10_000_000));
 const optionalName = z
   .string()
   .trim()
