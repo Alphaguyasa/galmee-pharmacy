@@ -4,8 +4,12 @@ import { BillingFrame } from "@/components/billing/billing-frame";
 import { BillingBanner } from "@/components/galmee/billing-banner";
 import { BookBanner } from "@/components/galmee/book-banner";
 import { HabitPing } from "@/components/galmee/habit-ping";
+import { PageKeeper } from "@/components/galmee/page-keeper";
 import { bookKind } from "@/lib/galmee/book-kind";
 import { getSession } from "@/server/dal/session";
+
+/** Screens the till needs without a network, kept on the phone even before they are opened. */
+const KEEP = ["/", "/sell"];
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const [{ userId, profile, tenant }, tRoles, locale] = await Promise.all([getSession(), getTranslations("roles"), getLocale()]);
@@ -26,6 +30,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         }
       >
         <HabitPing userId={userId} />
+        <PageKeeper userId={userId} always={KEEP} />
         {children}
       </AppShell>
     </BillingFrame>
