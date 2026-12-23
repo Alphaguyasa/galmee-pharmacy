@@ -5,6 +5,7 @@ import { z } from "zod";
 import { DoseLabel } from "@/components/galmee/dose-label";
 import { Receipt } from "@/components/galmee/receipt";
 import { PrintReceiptButton } from "@/components/galmee/print-receipt-button";
+import { SendText } from "@/components/galmee/send-text";
 import { buttonVariants } from "@/components/ui/button";
 import { SaleReturns } from "@/components/sales/sale-returns";
 import { TelegramReceipt } from "@/components/receipts/telegram-receipt";
@@ -13,6 +14,8 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatQty, itemName } from "@/lib/format";
 import { doseSentence } from "@/lib/galmee/dose-label";
 import { cn } from "@/lib/utils";
+import { saleText } from "@/lib/customer-messages";
+import { getCustomer } from "@/server/dal/customers";
 import { listSaleDoseLabels } from "@/server/dal/dose-labels";
 import { TELEGRAM_SEND_LIMIT } from "@/server/dal/receipts";
 import { getSaleReturns } from "@/server/dal/returns";
@@ -42,6 +45,8 @@ export default async function SaleReceiptPage({
   ]);
   if (!view) notFound();
   const { sale, data, role } = view;
+  // A receipt must open even when the credit book cannot be read; then only the number and the balance are missing.
+  const customer = sale.customerId ? await getCustomer(sale.customerId).catch(() => null) : null;
 
   return (
     <div className="grid max-w-md gap-5">
@@ -74,6 +79,12 @@ export default async function SaleReceiptPage({
           {t("newSale")}
         </Link>
       </div>
+
+      <SendText
+        lang={locale}
+        phone={customer?.phone ?? null}
+        text={saleText(locale, { shop: data.tenant.name, receiptNo: sale.receiptNo, at: sale.createdAt, total: sale.total, paid: sale.paid, balance: customer?.balance ?? null })}
+      />
 
       <section aria-labelledby="dose-labels" className="grid gap-3">
         <h2 id="dose-labels" className="text-lg font-bold">

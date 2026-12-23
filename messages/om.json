@@ -269,7 +269,8 @@
     "repaidOnPhone": "Quunnamtiin hin jiru. Kaffaltiin bilbila kana irratti kaa'ameera; yeroo networkiin deebi'u ergama.",
     "paymentWaiting": "Kaffaltiin {amount} bilbila kana irra eegaa jira. Sana booda liqiin hafu {left}.",
     "queuedRepayment": "Kaffaltii liqii, {amount}",
-    "errorLocked": "Ilaaluu qofa: kaffaltiin miseensummaa waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u."
+    "errorLocked": "Ilaaluu qofa: kaffaltiin miseensummaa waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u.",
+    "messagesLink": "Kan liqii qaban yaadachiisi"
   },
   "sell": {
     "title": "Gurgurtaa",
@@ -1273,5 +1274,17 @@
     "errorforbidden": "Sadarkaa jijjiiruu kan danda'an abbaa qabeenyaa ykn hoggantoota qofa.",
     "errorchanged": "Muraasni nama biraan waan jijjiiramaniif akkuma jiranitti hafaniiru. Ilaaluuf fuula kana irra deebi'aa banaa.",
     "errorgeneric": "Hundi hin olkaa'amne. Quunnamtii mirkaneessaatii irra deebi'aa yaalaa."
+  },
+  "customerMessages": {
+    "title": "Ergaa maamiltootaaf",
+    "late": "Liqii ji'a tokkoo fi isaa ol",
+    "recent": "Liqii ji'a tokko hin guunne",
+    "detail": "{amount} · {days, plural, =0 {har'aa irraa} one {guyyaa #} other {guyyoota #}}",
+    "refills": "Maamiltoota dhaabbataa yeroon isaanii ga'e",
+    "refillDetail": "Yaadachiisa eeyyamaniiru",
+    "noRefillName": "Bilbilli mana keessatti waan waliin qabamuuf, ergaan maqaa qorichaa hin ibsu.",
+    "empty": "Namni liqii qabu hin jiru; yaadachiisni ergamus hin jiru.",
+    "capped": "Kan turan 5,000 qofatu tarreeffame.",
+    "back": "Maamiltoota"
   }
 }

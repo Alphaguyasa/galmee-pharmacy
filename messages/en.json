@@ -269,7 +269,8 @@
     "repaidOnPhone": "No connection. The payment is saved on this phone and will be sent as soon as the network is back.",
     "paymentWaiting": "{amount} paid is still waiting on this phone. After that {left} is owed.",
     "queuedRepayment": "Payment on credit, {amount}",
-    "errorLocked": "Read-only: the subscription is not paid, so nothing new can be recorded."
+    "errorLocked": "Read-only: the subscription is not paid, so nothing new can be recorded.",
+    "messagesLink": "Remind who owes"
   },
   "sell": {
     "title": "Sell",
@@ -1273,5 +1274,17 @@
     "errorforbidden": "Only the owner or a manager can change levels.",
     "errorchanged": "Some were changed by somebody else meanwhile and were left as they are. Open the page again to see them.",
     "errorgeneric": "Not everything was saved. Check your connection and try again."
+  },
+  "customerMessages": {
+    "title": "Messages to customers",
+    "late": "Owing for a month or longer",
+    "recent": "Owing for less than a month",
+    "detail": "{amount} · {days, plural, =0 {since today} one {for # day} other {for # days}}",
+    "refills": "Regular customers due for a visit",
+    "refillDetail": "Said yes to reminders",
+    "noRefillName": "The message names no medicine, because phones are shared at home.",
+    "empty": "Nobody owes you anything and no reminder is due.",
+    "capped": "Only the 5,000 oldest are listed.",
+    "back": "Customers"
   }
 }

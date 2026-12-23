@@ -1,4 +1,5 @@
 import "server-only";
+import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "./session";
 
@@ -42,6 +43,24 @@ export async function listCustomers(input: { q?: string; owing: boolean }): Prom
     balance: row.balance ?? 0,
     oldestDebtAt: row.oldest_debt_at,
   }));
+}
+
+/** Everyone who owes something, the oldest credit first. The list on the customers screen stops at 200; reminders must not. */
+export async function listOwing(): Promise<{ rows: CustomerRowDTO[]; capped: boolean }> {
+  await getSession();
+  const supabase = await createClient();
+  const { rows, capped } = await readPages(
+    (from, to) =>
+      supabase
+        .from("customer_balances")
+        .select("customer_id, name, phone, balance, oldest_debt_at")
+        .gt("balance", 0)
+        .order("oldest_debt_at", { ascending: true, nullsFirst: false })
+        .order("customer_id")
+        .range(from, to),
+    5000,
+  );
+  return { rows: rows.map((r) => ({ id: r.customer_id ?? "", name: r.name ?? "", phone: r.phone, balance: r.balance ?? 0, oldestDebtAt: r.oldest_debt_at })), capped };
 }
 
 export async function getCreditTotals(): Promise<CreditTotalsDTO> {

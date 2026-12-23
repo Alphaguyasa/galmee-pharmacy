@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
-import { Camera, HandCoins, Repeat, Search, UserPlus } from "lucide-react";
+import { Camera, HandCoins, MessageSquareText, Repeat, Search, UserPlus } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
@@ -56,6 +56,12 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
       />
 
       <div className="flex flex-wrap gap-2">
+        {totals.customersOwing > 0 ? (
+          <Link href="/customers/messages" prefetch={false} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 w-full whitespace-normal sm:w-fit")}>
+            <MessageSquareText className="size-5" aria-hidden />
+            {t("messagesLink")}
+          </Link>
+        ) : null}
         <Link href="/customers/refills" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full sm:w-fit")}>
           <Repeat className="size-5" aria-hidden />
           {t("refillsLink")}
