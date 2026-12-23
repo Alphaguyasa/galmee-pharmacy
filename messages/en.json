@@ -128,7 +128,8 @@
     "priceCheck": "Price check",
     "slowStock": "Not selling",
     "shelfCount": "Count the shelf",
-    "recall": "Find a batch"
+    "recall": "Find a batch",
+    "expiredLink": "Expired medicines"
   },
   "receive": {
     "title": "Receive stock",
@@ -1197,5 +1198,33 @@
     "nobody": "Nobody. None was sold, or all of it was brought back.",
     "noName": "Sale without a name",
     "sale": "Sale"
+  },
+  "expired": {
+    "title": "Expired medicines",
+    "intro": "What must leave the shelf, what a supplier may still take back, and the record of what was removed.",
+    "nowHeading": "Past the date, still counted as stock",
+    "nowEmpty": "Nothing on the shelf is past its date.",
+    "paid": "Paid {amount}",
+    "batch": "Batch {no}",
+    "since": "Expired {date}",
+    "soonHeading": "Expires within 3 months",
+    "soonIntro": "Ask while the supplier may still say yes. The most money comes first.",
+    "soonEmpty": "Nothing expires in the next 3 months.",
+    "noSupplier": "Supplier not known",
+    "until": "{date}, {days, plural, =0 {last day today} one {# day left} other {# days left}}",
+    "ask": "Ask the supplier",
+    "removedHeading": "Removed as expired",
+    "monthLabel": "Month",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "removedEmpty": "Nothing was removed as expired in this month.",
+    "sheetTitle": "Expired medicines removed from the shelf",
+    "removedOn": "Removed {date}",
+    "sheetTotal": "What was paid for them",
+    "destroyedOn": "Destroyed or handed over on",
+    "destroyedHow": "How and where",
+    "responsible": "Pharmacist: name and signature",
+    "witness": "Witness: name and signature",
+    "print": "Print the sheet"
   }
 }

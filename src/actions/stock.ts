@@ -256,6 +256,7 @@ export async function writeOffExpired(input: unknown): Promise<boolean> {
   const ok = await writeOffExpiredStock(parsed.data.itemId);
   if (ok) {
     revalidatePath("/stock");
+    revalidatePath("/stock/expired");
     revalidatePath(`/stock/${parsed.data.itemId}`);
   }
   return ok;

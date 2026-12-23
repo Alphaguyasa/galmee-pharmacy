@@ -128,7 +128,8 @@
     "priceCheck": "Sakatta'a gatii",
     "slowStock": "Kan hin gurguramne",
     "shelfCount": "Shelfii lakkaa'i",
-    "recall": "Baachii barbaadi"
+    "recall": "Baachii barbaadi",
+    "expiredLink": "Qorichoota yeroon irra darbe"
   },
   "receive": {
     "title": "Meeshaa fudhachuu",
@@ -1197,5 +1198,33 @@
     "nobody": "Nama harka hin jiru. Hin gurguramne ykn hundi deebi'eera.",
     "noName": "Gurgurtaa maqaa hin qabne",
     "sale": "Gurgurtaa"
+  },
+  "expired": {
+    "title": "Qorichoota yeroon irra darbe",
+    "intro": "Kan sanduuqa irraa ba'uu qaban, kan dhiyeessaan jijjiiruu danda'u, fi galmee kan ba'anii.",
+    "nowHeading": "Yeroon irra darbe, amma iyyuu kuusaa keessatti lakkaa'ama",
+    "nowEmpty": "Kan yeroon irra darbe hin jiru.",
+    "paid": "Kaffalame {amount}",
+    "batch": "Baachii {no}",
+    "since": "Yeroon darbe {date}",
+    "soonHeading": "Ji'a 3 keessatti yeroon irra darba",
+    "soonIntro": "Yeroo dhiyeessaan eeyyee jechuu danda'utti gaafadhaa. Kan maallaqa guddaa qabu gubbaa jira.",
+    "soonEmpty": "Ji'oota 3 dhufan keessatti kan yeroon irra darbu hin jiru.",
+    "noSupplier": "Dhiyeessaan hin beekamu",
+    "until": "{date}, {days, plural, =0 {har'a guyyaa dhumaa} other {guyyaa # hafe}}",
+    "ask": "Dhiyeessaa gaafadhu",
+    "removedHeading": "Yeroon irra darbee kan ba'an",
+    "monthLabel": "Ji'a",
+    "previousMonth": "Ji'a darbe",
+    "nextMonth": "Ji'a itti aanu",
+    "removedEmpty": "Ji'a kana kan yeroon irra darbee ba'e hin jiru.",
+    "sheetTitle": "Qorichoota yeroon irra darbee kuusaa irraa ba'an",
+    "removedOn": "Guyyaa ba'e {date}",
+    "sheetTotal": "Kan kaffalameef",
+    "destroyedOn": "Guyyaa balleeffame ykn kenname",
+    "destroyedHow": "Akkamitti fi eessatti",
+    "responsible": "Faarmaasistii: maqaa fi mallattoo",
+    "witness": "Ragaa: maqaa fi mallattoo",
+    "print": "Waraqaa maxxansi"
   }
 }

@@ -128,7 +128,8 @@
     "priceCheck": "የዋጋ ፍተሻ",
     "slowStock": "የማይሸጡ",
     "shelfCount": "መደርደሪያ ቁጠር",
-    "recall": "ባች ፈልግ"
+    "recall": "ባች ፈልግ",
+    "expiredLink": "ጊዜያቸው ያለፈ መድኃኒቶች"
   },
   "receive": {
     "title": "ዕቃ መቀበያ",
@@ -1197,5 +1198,33 @@
     "nobody": "ማንም ጋር የለም። አልተሸጠም ወይም ሁሉም ተመልሷል።",
     "noName": "ስም የሌለው ሽያጭ",
     "sale": "ሽያጭ"
+  },
+  "expired": {
+    "title": "ጊዜያቸው ያለፈ መድኃኒቶች",
+    "intro": "ከመደርደሪያ መውጣት ያለባቸው፣ አቅራቢው ሊቀይራቸው የሚችሉ፣ እና የወጡት መዝገብ።",
+    "nowHeading": "ጊዜያቸው ያለፈ፣ ገና በክምችት የሚቆጠሩ",
+    "nowEmpty": "በመደርደሪያ ላይ ጊዜው ያለፈ የለም።",
+    "paid": "የተከፈለ {amount}",
+    "batch": "ባች {no}",
+    "since": "ጊዜው ያለፈው {date}",
+    "soonHeading": "በ3 ወር ውስጥ ጊዜያቸው የሚያልፍ",
+    "soonIntro": "አቅራቢው እሺ ሊል በሚችልበት ጊዜ ይጠይቁ። ብዙ ገንዘብ ያለበት ከላይ ነው።",
+    "soonEmpty": "በሚቀጥሉት 3 ወራት ጊዜው የሚያልፍ የለም።",
+    "noSupplier": "አቅራቢው አይታወቅም",
+    "until": "{date}፣ {days, plural, =0 {ዛሬ የመጨረሻው ቀን} other {# ቀን ቀርቷል}}",
+    "ask": "አቅራቢውን ይጠይቁ",
+    "removedHeading": "ጊዜያቸው አልፎ የወጡ",
+    "monthLabel": "ወር",
+    "previousMonth": "ያለፈው ወር",
+    "nextMonth": "የሚቀጥለው ወር",
+    "removedEmpty": "በዚህ ወር ጊዜው አልፎ የወጣ የለም።",
+    "sheetTitle": "ጊዜያቸው አልፎ ከመደርደሪያ የወጡ መድኃኒቶች",
+    "removedOn": "የወጣው {date}",
+    "sheetTotal": "የተከፈለባቸው",
+    "destroyedOn": "የተወገዱበት ወይም የተረከቡበት ቀን",
+    "destroyedHow": "እንዴት እና የት",
+    "responsible": "ፋርማሲስት፦ ስምና ፊርማ",
+    "witness": "ምስክር፦ ስምና ፊርማ",
+    "print": "ዝርዝሩን አትም"
   }
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
 import {
+  CalendarX2,
   ChevronDown,
   ClipboardList,
   Coins,
@@ -66,6 +67,7 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
           { href: "/stock/suppliers", label: t("suppliers"), icon: Users },
           { href: "/stock/count", label: t("shelfCount"), icon: ListChecks },
           { href: "/stock/prices", label: t("priceCheck"), icon: Coins },
+          { href: "/stock/expired", label: t("expiredLink"), icon: CalendarX2 },
           { href: "/stock/slow", label: t("slowStock"), icon: Hourglass },
           { href: "/stock/recall", label: t("recall"), icon: PackageSearch },
           { href: "/stock/dose-presets", label: tp("stockLink"), icon: Pill },

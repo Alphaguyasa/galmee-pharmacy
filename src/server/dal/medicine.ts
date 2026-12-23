@@ -93,7 +93,7 @@ export async function getMedicine(id: string): Promise<MedicineDTO | null> {
   };
 }
 
-async function memberNames(): Promise<Map<string, string>> {
+export async function memberNames(): Promise<Map<string, string>> {
   const supabase = await createClient();
   const { data } = await supabase.from("profiles").select("user_id, full_name");
   return new Map((data ?? []).map((p) => [p.user_id, p.full_name ?? ""]));
