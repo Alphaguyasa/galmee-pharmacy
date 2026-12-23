@@ -1226,5 +1226,15 @@
     "responsible": "Pharmacist: name and signature",
     "witness": "Witness: name and signature",
     "print": "Print the sheet"
+  },
+  "findSale": {
+    "title": "Find a sale",
+    "label": "Receipt number, medicine or customer",
+    "hint": "The number on the receipt finds any sale, for example 123. A name looks through the last {days} days.",
+    "find": "Find",
+    "results": "Sales found",
+    "more": "The {count} newest are shown. Type more of the name to see fewer.",
+    "noNumber": "There is no receipt {number}. Check the number on the paper.",
+    "none": "No sale found in the last {days} days."
   }
 }

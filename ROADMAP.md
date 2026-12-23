@@ -165,6 +165,10 @@
 - [x] Log out removes the kept screens from the phone, also those of anyone who was logged in before; until now the next person could open the last one's customers and takings in airplane mode
 - [x] Log out waits until sales recorded without a network are sent, so they never go out under the next person's name
 
+## M-receipt: somebody comes back with a paper, or without one
+
+- [x] Find a sale (from the till and the daily closing): the receipt number however it is typed (PS-000123, 123) opens the sale to reprint it or take it back; without the paper, a medicine or a customer's name lists the sales of the last 90 days, newest first
+
 ## M-customers: the credit book stays right
 
 - [x] Edit a customer (owner and managers): name, phone, credit limit and a note only the staff see; until now a wrong phone or an old limit could not be changed

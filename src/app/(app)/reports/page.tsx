@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
-import { CalendarDays, ChevronLeft, ChevronRight, Download, HandCoins } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, Download, HandCoins, ReceiptText } from "lucide-react";
 import { CashCount } from "@/components/reports/cash-count";
 import { ReportTabs } from "@/components/reports/report-tabs";
 import { checkRecentAuth, confirmPassword } from "@/actions/reauth";
@@ -29,7 +29,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
     .object({ day: z.string().refine((d) => isIsoDay(d) && d <= today).catch(today) })
     .parse({ day: today, ...(await searchParams) });
 
-  const [session, closing, sellers, overrides, daySales, cashMoves, t, tx, locale] = await Promise.all([
+  const [session, closing, sellers, overrides, daySales, cashMoves, t, tFind, tx, locale] = await Promise.all([
     getSession(),
     getDailyClosing(day),
     getClosingByStaff(day),
@@ -37,6 +37,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
     getSalesForDay(day),
     listCashMoves(day, day),
     getTranslations("reports"),
+    getTranslations("findSale"),
     getTranslations("export"),
     getLocale() as Promise<Locale>,
   ]);
@@ -236,6 +237,10 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
               {t("daySales")}
             </h2>
             <p className="text-sm text-muted-foreground">{t("daySalesHint")}</p>
+            <Link href="/sales" className="inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+              <ReceiptText className="size-4 shrink-0" aria-hidden />
+              {tFind("title")}
+            </Link>
           </div>
           <ListSheet>
             {daySales.map((s) => (

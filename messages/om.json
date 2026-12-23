@@ -1226,5 +1226,15 @@
     "responsible": "Faarmaasistii: maqaa fi mallattoo",
     "witness": "Ragaa: maqaa fi mallattoo",
     "print": "Waraqaa maxxansi"
+  },
+  "findSale": {
+    "title": "Gurgurtaa barbaadi",
+    "label": "Lakkoofsa nagahee, qoricha ykn maamila",
+    "hint": "Lakkoofsi nagahee irra jiru gurgurtaa kamiyyuu argata, fakkeenyaaf 123. Maqaan guyyoota {days} darban keessa barbaada.",
+    "find": "Barbaadi",
+    "results": "Gurgurtaa argaman",
+    "more": "Haaraa {count} qofatu mul'ata. Xiqqeessuuf maqaa dheeressaa barreessaa.",
+    "noNumber": "Nagaheen {number} hin jiru. Lakkoofsa waraqaa irra jiru mirkaneessaa.",
+    "none": "Guyyoota {days} darban keessatti gurgurtaan argame hin jiru."
   }
 }
