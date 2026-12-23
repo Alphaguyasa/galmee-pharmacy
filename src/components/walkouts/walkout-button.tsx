@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { PackageX, Undo2 } from "lucide-react";
 import { cancelWalkout, recordWalkout } from "@/actions/walkouts";
 import { Button } from "@/components/ui/button";
+import { steadily } from "@/lib/galmee/steady";
 
 type State = { kind: "idle" } | { kind: "logged"; id: string } | { kind: "undone" } | { kind: "error"; text: string };
 
@@ -18,18 +19,18 @@ export function WalkoutButton({ label, itemId, displayName }: { label: string; i
   const [pending, startTransition] = useTransition();
 
   function log() {
-    startTransition(async () => {
+    startTransition(steadily(async () => {
       const result = await recordWalkout({ label, itemId, qty: 1 });
       if (result.ok) setState({ kind: "logged", id: result.id });
       else setState({ kind: "error", text: t(result.code === "limit" ? "errorLimit" : "errorLog") });
-    });
+    }));
   }
 
   function undo(id: string) {
-    startTransition(async () => {
+    startTransition(steadily(async () => {
       const ok = await cancelWalkout(id);
       setState(ok ? { kind: "undone" } : { kind: "error", text: t("errorUndo") });
-    });
+    }));
   }
 
   if (state.kind === "logged") {

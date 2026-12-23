@@ -9,6 +9,7 @@ import { staffStrings, type StaffErrorKey, type StaffInvite, type StaffMember, t
 import { changeStaffActive, changeStaffRole, inviteStaff, revokeStaffInvite, signOutAllDevices } from "@/actions/staff";
 import { logout } from "@/actions/auth";
 import { confirmPassword } from "@/actions/reauth";
+import { steadily } from "@/lib/galmee/steady";
 
 /** Settings → Staff: the kit's staff list and invite sheet, wired to this app's server actions. */
 export function StaffScreen({
@@ -47,20 +48,20 @@ export function StaffScreen({
     setBusyUserId(userId);
     setListError(null);
     setNotice(null);
-    startTransition(async () => {
+    startTransition(steadily(async () => {
       const result = await run();
       setBusyUserId(null);
       if (!result.ok && result.code === "reauth") return setRetry(() => () => memberChange(userId, run));
       if (!result.ok) setListError(say(result.code));
       router.refresh();
-    });
+    }));
   }
 
   function signOutAll(userId: string) {
     setBusyUserId(userId);
     setListError(null);
     setNotice(null);
-    startTransition(async () => {
+    startTransition(steadily(async () => {
       const result = await signOutAllDevices(userId);
       setBusyUserId(null);
       if (!result.ok && result.code === "reauth") return setRetry(() => () => signOutAll(userId));
@@ -68,7 +69,7 @@ export function StaffScreen({
       // Signing yourself out ends this session too: clear its cookies and go to sign-in.
       if (result.data.self) return void (await logout());
       setNotice(s.signOutAllDone(result.data.devices));
-    });
+    }));
   }
 
   return (
@@ -118,20 +119,20 @@ export function StaffScreen({
         now={now}
         onCreate={(req: InviteRequest) => {
           setSheetError(null);
-          startTransition(async () => {
+          startTransition(steadily(async () => {
             const result = await inviteStaff(req);
             if (result.ok) setCreated(result.data);
             else setSheetError(say(result.code));
             router.refresh();
-          });
+          }));
         }}
         onRevoke={(id) => {
           setSheetError(null);
-          startTransition(async () => {
+          startTransition(steadily(async () => {
             const result = await revokeStaffInvite(id);
             if (!result.ok) setSheetError(say(result.code));
             router.refresh();
-          });
+          }));
         }}
         onReset={() => setCreated(null)}
       />

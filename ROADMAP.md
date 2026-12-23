@@ -166,6 +166,7 @@
 - [x] A payment on credit without a network: it waits on the phone behind the sales, the customer's page keeps saying so and counts it off, and it is recorded once when the internet is back; the first twelve customers of the credit list open without having been opened before
 - [x] Log out removes the kept screens from the phone, also those of anyone who was logged in before; until now the next person could open the last one's customers and takings in airplane mode
 - [x] Log out waits until sales recorded without a network are sent, so they never go out under the next person's name
+- [x] A broken connection never throws away what was typed in a form: the text stays, and the screen says whether it was sent or may already be saved
 
 ## M-receipt: somebody comes back with a paper, or without one
 

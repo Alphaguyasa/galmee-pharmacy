@@ -13,6 +13,7 @@ import { formatQty, itemName } from "@/lib/format";
 import { checkReceiveDrafts, remainingQty, type ReceiveDraft } from "@/lib/purchase-orders";
 import { cn } from "@/lib/utils";
 import type { OrderLineDTO } from "@/server/dal/purchasing";
+import { steadily } from "@/lib/galmee/steady";
 
 type Draft = Pick<ReceiveDraft, "qty" | "unitCost" | "batchNo" | "expiryDate">;
 
@@ -82,7 +83,7 @@ export function ReceiveOrderForm({ orderId, lines }: { orderId: string; lines: O
       });
     }
     const seen = Object.fromEntries(open.map((l) => [l.id, l.receivedQty]));
-    startTransition(async () => {
+    startTransition(steadily(async () => {
       const result = await receiveOrder({ orderId, seen, lines: check.lines });
       if (result.ok) {
         router.refresh();
@@ -104,7 +105,7 @@ export function ReceiveOrderForm({ orderId, lines }: { orderId: string; lines: O
         generic: "errorReceiveGeneric",
       } as const;
       setError({ message: t(key[result.code]) });
-    });
+    }));
   }
 
   return (

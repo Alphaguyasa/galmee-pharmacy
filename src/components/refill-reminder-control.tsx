@@ -6,6 +6,7 @@ import { BellPlus, BellRing, Check } from "lucide-react";
 import { previewRefillReminder, recordRefillConsent, sendRefillReminder } from "@/actions/refill-reminders";
 import { Sheet } from "@/components/galmee/sheet";
 import { Button } from "@/components/ui/button";
+import { steadily } from "@/lib/galmee/steady";
 
 type Props = {
   customerId: string;
@@ -47,11 +48,11 @@ export function RefillReminderControl({ customerId, itemId, customerName, consen
   const openSend = () => {
     setSheet("send");
     setPreview(null);
-    start(async () => {
+    start(steadily(async () => {
       const text = await previewRefillReminder({ customerId, itemId });
       if (text) setPreview(text);
       else fail("not_found");
-    });
+    }));
   };
 
   return (
@@ -78,11 +79,11 @@ export function RefillReminderControl({ customerId, itemId, customerName, consen
             className="h-12"
             disabled={pending}
             onClick={() =>
-              start(async () => {
+              start(steadily(async () => {
                 const r = await recordRefillConsent({ customerId, on: true });
                 if (r.ok) close();
                 else fail(r.code);
-              })
+              }))
             }
           >
             <Check className="size-4" aria-hidden />
@@ -103,13 +104,13 @@ export function RefillReminderControl({ customerId, itemId, customerName, consen
             className="h-12"
             disabled={pending || !preview}
             onClick={() =>
-              start(async () => {
+              start(steadily(async () => {
                 const r = await sendRefillReminder({ customerId, itemId });
                 if (r.ok) {
                   setNotice(r.channel === "sms" ? t("queuedSms") : t("queuedTelegram"));
                   close();
                 } else fail(r.code);
-              })
+              }))
             }
           >
             <BellRing className="size-4" aria-hidden />
@@ -121,11 +122,11 @@ export function RefillReminderControl({ customerId, itemId, customerName, consen
             className="h-11"
             disabled={pending}
             onClick={() =>
-              start(async () => {
+              start(steadily(async () => {
                 const r = await recordRefillConsent({ customerId, on: false });
                 if (r.ok) close();
                 else fail(r.code);
-              })
+              }))
             }
           >
             {t("consentStop")}
@@ -145,14 +146,14 @@ export function RefillConsentCard({ customerId, customerName, consented }: { cus
   const [pending, start] = useTransition();
 
   const save = (next: boolean) =>
-    start(async () => {
+    start(steadily(async () => {
       const r = await recordRefillConsent({ customerId, on: next });
       if (r.ok) {
         setOn(next);
         setAsking(false);
         setError(null);
       } else setError(t(`reminderError.${r.code}` as "reminderError.generic"));
-    });
+    }));
 
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border bg-card p-3">

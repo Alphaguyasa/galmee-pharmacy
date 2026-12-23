@@ -11,6 +11,7 @@ import type { Locale } from "@/i18n/config";
 import { formatBirr } from "@/lib/format";
 import { ITEM_UNITS } from "@/lib/item-units";
 import { margin } from "@/lib/medicine";
+import { steady } from "@/lib/galmee/steady";
 
 export type ItemFormValues = {
   id: string;
@@ -68,7 +69,7 @@ export function MarginLine({ price, cost }: { price: number; cost: number }) {
 export function ItemForm({ item }: { item?: ItemFormValues }) {
   const t = useTranslations("newItem");
   const tStock = useTranslations("stock");
-  const [state, action, pending] = useActionState(item ? editItem : addItem, INITIAL);
+  const [state, action, pending] = useActionState(steady(item ? editItem : addItem), INITIAL);
   const [price, setPrice] = useState(item ? String(item.price) : "");
   const [cost, setCost] = useState(item ? String(item.cost) : "");
   const units: readonly string[] =

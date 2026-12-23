@@ -29,6 +29,7 @@ import {
   type DoseField,
 } from "@/lib/galmee/dose-label";
 import { cn } from "@/lib/utils";
+import { steadily } from "@/lib/galmee/steady";
 
 const LANG_NAMES: Record<Locale, string> = {
   am: "አማርኛ",
@@ -105,7 +106,7 @@ export function DoseLabelForm({
       setError(bad);
       return;
     }
-    startTransition(async () => {
+    startTransition(steadily(async () => {
       const result = await saveDoseLabel({
         saleId,
         saleLineId,
@@ -118,7 +119,7 @@ export function DoseLabelForm({
       }
       setSaved(true);
       printReceipt(document.getElementById(`${id}-label`));
-    });
+    }));
   }
 
   return (

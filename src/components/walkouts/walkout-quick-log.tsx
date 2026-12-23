@@ -8,6 +8,7 @@ import { recordWalkout } from "@/actions/walkouts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { steadily } from "@/lib/galmee/steady";
 
 /** Log a request by typing its name, for asks remembered after the customer left. */
 export function WalkoutQuickLog() {
@@ -24,7 +25,7 @@ export function WalkoutQuickLog() {
       setNote({ tone: "error", text: t("errorEmpty") });
       return;
     }
-    startTransition(async () => {
+    startTransition(steadily(async () => {
       const result = await recordWalkout({ label: name, qty: 1 });
       if (result.ok) {
         setLabel("");
@@ -33,7 +34,7 @@ export function WalkoutQuickLog() {
       } else {
         setNote({ tone: "error", text: t(result.code === "limit" ? "errorLimit" : "errorLog") });
       }
-    });
+    }));
   }
 
   return (

@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 import { PriceAlerts, type PriceAlertRow } from "@/components/stock/price-alerts";
 import { pricesAfterDelivery, usualMarkup } from "@/lib/price-check";
 import type { ReceivableItemDTO, SupplierDTO } from "@/server/dal/purchasing";
+import { steadily } from "@/lib/galmee/steady";
 
 type Line = {
   key: string;
@@ -128,7 +129,7 @@ export function ReceiveForm({
       setError(t("errorSupplierName"));
       return;
     }
-    startTransition(async () => {
+    startTransition(steadily(async () => {
       const result = await addSupplier(supplierDraft);
       if (result.ok) {
         setSuppliers((list) => [...list, result.supplier].sort((a, b) => a.name.localeCompare(b.name)));
@@ -144,7 +145,7 @@ export function ReceiveForm({
               : t("errorGeneric"),
         );
       }
-    });
+    }));
   }
 
   function addLine() {
@@ -170,7 +171,7 @@ export function ReceiveForm({
     if (lines.length === 0) return setError(ordering ? tOrders("errorNoLines") : t("errorNoLines"));
     if (lines.some((line) => !Number.isFinite(line.qty) || line.qty <= 0)) return setError(t("errorQty"));
     if (ordering) {
-      startTransition(async () => {
+      startTransition(steadily(async () => {
         const result = await placeOrder({
           supplierId,
           clientRef,
@@ -183,10 +184,10 @@ export function ReceiveForm({
           const key = { forbidden: "errorForbidden", notFound: "errorNotFound", generic: "errorGeneric" } as const;
           setError(tOrders(key[result.code]));
         }
-      });
+      }));
       return;
     }
-    startTransition(async () => {
+    startTransition(steadily(async () => {
       const result = await receiveDelivery({
         supplierId,
         clientRef,
@@ -215,7 +216,7 @@ export function ReceiveForm({
         } as const;
         setError(t(key[result.code]));
       }
-    });
+    }));
   }
 
   if (done) {

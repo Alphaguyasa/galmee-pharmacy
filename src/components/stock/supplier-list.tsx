@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { SupplierDetailDTO } from "@/server/dal/purchasing";
+import { steadily } from "@/lib/galmee/steady";
 
 type Draft = { name: string; phone: string; notes: string };
 const byName = (a: SupplierDetailDTO, b: SupplierDetailDTO) => a.name.localeCompare(b.name);
@@ -82,7 +83,7 @@ export function SupplierList({ initial }: { initial: SupplierDetailDTO[] }) {
       active: changes.active ?? s.active,
     };
     if (!next.name) return setMessage({ kind: "error", text: t("errorName") });
-    startTransition(async () => {
+    startTransition(steadily(async () => {
       const result = await saveSupplier(next);
       if (result.ok) {
         replace(result.supplier);
@@ -91,13 +92,13 @@ export function SupplierList({ initial }: { initial: SupplierDetailDTO[] }) {
       } else {
         setMessage({ kind: "error", text: t(errorKey[result.code]) });
       }
-    });
+    }));
   }
 
   function create() {
     setMessage(null);
     if (!newDraft.name.trim()) return setMessage({ kind: "error", text: t("errorName") });
-    startTransition(async () => {
+    startTransition(steadily(async () => {
       const result = await addSupplier({ name: newDraft.name, phone: newDraft.phone.trim() || undefined });
       if (!result.ok) return setMessage({ kind: "error", text: t(errorKey[result.code]) });
       const created: SupplierDetailDTO = { id: result.supplier.id, name: result.supplier.name, phone: newDraft.phone.trim() || null, notes: null, active: true };
@@ -110,7 +111,7 @@ export function SupplierList({ initial }: { initial: SupplierDetailDTO[] }) {
       setNewDraft({ name: "", phone: "", notes: "" });
       setAdding(false);
       setMessage({ kind: "ok", text: t("saved") });
-    });
+    }));
   }
 
   const active = suppliers.filter((s) => s.active);

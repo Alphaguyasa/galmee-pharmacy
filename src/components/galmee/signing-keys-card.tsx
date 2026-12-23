@@ -5,6 +5,7 @@ import { History, KeyRound, RefreshCw, ShieldCheck, ShieldOff } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { keyState, signingKeyStrings, sortSigningKeys, type SigningKeyRow } from "@/lib/galmee/signing-keys";
+import { steadily } from "@/lib/galmee/steady";
 import { ListRow, ListSheet } from "./list-row";
 import { ReauthSheet } from "./reauth-sheet";
 import { Sheet } from "./sheet";
@@ -46,7 +47,7 @@ export function SigningKeysCard({
 
   function run(action: () => Promise<Result>, done: string) {
     setMessage(null);
-    startTransition(async () => {
+    startTransition(steadily(async () => {
       const result = await action();
       if (result.ok) {
         setAsking(null);
@@ -57,7 +58,7 @@ export function SigningKeysCard({
       } else {
         setMessage({ tone: "error", text: result.code === "forbidden" ? s.notAllowed : s.error });
       }
-    });
+    }));
   }
 
   return (

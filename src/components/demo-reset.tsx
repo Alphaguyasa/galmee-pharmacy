@@ -5,11 +5,12 @@ import { useTranslations } from "next-intl";
 import { RotateCcw } from "lucide-react";
 import { resetDemoAction } from "@/actions/demo";
 import { Button } from "@/components/ui/button";
+import { steady } from "@/lib/galmee/steady";
 
 /** Before a visit: the practice pharmacy back to its starting state, after a second tap. */
 export function DemoReset() {
   const t = useTranslations("demoReset");
-  const [state, action, pending] = useActionState(resetDemoAction, undefined);
+  const [state, action, pending] = useActionState(steady(resetDemoAction), undefined);
   return (
     <details className="rounded-md border bg-card p-4 md:max-w-md">
       <summary className="flex min-h-10 cursor-pointer items-center gap-2 font-semibold">

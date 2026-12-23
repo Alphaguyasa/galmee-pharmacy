@@ -5,6 +5,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ServiceWorkerRegister } from "@/components/sw-register";
 import { parseTheme, THEME_COOKIE, themeColorFor } from "@/lib/galmee/theme";
 import { ethiopic, latin } from "./fonts";
+import { NotSent } from "@/components/galmee/not-sent";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -34,6 +35,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <body className="min-h-dvh">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
         <ServiceWorkerRegister />
+        <NotSent lang={locale} />
       </body>
     </html>
   );
