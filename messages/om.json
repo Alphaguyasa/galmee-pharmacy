@@ -473,11 +473,12 @@
     "slipTitle": "Cufiinsa maxxansi",
     "slipHint": "Dura sanduuqa lakkaa'aa: hammi fi garaagarummaan ni maxxanfama. Duwwaa yoo dhiifame bakki harkaan itti barreessan jira.",
     "slipPrint": "Waraqaa nagahee irratti maxxansi",
-    "slipReturned": "Kan deebi'eef kan kenname",
     "slipCounted": "Kan lakkaa'ame",
     "slipDifference": "Garaagarummaa",
     "slipClosedBy": "Kan cufe, mallattoo",
-    "slipCheckedBy": "Kan mirkaneesse, mallattoo"
+    "slipCheckedBy": "Kan mirkaneesse, mallattoo",
+    "slipReturnedCash": "Kan deebi'eef callaan kenname",
+    "slipReturnedOther": "Kan deebi'eef karaa biraan kenname"
   },
   "walkouts": {
     "title": "Gaafatame, hin jiru",

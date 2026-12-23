@@ -16,7 +16,8 @@ export type SlipData = {
   salesCount: number;
   methods: SlipLine[];
   credit: number;
-  returned: number;
+  /** Money given back for returns, the part from the drawer on its own line. */
+  returned: SlipLine[];
   moves: SlipLine[];
   drawer: number;
   sellers: { name: string; salesCount: number; total: number }[];
@@ -68,7 +69,9 @@ export function ClosingSlip({ data }: { data: SlipData }) {
             <Row key={m.label} label={m.label} value={birr(m.amount)} />
           ))}
           <Row label={t("creditGiven")} value={birr(data.credit)} />
-          {data.returned > 0 ? <Row label={t("slipReturned")} value={`−${birr(data.returned)}`} /> : null}
+          {data.returned.map((r) => (
+            <Row key={r.label} label={r.label} value={signed(r)} />
+          ))}
         </dl>
         {data.moves.length > 0 ? (
           <dl className="grid gap-1 border-t pt-2">

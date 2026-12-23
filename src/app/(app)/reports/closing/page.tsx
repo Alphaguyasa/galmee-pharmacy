@@ -46,7 +46,10 @@ export default async function ClosingSlipPage({ searchParams }: { searchParams: 
             .filter((r) => r.method !== "credit" && (r.method === "cash" || r.salesCollected + r.repayments > 0))
             .map((r) => ({ label: t(`methods.${r.method}`), amount: Math.round((r.salesCollected + r.repayments) * 100) / 100 })),
           credit: closing.creditGiven,
-          returned: closing.returns.moneyBack,
+          returned: [
+            { label: t("slipReturnedCash"), amount: closing.returns.cashBack, minus: true },
+            { label: t("slipReturnedOther"), amount: Math.round((closing.returns.moneyBack - closing.returns.cashBack) * 100) / 100, minus: true },
+          ].filter((r) => r.amount > 0),
           moves: [
             ...(moved.cashIn > 0 ? [{ label: s.kind.float, amount: moved.cashIn }] : []),
             ...(moved.cashOut > 0 ? [{ label: s.title, amount: moved.cashOut, minus: true }] : []),

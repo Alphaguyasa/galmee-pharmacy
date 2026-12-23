@@ -473,11 +473,12 @@
     "slipTitle": "መዝጊያውን አትም",
     "slipHint": "መጀመሪያ መሳቢያውን ይቁጠሩ፤ መጠኑና ልዩነቱም ይታተማል። ባዶ ከተተወ በእጅ የሚጻፍበት ቦታ አለ።",
     "slipPrint": "በደረሰኝ ወረቀት አትም",
-    "slipReturned": "ለተመለሱ የተመለሰ ገንዘብ",
     "slipCounted": "የተቆጠረ",
     "slipDifference": "ልዩነት",
     "slipClosedBy": "የዘጋው፣ ፊርማ",
-    "slipCheckedBy": "ያረጋገጠው፣ ፊርማ"
+    "slipCheckedBy": "ያረጋገጠው፣ ፊርማ",
+    "slipReturnedCash": "ለተመለሱ በጥሬ ገንዘብ የተመለሰ",
+    "slipReturnedOther": "ለተመለሱ በሌላ መንገድ የተመለሰ"
   },
   "walkouts": {
     "title": "የተጠየቁ ግን የሌሉ",

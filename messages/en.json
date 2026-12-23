@@ -473,11 +473,12 @@
     "slipTitle": "Print the closing",
     "slipHint": "Count the drawer first: the amount and the difference are printed too. Left empty, there is room to write them.",
     "slipPrint": "Print on the receipt roll",
-    "slipReturned": "Given back for returns",
     "slipCounted": "Counted",
     "slipDifference": "Difference",
     "slipClosedBy": "Closed by, signature",
-    "slipCheckedBy": "Checked by, signature"
+    "slipCheckedBy": "Checked by, signature",
+    "slipReturnedCash": "Given back in cash for returns",
+    "slipReturnedOther": "Given back another way for returns"
   },
   "walkouts": {
     "title": "Asked for, not in stock",
