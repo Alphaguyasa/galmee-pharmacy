@@ -366,17 +366,12 @@
     "heldGone": "Kuusaa keessa hin jiran, gurgurtaa kana irraa baafamaniiru: {names}.",
     "heldChanged": "Erga sanaa gatiin ykn kuusaan jijjiirameera: maallaqa fudhachuu dura ida'ama ilaalaa.",
     "unanswered": "Gurgurtaan kun ergameera garuu deebiin hin dhufne. Ammas galmeessaa: yeroo lama hin galmaa'u.",
-    "change": {
-      "given": "Maallaqa kenname (filannoo)",
-      "birr": "qarshii",
-      "back": "Deebii",
-      "missing": "{amount} hir'ata"
-    },
     "paidNow": {
       "label": "Amma kan kaffalamu (filannoo)",
       "how": "Akkaataa kaffaltii",
       "rest": "{amount} liqii ta'a",
-      "wrong": "Hamma amma kaffalame mirkaneessaa."
+      "wrong": "Hamma amma kaffalame mirkaneessaa.",
+      "birr": "qarshii"
     },
     "errorpaidInFull": "Kun gurgurtaa guutuu haguuga: bakka liqii maallaqa callaa ykn kaffaltii biraa filadhaa."
   },

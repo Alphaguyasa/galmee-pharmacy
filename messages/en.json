@@ -366,17 +366,12 @@
     "heldGone": "No longer in stock, taken off this sale: {names}.",
     "heldChanged": "A price or the stock has changed since: check the total before you take the money.",
     "unanswered": "This sale was sent but no answer came. Tap Record sale again: it is never recorded twice.",
-    "change": {
-      "given": "Cash given (optional)",
-      "birr": "birr",
-      "back": "Give back",
-      "missing": "{amount} is missing"
-    },
     "paidNow": {
       "label": "Paid now (optional)",
       "how": "Paid how",
       "rest": "{amount} goes on credit",
-      "wrong": "Check the amount paid now."
+      "wrong": "Check the amount paid now.",
+      "birr": "birr"
     },
     "errorpaidInFull": "That covers the whole sale: choose Cash or another payment instead of Credit."
   },

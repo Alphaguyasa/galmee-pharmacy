@@ -1,6 +1,7 @@
 /**
  * Change at the till. Only an aid for the person at the counter: nothing of it is recorded, the drawer figure comes
  * from the sale. Worked out in santim so 0.1 + 0.2 never shows up in somebody's change.
+ * Self-contained on purpose: other Galmee apps copy src/lib/galmee unchanged.
  */
 
 /** Sums people make up from 10, 50, 100 and 200 birr notes. */
@@ -33,4 +34,14 @@ export function likelyGiven(total: number, max = 4): number[] {
     if (santim(up) !== santim(total)) sums.add(up);
   }
   return [...sums].sort((a, b) => a - b).slice(0, max);
+}
+
+const STRINGS = {
+  en: { given: "Cash given (optional)", birr: "birr", back: "Give back", missing: (amount: string) => `${amount} is missing` },
+  am: { given: "የተቀበሉት ጥሬ ገንዘብ (አማራጭ)", birr: "ብር", back: "መልስ", missing: (amount: string) => `${amount} ይጎድላል` },
+  om: { given: "Maallaqa kenname (filannoo)", birr: "qarshii", back: "Deebii", missing: (amount: string) => `${amount} hir'ata` },
+};
+
+export function changeStrings(lang: string) {
+  return STRINGS[lang === "am" || lang === "om" ? lang : "en"];
 }

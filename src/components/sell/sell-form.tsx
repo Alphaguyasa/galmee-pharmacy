@@ -13,7 +13,7 @@ import { Label } from "@/components/ui/label";
 import { BarcodeScanner } from "./barcode-scanner";
 import { MicButton } from "@/components/galmee/mic-button";
 import { readSpokenSale } from "@/actions/voice";
-import { CashGiven } from "./cash-given";
+import { CashGiven } from "@/components/galmee/cash-given";
 import { CourseCalculator } from "./course-calculator";
 import { HeldSales } from "./held-sales";
 import { PaidNow, isPaidMethod, type PaidMethod } from "./paid-now";
@@ -718,7 +718,7 @@ export function SellForm({
           />
         ) : null}
 
-        {payment === "cash" && cart.length > 0 ? <CashGiven key={clientRef} total={total} locale={locale} /> : null}
+        {payment === "cash" && cart.length > 0 ? <CashGiven key={clientRef} total={total} lang={locale} birr={(n) => formatBirr(n, locale)} /> : null}
 
         {over !== null && canOverride && payment === "credit" ? (
           <div className="grid gap-2 rounded-md border border-owed/40 bg-owed/5 p-3">

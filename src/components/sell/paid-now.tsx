@@ -40,7 +40,7 @@ export function PaidNow({
     <div className="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-x-3 gap-y-1.5">
       <Label htmlFor={`${id}-amount`}>{t("paidNow.label")}</Label>
       <Label htmlFor={`${id}-method`}>{t("paidNow.how")}</Label>
-      <BirrInput id={`${id}-amount`} unitLabel={t("change.birr")} disabled={disabled} value={text} onChange={(e) => onText(e.target.value)} aria-describedby={`${id}-rest`} />
+      <BirrInput id={`${id}-amount`} unitLabel={t("paidNow.birr")} disabled={disabled} value={text} onChange={(e) => onText(e.target.value)} aria-describedby={`${id}-rest`} />
       <select
         id={`${id}-method`}
         className="h-12 w-full rounded-md border bg-background px-3"
