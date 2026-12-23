@@ -6,6 +6,7 @@ import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { CancelOrderButton } from "@/components/orders/cancel-order-button";
 import { OrderStatusBadge } from "@/components/orders/order-status";
 import { OrderMessage } from "@/components/orders/order-message";
+import { buttonVariants } from "@/components/ui/button";
 import { PriceAlerts } from "@/components/stock/price-alerts";
 import { pricesAfterDelivery } from "@/lib/price-check";
 import { ReceiveOrderForm } from "@/components/orders/receive-order-form";
@@ -14,17 +15,19 @@ import type { MessageLang } from "@/lib/supplier-order-message";
 import type { Locale } from "@/i18n/config";
 import { daysBetween, formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr, formatQty, itemName } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import { getPurchaseOrder } from "@/server/dal/purchasing";
 import { getPriceCheck } from "@/server/dal/shelf";
+import { hasSupplierBook } from "@/server/dal/supplier-debts";
 import { getSession } from "@/server/dal/session";
 
-export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function OrderPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ arrived?: string }> }) {
   const { profile, tenant } = await getSession();
   if (profile.role !== "owner" && profile.role !== "manager") redirect("/stock");
   const parsed = z.uuid().safeParse((await params).id);
   if (!parsed.success) notFound();
 
-  const [order, t, tStock, locale, stockAm, stockOm, stockEn] = await Promise.all([
+  const [order, t, tStock, locale, stockAm, stockOm, stockEn, supplierBook, tDebts, { arrived: cost }] = await Promise.all([
     getPurchaseOrder(parsed.data),
     getTranslations("orders"),
     getTranslations("stock"),
@@ -32,6 +35,9 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
     getTranslations({ locale: "am", namespace: "stock" }),
     getTranslations({ locale: "om", namespace: "stock" }),
     getTranslations({ locale: "en", namespace: "stock" }),
+    hasSupplierBook(),
+    getTranslations("supplierDebts"),
+    searchParams,
   ]);
   if (!order) notFound();
   // The order text in each language, built here so the supplier's language can be picked on the phone.
@@ -130,6 +136,12 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
           ))}
         </ListSheet>
       </section>
+
+      {supplierBook && cost && /^\d{1,9}\.\d{2}$/.test(cost) ? (
+        <Link href={`/stock/suppliers/${order.supplierId}/entry?kind=bill&amount=${cost}`} className={cn(buttonVariants({ size: "lg", variant: "outline" }), "h-auto min-h-12 whitespace-normal")}>
+          {tDebts("onCredit")}
+        </Link>
+      ) : null}
 
       <PriceAlerts rows={priceAlerts} />
 

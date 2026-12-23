@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dueState, sortSuppliers, supplierBook, supplierError, supplierTotals, type SupplierEntry } from "./supplier-book";
+import { dueCounts, dueState, sortSuppliers, supplierBook, supplierError, supplierTotals, type SupplierEntry } from "./supplier-book";
 
 const entry = (id: string, kind: "bill" | "payment", amount: number, day: string, more: Partial<SupplierEntry> = {}): SupplierEntry => ({
   id, kind, amount, day, createdAt: `${day}T08:00:00Z`, dueDay: null, method: kind === "payment" ? "cash" : null, note: null, voidReason: null, ...more,
@@ -29,6 +29,9 @@ describe("who to pay first", () => {
   it("the first day to pay comes first, the paid ones last", () => {
     const list = [s("Zero", 0, null), s("No day", 900, null), s("Later", 10, "2027-01-05"), s("Ahead", -50, null), s("Late", 5, "2026-12-01")];
     expect(sortSuppliers(list).map((x) => x.name)).toEqual(["Late", "Later", "No day", "Ahead", "Zero"]);
+  });
+  it("counts who is late and who comes due this week", () => {
+    expect(dueCounts([s("a", 5, "2026-12-01"), s("b", 5, "2026-12-24"), s("c", 5, "2026-12-30"), s("d", 0, "2026-12-01"), s("e", 5, null)], "2026-12-23", "2026-12-30")).toEqual({ late: 1, soon: 2 });
   });
   it("money paid ahead to one does not hide what is owed to another", () => {
     expect(supplierTotals([{ balance: 100.1 }, { balance: 200.2 }, { balance: -300 }, { balance: 0 }])).toEqual({ owed: 300.3, owedTo: 2, ahead: 300 });

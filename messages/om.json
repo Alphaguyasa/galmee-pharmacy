@@ -1333,6 +1333,8 @@
     "dueRemove": "Guyyaa deebisu malee",
     "onCredit": "Hanga ammaatti hin kaffalamne? Liqaa isaa galmeessaa",
     "method": "Haala kaffaltii",
-    "owedList": "Dura eenyuuf akka kaffalamu"
+    "owedList": "Dura eenyuuf akka kaffalamu",
+    "homeLate": "{count, plural, other {Dhiyeessitoota # guyyaan kaffaltii isaanii darbe}}",
+    "homeSoon": "{count, plural, other {Torban kana kan kaffalaman #}}"
   }
 }

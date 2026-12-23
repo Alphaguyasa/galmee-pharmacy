@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { CalendarDays, ChevronRight, Send, Users } from "lucide-react";
+import { CalendarDays, ChevronRight, HandCoins, Send, Users } from "lucide-react";
 import { closeDay } from "@/actions/day-close";
 import { DayCloseCard } from "@/components/galmee/day-close-card";
 import { HolidayAhead } from "@/components/galmee/holiday-ahead";
@@ -10,17 +10,19 @@ import { ThemeSetting } from "@/components/galmee/theme-setting";
 import { addisDay } from "@/lib/galmee/eth-calendar";
 import { buildHolidayChecklist, nextHolidayToPlan } from "@/lib/galmee/holiday-checklist";
 import type { Locale } from "@/i18n/config";
-import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { formatEthiopianDate, shiftIsoDay } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/format";
 import { getSession } from "@/server/dal/session";
 import { getDayCloseOverview } from "@/server/dal/day-close";
 import { getHolidayHistory } from "@/server/dal/holiday-history";
 import { getTodaySummary } from "@/server/dal/reports";
+import { dueCounts, SOON_DAYS } from "@/lib/supplier-book";
+import { listSupplierBalances } from "@/server/dal/supplier-debts";
 import { getExpiryTotals } from "@/server/dal/stock";
 
 export default async function HomePage() {
   const addisToday = addisDay();
-  const [{ profile, tenant }, totals, today, dayClose, t, tCommon, tStock, tReports, tCustomers, locale] = await Promise.all([
+  const [{ profile, tenant }, totals, today, dayClose, t, tCommon, tStock, tReports, tCustomers, locale, suppliers, tDebts] = await Promise.all([
     getSession(),
     getExpiryTotals(),
     getTodaySummary(),
@@ -31,7 +33,10 @@ export default async function HomePage() {
     getTranslations("reports"),
     getTranslations("customers"),
     getLocale() as Promise<Locale>,
+    listSupplierBalances(),
+    getTranslations("supplierDebts"),
   ]);
+  const due = dueCounts(suppliers ?? [], addisToday, shiftIsoDay(addisToday, SOON_DAYS));
   const plan = nextHolidayToPlan(addisToday);
   const history = plan ? await getHolidayHistory(plan.window, locale) : null;
   const checklist =
@@ -84,6 +89,16 @@ export default async function HomePage() {
           figure={formatBirr(today.owed, locale)}
         />
       </div>
+
+      {due.late + due.soon > 0 ? (
+        <Link href="/stock/suppliers" className={`flex min-h-12 items-center gap-3 rounded-lg border px-4 py-3 font-semibold md:max-w-md ${due.late > 0 ? "border-owed/50 bg-owed/5 text-owed" : "border-border"}`}>
+          <HandCoins className="size-5 shrink-0" aria-hidden />
+          <span className="min-w-0 flex-1">
+            {[due.late > 0 ? tDebts("homeLate", { count: due.late }) : null, due.soon > 0 ? tDebts("homeSoon", { count: due.soon }) : null].filter(Boolean).join(" · ")}
+          </span>
+          <ChevronRight className="size-5 shrink-0" aria-hidden />
+        </Link>
+      ) : null}
 
       {dayClose ? (
         <DayCloseCard

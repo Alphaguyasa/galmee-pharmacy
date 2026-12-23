@@ -242,6 +242,7 @@ export type OrderLineDTO = {
 export type OrderDetailDTO = Omit<OrderSummaryDTO, "totals"> & {
   notes: string | null;
   /** The supplier's phone as saved on the suppliers screen, for the "send the order" links. */
+  supplierId: string;
   supplierPhone: string | null;
   totals: OrderTotals;
   lines: OrderLineDTO[];
@@ -409,6 +410,7 @@ export async function getPurchaseOrder(id: string): Promise<OrderDetailDTO | nul
   return {
     id: order.id,
     supplierName: names.get(order.supplier_id) ?? "",
+    supplierId: order.supplier_id,
     supplierPhone: supplier?.phone ?? null,
     status: order.status as OrderStatus,
     expectedDate: order.expected_date,

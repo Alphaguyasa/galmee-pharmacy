@@ -1333,6 +1333,8 @@
     "dueRemove": "ቀን አያስፈልግም",
     "onCredit": "ገና አልተከፈለም? ዕዳውን ይመዝግቡ",
     "method": "የክፍያ መንገድ",
-    "owedList": "መጀመሪያ ለማን እንደሚከፈል"
+    "owedList": "መጀመሪያ ለማን እንደሚከፈል",
+    "homeLate": "{count, plural, other {# አቅራቢዎች የመክፈያ ቀናቸው አልፏል}}",
+    "homeSoon": "{count, plural, other {በዚህ ሳምንት የሚከፈሉ #}}"
   }
 }

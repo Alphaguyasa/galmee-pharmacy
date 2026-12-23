@@ -48,6 +48,12 @@ export function sortSuppliers<T extends SupplierBalance>(list: readonly T[]): T[
   );
 }
 
+/** How many suppliers are past their day to pay, and how many come due soon. */
+export function dueCounts(list: readonly { balance: number; nextDue: string | null }[], today: string, soonDay: string): { late: number; soon: number } {
+  const states = list.map((s) => dueState(s.balance, s.nextDue, today, soonDay));
+  return { late: states.filter((x) => x === "late").length, soon: states.filter((x) => x === "soon").length };
+}
+
 /** What is owed in all, and what was paid ahead. One supplier's advance does not make another's bill smaller. */
 export function supplierTotals(list: readonly { balance: number }[]): { owed: number; owedTo: number; ahead: number } {
   let owed = 0;

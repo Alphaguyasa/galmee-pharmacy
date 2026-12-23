@@ -1333,6 +1333,8 @@
     "dueRemove": "No pay-back day",
     "onCredit": "Not paid yet? Write down what you owe",
     "method": "Way of paying",
-    "owedList": "Whom to pay first"
+    "owedList": "Whom to pay first",
+    "homeLate": "{count, plural, one {# supplier should have been paid} other {# suppliers should have been paid}}",
+    "homeSoon": "{count, plural, one {# to pay this week} other {# to pay this week}}"
   }
 }

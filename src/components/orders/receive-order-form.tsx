@@ -86,6 +86,9 @@ export function ReceiveOrderForm({ orderId, lines }: { orderId: string; lines: O
     startTransition(steadily(async () => {
       const result = await receiveOrder({ orderId, seen, lines: check.lines });
       if (result.ok) {
+        // What just came in, for the supplier book: the order itself only knows the sum of all deliveries.
+        const cost = check.lines.reduce((sum, l) => sum + Math.round(l.qty * l.unitCost * 100), 0) / 100;
+        router.replace(cost > 0 ? `/stock/orders/${orderId}?arrived=${cost.toFixed(2)}` : `/stock/orders/${orderId}`);
         router.refresh();
         return;
       }

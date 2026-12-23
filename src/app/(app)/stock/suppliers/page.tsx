@@ -52,7 +52,7 @@ export default async function SuppliersPage() {
             tone={totals.owed > 0 ? "owed" : "band"}
             label={td("title")}
             figure={formatBirr(totals.owed, locale)}
-            sub={[td("owedTo", { count: totals.owedTo }), totals.ahead > 0 ? td("aheadTotal", { amount: formatBirr(totals.ahead, locale) }) : null].filter(Boolean).join(". ")}
+            sub={[td("owedTo", { count: totals.owedTo }), totals.ahead > 0 ? td("aheadTotal", { amount: formatBirr(totals.ahead, locale) }) : null].filter(Boolean).join(" · ")}
           />
           <h2 id="owed-heading" className="text-lg font-bold">
             {td("owedList")}
