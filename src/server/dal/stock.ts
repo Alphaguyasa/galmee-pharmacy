@@ -1,8 +1,10 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { addisToday } from "@/lib/ethiopian-date";
+import { takeReturnsOff } from "@/lib/net-of-returns";
 import { forecastStockOut, LEAD_DAYS, type StockForecast } from "@/lib/stock-forecast";
 import { chunks, readPages } from "@/lib/read-pages";
+import { getReturnsBySoldDay } from "./returns";
 import { getSession } from "./session";
 
 export const STOCK_FILTERS = ["all", "urgent", "expiring", "low"] as const;
@@ -94,8 +96,9 @@ export async function getStockForecasts(rows: { itemId: string; qtyOnHand: numbe
   const today = addisToday();
   const since = new Date(Date.parse(`${today}T00:00:00+03:00`) - 90 * 86_400_000).toISOString();
   const supabase = await createClient();
-  const reads = await Promise.all(
-    chunks(ids).map((some) =>
+  const reads = await Promise.all([
+    getReturnsBySoldDay(since),
+    Promise.all(chunks(ids).map((some) =>
       readPages(
         (from, to) =>
           supabase
@@ -108,20 +111,21 @@ export async function getStockForecasts(rows: { itemId: string; qtyOnHand: numbe
             .range(from, to),
         FORECAST_ROW_LIMIT,
       ),
-    ),
-  ).catch(() => null);
+    )),
+  ]).catch(() => null);
   // Half of the sales would make a wrong forecast, so it is all of them or no chips.
-  if (!reads || reads.some((r) => r.capped)) return {};
-  const data = reads.flatMap((r) => r.rows);
-  const sold = new Map<string, Map<string, number>>();
+  if (!reads || reads[1].some((r) => r.capped)) return {};
+  const data = reads[1].flatMap((r) => r.rows);
+  const gross = new Map<string, Map<string, number>>();
   for (const m of data) {
     const q = Number(m.qty);
     if (!(q > 0) || !m.item_id || !m.created_at) continue;
     const d = addisToday(new Date(m.created_at));
-    const perItem = sold.get(m.item_id) ?? new Map<string, number>();
+    const perItem = gross.get(m.item_id) ?? new Map<string, number>();
     perItem.set(d, (perItem.get(d) ?? 0) + q);
-    sold.set(m.item_id, perItem);
+    gross.set(m.item_id, perItem);
   }
+  const sold = takeReturnsOff(gross, reads[0]);
   const out: Record<string, StockForecast> = {};
   for (const r of rows) {
     const s = sold.get(r.itemId);

@@ -1,5 +1,6 @@
 import "server-only";
 import { buildBuyList, orderByRunOut, topSoldItemIds, type BuyList, type SoldLineInput } from "@/lib/buy-list";
+import { keptQty } from "@/lib/net-of-returns";
 import type { StockForecast } from "@/lib/stock-forecast";
 import { createClient } from "@/lib/supabase/server";
 import { readPages } from "@/lib/read-pages";
@@ -28,7 +29,7 @@ export async function getBuyList(
       (from, to) =>
         supabase
           .from("sales")
-          .select("id, sale_lines(item_id, qty)")
+          .select("id, sale_lines(item_id, qty, ph_sale_return_lines(qty))")
           .gte("created_at", since)
           .order("created_at", { ascending: false })
           .order("id")
@@ -37,7 +38,7 @@ export async function getBuyList(
     ),
   ]);
 
-  const sold: SoldLineInput[] = sales.rows.flatMap((s) => s.sale_lines.map((l) => ({ itemId: l.item_id, qty: Number(l.qty) })));
+  const sold: SoldLineInput[] = sales.rows.flatMap((s) => s.sale_lines.map((l) => ({ itemId: l.item_id, qty: keptQty(l) }))).filter((l) => l.qty > 0);
   const topIds = topSoldItemIds(sold);
 
   let stock: { itemId: string; names: { en: string; am: string | null; om: string | null }; qtyOnHand: number; reorderLevel: number }[] = [];

@@ -1,5 +1,6 @@
 import "server-only";
 import { addisToday } from "@/lib/ethiopian-date";
+import { keptQty } from "@/lib/net-of-returns";
 import { refillsDue, steadyRepeats, type Purchase, type RefillDue } from "@/lib/refills";
 import { createClient } from "@/lib/supabase/server";
 import { readPages } from "@/lib/read-pages";
@@ -25,7 +26,7 @@ async function readPurchases(now: Date, customerId?: string): Promise<{ purchase
   const { rows, capped } = await readPages((from, to) => {
     let q = supabase
       .from("sales")
-      .select("customer_id, created_at, sale_lines(item_id)")
+      .select("customer_id, created_at, sale_lines(item_id, qty, ph_sale_return_lines(qty))")
       .not("customer_id", "is", null)
       .gte("created_at", since);
     if (customerId) q = q.eq("customer_id", customerId);
@@ -33,7 +34,7 @@ async function readPurchases(now: Date, customerId?: string): Promise<{ purchase
   }, SALES_CAP);
   const purchases: Purchase[] = rows.flatMap((s) =>
     s.customer_id && s.created_at
-      ? s.sale_lines.filter((l) => l.item_id).map((l) => ({ customerId: s.customer_id!, itemId: l.item_id!, day: addisToday(new Date(s.created_at)) }))
+      ? s.sale_lines.filter((l) => l.item_id && keptQty(l) > 0).map((l) => ({ customerId: s.customer_id!, itemId: l.item_id!, day: addisToday(new Date(s.created_at)) }))
       : [],
   );
   return { purchases, today, capped };
