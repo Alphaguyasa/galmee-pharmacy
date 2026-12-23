@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
-import { CalendarDays, ChevronLeft, ChevronRight, Download } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, Download, HandCoins } from "lucide-react";
 import { CashCount } from "@/components/reports/cash-count";
 import { ReportTabs } from "@/components/reports/report-tabs";
 import { checkRecentAuth, confirmPassword } from "@/actions/reauth";
@@ -12,9 +12,11 @@ import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
+import { drawerCash, moveStrings, moveTotals } from "@/lib/galmee/cash-moves";
 import { addisToday, formatEthiopianDate, isIsoDay, shiftIsoDay } from "@/lib/ethiopian-date";
 import { formatAddisTime, formatBirr } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { listCashMoves } from "@/server/dal/cash-moves";
 import { getSession } from "@/server/dal/session";
 import { getClosingByStaff, getCreditOverrides, getDailyClosing, getSalesForDay, type ClosingRowDTO } from "@/server/dal/reports";
 
@@ -27,17 +29,23 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
     .object({ day: z.string().refine((d) => isIsoDay(d) && d <= today).catch(today) })
     .parse({ day: today, ...(await searchParams) });
 
-  const [session, closing, sellers, overrides, daySales, t, tx, locale] = await Promise.all([
+  const [session, closing, sellers, overrides, daySales, cashMoves, t, tx, locale] = await Promise.all([
     getSession(),
     getDailyClosing(day),
     getClosingByStaff(day),
     getCreditOverrides(day),
     getSalesForDay(day),
+    listCashMoves(day, day),
     getTranslations("reports"),
     getTranslations("export"),
     getLocale() as Promise<Locale>,
   ]);
   const isToday = day === today;
+  // Null while the database has no such table: then the closing counts as before.
+  const s = moveStrings(locale);
+  // Staff see only their own moves, so for them the whole drawer cannot be worked out: they get the link alone.
+  const moved = moveTotals(session.profile.role === "staff" ? [] : (cashMoves ?? []));
+  const drawer = drawerCash(closing.cashIn, moved);
   const credit = closing.rows.find((r) => r.method === "credit");
   const methodRows = closing.rows.filter(
     (r) => r.method !== "credit" && (ALWAYS_SHOWN.has(r.method) || r.salesCount > 0 || r.salesCollected + r.repayments > 0),
@@ -82,12 +90,31 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
         </button>
       </form>
 
+      {/* One figure for the drawer: with moves written down it already takes them off, and says how it was worked out. */}
       <MoneySummaryCard
-        tone="in"
+        tone={drawer < 0 ? "warn" : "in"}
         label={t("cashIn")}
-        figure={formatBirr(closing.cashIn, locale)}
-        sub={`${t("totalIn", { amount: formatBirr(closing.totalIn, locale) })} · ${t("salesCount", { count: closing.salesCount })}`}
+        figure={formatBirr(drawer, locale)}
+        sub={
+          moved.count === 0 ? (
+            `${t("totalIn", { amount: formatBirr(closing.totalIn, locale) })} · ${t("salesCount", { count: closing.salesCount })}`
+          ) : (
+            <span className="grid grid-cols-1 gap-0.5">
+              <span>{s.drawerHow(formatBirr(closing.cashIn, locale), formatBirr(moved.cashIn, locale), formatBirr(moved.cashOut, locale))}</span>
+              {drawer < 0 ? <span className="font-semibold">{s.drawerMinus}</span> : null}
+              <span>
+                {t("totalIn", { amount: formatBirr(closing.totalIn, locale) })} · {t("salesCount", { count: closing.salesCount })}
+              </span>
+            </span>
+          )
+        }
       />
+      {cashMoves !== null ? (
+        <Link href="/money-out" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-self-start whitespace-normal")}>
+          <HandCoins className="size-5" aria-hidden />
+          {s.link}
+        </Link>
+      ) : null}
       <MoneySummaryCard
         tone={closing.creditGiven > 0 ? "owed" : "band"}
         size="md"
@@ -228,7 +255,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
         </section>
       ) : null}
 
-      {isToday || closing.cashIn > 0 ? <CashCount key={day} expected={closing.cashIn} /> : null}
+      {isToday || closing.cashIn > 0 || moved.count > 0 ? <CashCount key={day} expected={Math.max(0, drawer)} /> : null}
 
       {session.profile.role === "owner" ? (
         <section aria-labelledby="export-all" className="grid gap-2 border-t border-border pt-5 md:max-w-md">

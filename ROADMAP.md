@@ -148,6 +148,7 @@
 
 ## M-returns: putting a sale right
 
+- [ ] Money out of the drawer: expenses by kind, what the owner took, what went to the bank and change put in, written down by whoever it happens to; the daily closing says what should be in the drawer, and the month's expenses add up per kind (screens built; switches on by itself with its table in the database)
 - [ ] Take a sale back from its receipt (owner and managers), all of it or some lines, with a reason: what the customer still owes from it comes off the debt first, the rest is given back by cash, Telebirr or bank; the boxes go back to the batches they came from, or not when they cannot be sold again. The sale and its receipt stay as they were (screens built; switches on by itself with the returns tables in the database)
 - [ ] Returns in the daily closing (money given back is off the drawer), week, month, CSV, Excel, earnings, customer statement and medicine history (built, same switch)
 - [x] A record that does not exist shows the "not found" page inside the app, with the menu around it
