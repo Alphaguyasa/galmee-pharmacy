@@ -199,6 +199,11 @@ export const shelfCountSchema = z.object({
     .max(1000),
 });
 
+const levelQty = z.number().finite().min(0).max(1_000_000);
+export const levelsSchema = z.object({
+  lines: z.array(z.object({ itemId: z.uuid(), expected: levelQty, level: levelQty })).min(1).max(1000),
+});
+
 export const walkoutSchema = z.object({
   label: z.string().trim().min(1).max(80),
   itemId: z.uuid().optional(),

@@ -85,6 +85,35 @@ export async function writeOffExpiredStock(itemId: string): Promise<boolean> {
 const FORECAST_ROW_LIMIT = 20_000;
 
 /**
+ * What was sold per medicine and Addis Ababa day in the last `days` days, returns taken off; every medicine, or only
+ * `ids`. Null when it could not be read completely: half of the sales would make a wrong forecast.
+ */
+export async function getSoldPerDay(days: number, ids?: string[]): Promise<Map<string, Map<string, number>> | null> {
+  const since = new Date(Date.parse(`${addisToday()}T00:00:00+03:00`) - days * 86_400_000).toISOString();
+  const supabase = await createClient();
+  const page = (some: string[] | null) =>
+    readPages(
+      (from, to) => {
+        const q = supabase.from("stock_movements").select("item_id, qty, created_at").eq("type", "out").gte("created_at", since);
+        return (some ? q.in("item_id", some) : q).order("id").range(from, to);
+      },
+      FORECAST_ROW_LIMIT,
+    );
+  const reads = await Promise.all([getReturnsBySoldDay(since), Promise.all((ids ? chunks(ids) : [null]).map(page))]).catch(() => null);
+  if (!reads || reads[1].some((r) => r.capped)) return null;
+  const gross = new Map<string, Map<string, number>>();
+  for (const m of reads[1].flatMap((r) => r.rows)) {
+    const q = Number(m.qty);
+    if (!(q > 0) || !m.item_id || !m.created_at) continue;
+    const d = addisToday(new Date(m.created_at));
+    const perItem = gross.get(m.item_id) ?? new Map<string, number>();
+    perItem.set(d, (perItem.get(d) ?? 0) + q);
+    gross.set(m.item_id, perItem);
+  }
+  return takeReturnsOff(gross, reads[0]);
+}
+
+/**
  * Stock-out forecasts for the rows on screen: items that, at the expected pace, run out within the lead time
  * (LEAD_DAYS). Reads only this business's sales movements of the last 90 days (RLS), grouped per Addis Ababa day.
  * A failed read just means no chips.
@@ -94,38 +123,8 @@ export async function getStockForecasts(rows: { itemId: string; qtyOnHand: numbe
   const ids = rows.filter((r) => r.qtyOnHand > 0).map((r) => r.itemId).filter(Boolean);
   if (ids.length === 0) return {};
   const today = addisToday();
-  const since = new Date(Date.parse(`${today}T00:00:00+03:00`) - 90 * 86_400_000).toISOString();
-  const supabase = await createClient();
-  const reads = await Promise.all([
-    getReturnsBySoldDay(since),
-    Promise.all(chunks(ids).map((some) =>
-      readPages(
-        (from, to) =>
-          supabase
-            .from("stock_movements")
-            .select("item_id, qty, created_at")
-            .eq("type", "out")
-            .gte("created_at", since)
-            .in("item_id", some)
-            .order("id")
-            .range(from, to),
-        FORECAST_ROW_LIMIT,
-      ),
-    )),
-  ]).catch(() => null);
-  // Half of the sales would make a wrong forecast, so it is all of them or no chips.
-  if (!reads || reads[1].some((r) => r.capped)) return {};
-  const data = reads[1].flatMap((r) => r.rows);
-  const gross = new Map<string, Map<string, number>>();
-  for (const m of data) {
-    const q = Number(m.qty);
-    if (!(q > 0) || !m.item_id || !m.created_at) continue;
-    const d = addisToday(new Date(m.created_at));
-    const perItem = gross.get(m.item_id) ?? new Map<string, number>();
-    perItem.set(d, (perItem.get(d) ?? 0) + q);
-    gross.set(m.item_id, perItem);
-  }
-  const sold = takeReturnsOff(gross, reads[0]);
+  const sold = await getSoldPerDay(90, ids);
+  if (!sold) return {};
   const out: Record<string, StockForecast> = {};
   for (const r of rows) {
     const s = sold.get(r.itemId);

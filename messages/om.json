@@ -129,7 +129,8 @@
     "slowStock": "Kan hin gurguramne",
     "shelfCount": "Shelfii lakkaa'i",
     "recall": "Baachii barbaadi",
-    "expiredLink": "Qorichoota yeroon irra darbe"
+    "expiredLink": "Qorichoota yeroon irra darbe",
+    "levelsLink": "Yoom akka bitamu"
   },
   "receive": {
     "title": "Meeshaa fudhachuu",
@@ -1247,5 +1248,26 @@
     "more": "Haaraa {count} qofatu mul'ata. Xiqqeessuuf maqaa dheeressaa barreessaa.",
     "noNumber": "Nagaheen {number} hin jiru. Lakkoofsa waraqaa irra jiru mirkaneessaa.",
     "none": "Guyyoota {days} darban keessatti gurgurtaan argame hin jiru."
+  },
+  "levels": {
+    "title": "Yoom akka bitamu",
+    "intro": "Akeekkachiisni kuusaa gadi aanaa, ergaan galgalaa fi tarreen bittaa qorichi yoom akka xiqqaate beekuu qabu. Kunneen gurgurtaa torban 8 darbanii irraa shallagaman. Ilaalaa, kan caalaatti beektan jijjiiraa, olkaa'aa.",
+    "rangeLabel": "Yeroo bittaa lama gidduu",
+    "days": "Guyyaa {days}",
+    "none": "Qorichi gurguramu hundi sadarkaa ta'u qaba.",
+    "unread": "Gurgurtaan amma dubbifamuu hin dandeenye. Irra deebi'aa yaalaa.",
+    "kind_none": "Sadarkaan hin jiru",
+    "kind_low": "Sadarkaan {level} gadi aanaa dha",
+    "kind_high": "Sadarkaan {level} ol aanaa dha",
+    "pace": "Torbanitti gara {qty} gurgurama",
+    "field": "Akeekkachiisa, {name}",
+    "include": "Kana olkaa'i",
+    "count": "Qorichoota {count}",
+    "save": "Sadarkaa {count} olkaa'i",
+    "saved": "Sadarkaan {count} olkaa'ameera.",
+    "errorinvalid": "Lakkoofsota mirkaneessaa: zeeroo gadi hin ta'u.",
+    "errorforbidden": "Sadarkaa jijjiiruu kan danda'an abbaa qabeenyaa ykn hoggantoota qofa.",
+    "errorchanged": "Muraasni nama biraan waan jijjiiramaniif akkuma jiranitti hafaniiru. Ilaaluuf fuula kana irra deebi'aa banaa.",
+    "errorgeneric": "Hundi hin olkaa'amne. Quunnamtii mirkaneessaatii irra deebi'aa yaalaa."
   }
 }

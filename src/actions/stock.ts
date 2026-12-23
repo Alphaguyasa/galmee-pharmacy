@@ -20,7 +20,7 @@ import {
 } from "@/server/dal/purchasing";
 import { getSession } from "@/server/dal/session";
 import { adjustBatch, setItemActive, updateItem } from "@/server/dal/medicine";
-import { setPrice } from "@/server/dal/shelf";
+import { setLevel, setPrice } from "@/server/dal/shelf";
 import { writeOffExpiredStock } from "@/server/dal/stock";
 import { adjustProblem } from "@/lib/medicine";
 import { chunks } from "@/lib/read-pages";
@@ -31,6 +31,7 @@ import {
   itemActiveSchema,
   itemIdSchema,
   itemSchema,
+  levelsSchema,
   orderIdSchema,
   priceChangeSchema,
   purchaseOrderSchema,
@@ -186,6 +187,24 @@ export async function changePrice(
     revalidatePath(`/stock/${parsed.data.itemId}`);
   }
   return result;
+}
+
+/** Saves the low-stock levels a person agreed to; says which went in. */
+export async function saveLevels(input: unknown): Promise<{ ok: boolean; code?: "invalid" | "forbidden" | "changed" | "generic"; saved: string[] }> {
+  const parsed = levelsSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "invalid", saved: [] };
+  if (!(await canManageStock())) return { ok: false, code: "forbidden", saved: [] };
+  const saved: string[] = [];
+  let changed = false;
+  for (const some of chunks(parsed.data.lines, 8)) {
+    const results = await Promise.all(some.map(setLevel));
+    results.forEach((r, i) => r === "ok" && saved.push(some[i].itemId));
+    changed ||= results.includes("changed");
+    if (results.includes("failed")) return { ok: false, code: "generic", saved };
+  }
+  revalidatePath("/stock");
+  revalidatePath("/");
+  return changed ? { ok: false, code: "changed", saved } : { ok: true, saved };
 }
 
 /** Hides a medicine that is no longer sold, or shows it again. */

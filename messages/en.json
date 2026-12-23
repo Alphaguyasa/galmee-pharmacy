@@ -129,7 +129,8 @@
     "slowStock": "Not selling",
     "shelfCount": "Count the shelf",
     "recall": "Find a batch",
-    "expiredLink": "Expired medicines"
+    "expiredLink": "Expired medicines",
+    "levelsLink": "When to restock"
   },
   "receive": {
     "title": "Receive stock",
@@ -1247,5 +1248,26 @@
     "more": "The {count} newest are shown. Type more of the name to see fewer.",
     "noNumber": "There is no receipt {number}. Check the number on the paper.",
     "none": "No sale found in the last {days} days."
+  },
+  "levels": {
+    "title": "When to restock",
+    "intro": "The low-stock warning, the evening message and the buy list need to know when a medicine is low. These are worked out from the sales of the last 8 weeks. Check them, change what you know better, and save.",
+    "rangeLabel": "Time between deliveries",
+    "days": "{days} days",
+    "none": "Every medicine that sells has a level that fits.",
+    "unread": "The sales could not be read just now. Try again.",
+    "kind_none": "No level yet",
+    "kind_low": "Level {level} is low",
+    "kind_high": "Level {level} is high",
+    "pace": "Sells about {qty} a week",
+    "field": "Warn at, {name}",
+    "include": "Save this one",
+    "count": "{count, plural, one {# medicine} other {# medicines}}",
+    "save": "{count, plural, one {Save # level} other {Save # levels}}",
+    "saved": "{count, plural, one {# level saved.} other {# levels saved.}}",
+    "errorinvalid": "Check the numbers: whole or decimal, not below zero.",
+    "errorforbidden": "Only the owner or a manager can change levels.",
+    "errorchanged": "Some were changed by somebody else meanwhile and were left as they are. Open the page again to see them.",
+    "errorgeneric": "Not everything was saved. Check your connection and try again."
   }
 }

@@ -5,7 +5,9 @@ import { readPages } from "@/lib/read-pages";
 import type { CountItem } from "@/lib/shelf-count";
 import { slowStock, type SlowItem } from "@/lib/slow-stock";
 import { createClient } from "@/lib/supabase/server";
+import { levelAdvice, SALES_DAYS, sortAdvice, type LevelAdvice, type LevelDays } from "@/lib/reorder-levels";
 import { getSession } from "./session";
+import { getSoldPerDay } from "./stock";
 
 /** More medicines than any pharmacy lists. */
 const ITEM_CAP = 10_000;
@@ -135,4 +137,45 @@ export async function listCountItems(): Promise<CountItem[]> {
         expiryDate: b.expiry_date,
       })),
     }));
+}
+
+export type LevelRowDTO = { id: string; names: Names; unit: string; price: number; level: number; advice: LevelAdvice };
+
+/** Medicines whose low-stock level is missing or far from what is sold. Null when the sales could not be read in full. */
+export async function getLevelCheck(days: LevelDays): Promise<LevelRowDTO[] | null> {
+  await getSession();
+  const today = addisToday();
+  const supabase = await createClient();
+  const [sold, { rows }] = await Promise.all([
+    getSoldPerDay(SALES_DAYS),
+    readPages(
+      (from, to) =>
+        supabase.from("items").select("id, name_en, name_am, name_om, unit, price, reorder_level, created_at").eq("active", true).order("id").range(from, to),
+      ITEM_CAP,
+    ),
+  ]);
+  if (!sold) return null;
+  return sortAdvice(
+    rows.flatMap((i) => {
+      const level = Number(i.reorder_level ?? 0);
+      const advice = levelAdvice({ level, sinceDay: i.created_at ? addisToday(new Date(i.created_at)) : "", sold: sold.get(i.id) ?? new Map() }, days, today);
+      return advice
+        ? [{ id: i.id, names: { en: i.name_en ?? "", am: i.name_am, om: i.name_om }, unit: i.unit ?? "", price: Number(i.price ?? 0), level, advice }]
+        : [];
+    }),
+  );
+}
+
+/** Changes only the low-stock level, and only if it is still the one the screen showed. */
+export async function setLevel(input: { itemId: string; expected: number; level: number }): Promise<"ok" | "changed" | "failed"> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("items")
+    .update({ reorder_level: input.level })
+    .eq("id", input.itemId)
+    .eq("reorder_level", input.expected)
+    .select("id")
+    .maybeSingle();
+  if (error) return "failed";
+  return data ? "ok" : "changed";
 }
