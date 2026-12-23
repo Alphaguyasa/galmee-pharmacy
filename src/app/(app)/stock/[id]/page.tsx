@@ -115,7 +115,13 @@ export default async function MedicinePage({ params }: { params: Promise<{ id: s
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="grid min-w-0 gap-0.5">
                         <p className="num font-semibold">{tStock("qty", { qty: formatQty(b.qty), unit })}</p>
-                        <p className="num text-sm break-all text-muted-foreground">{label}</p>
+                        {canManage && b.batchNo && b.batchNo.trim().length >= 2 ? (
+                          <Link href={`/stock/recall?batch=${encodeURIComponent(b.batchNo.trim())}`} prefetch={false} className="num -my-2 w-fit py-2 text-sm break-all underline underline-offset-4">
+                            {label}
+                          </Link>
+                        ) : (
+                          <p className="num text-sm break-all text-muted-foreground">{label}</p>
+                        )}
                         <p className="num text-sm text-muted-foreground">
                           {t("receivedOn", { date: formatEthiopianDate(b.receivedAt, locale) })}
                         </p>

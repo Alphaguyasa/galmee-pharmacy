@@ -8,7 +8,7 @@ import {
   EyeOff,
   Hourglass,
   ListChecks,
-  PackagePlus,
+  PackagePlus, PackageSearch,
   PackageX,
   Pill,
   Search,
@@ -67,6 +67,7 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
           { href: "/stock/count", label: t("shelfCount"), icon: ListChecks },
           { href: "/stock/prices", label: t("priceCheck"), icon: Coins },
           { href: "/stock/slow", label: t("slowStock"), icon: Hourglass },
+          { href: "/stock/recall", label: t("recall"), icon: PackageSearch },
           { href: "/stock/dose-presets", label: tp("stockLink"), icon: Pill },
           { href: "/stock/hidden", label: t("hiddenLink"), icon: EyeOff },
         ]

@@ -127,7 +127,8 @@
     "tools": "Tarreewwan, ajajaa fi meeshaalee",
     "priceCheck": "Sakatta'a gatii",
     "slowStock": "Kan hin gurguramne",
-    "shelfCount": "Shelfii lakkaa'i"
+    "shelfCount": "Shelfii lakkaa'i",
+    "recall": "Baachii barbaadi"
   },
   "receive": {
     "title": "Meeshaa fudhachuu",
@@ -1161,5 +1162,24 @@
       "paused": "Galmeessuun yeroof Galmeedhaan dhaabbateera. Maaloo nuuf bilbilaa.",
       "generic": "Hin olkaa'amne. Neetworkii ilaaliitii irra deebi'ii yaali."
     }
+  },
+  "recall": {
+    "title": "Baachii barbaadi",
+    "intro": "Baachiin tokko akka deebi'u yeroo ajajamu ykn waa'ee saanduqaa yeroo gaafatamu: baachicha irraa maal akka hafe, hammam akka gurgurame fi eenyu harka akka jiru.",
+    "label": "Lakkoofsa baachii ykn gartokkee isaa",
+    "find": "Barbaadi",
+    "none": "Baachiin lakkoofsa isaa keessaa \"{batch}\" qabu hin jiru.",
+    "batches": "Baachiiwwan",
+    "more": "Kan dhiyoo {count} qofa argisiisa. Lakkoofsicha irraa dabalataan barreessi.",
+    "received": "Kan gale {date}",
+    "leftHere": "{qty} hafe",
+    "takeOff": "Kan shelfii irratti hafe jira. Addatti kaa'i; sana booda qorichicha bantee sababa \"dhiyeessaaf deebi'e\" jedhuun lakkoofsa sirreessi.",
+    "left": "Shelfii irra",
+    "sold": "Kan gurgurame",
+    "withBuyers": "Kan bitattoota harka jiru",
+    "buyers": "Eenyu harka jira",
+    "nobody": "Nama harka hin jiru. Hin gurguramne ykn hundi deebi'eera.",
+    "noName": "Gurgurtaa maqaa hin qabne",
+    "sale": "Gurgurtaa"
   }
 }

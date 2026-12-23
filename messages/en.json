@@ -127,7 +127,8 @@
     "tools": "Lists, orders and tools",
     "priceCheck": "Price check",
     "slowStock": "Not selling",
-    "shelfCount": "Count the shelf"
+    "shelfCount": "Count the shelf",
+    "recall": "Find a batch"
   },
   "receive": {
     "title": "Receive stock",
@@ -1161,5 +1162,24 @@
       "paused": "Recording is paused by Galmee for now. Please call us.",
       "generic": "Not saved. Check the connection and try again."
     }
+  },
+  "recall": {
+    "title": "Find a batch",
+    "intro": "For a recall, or a question about a box: what is left of the batch, what was sold and who has it.",
+    "label": "Batch number, or part of it",
+    "find": "Find",
+    "none": "No batch with \"{batch}\" in its number.",
+    "batches": "Batches",
+    "more": "Showing the newest {count}. Type more of the number.",
+    "received": "Received {date}",
+    "leftHere": "{qty} left",
+    "takeOff": "Some is still on the shelf. Put it aside, then open the medicine and correct the count with the reason \"returned to the supplier\".",
+    "left": "On the shelf",
+    "sold": "Sold",
+    "withBuyers": "Still with buyers",
+    "buyers": "Who has it",
+    "nobody": "Nobody. None was sold, or all of it was brought back.",
+    "noName": "Sale without a name",
+    "sale": "Sale"
   }
 }

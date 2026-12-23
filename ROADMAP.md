@@ -171,6 +171,7 @@
 - [x] Count the shelf: search or scan a medicine and type what is there for each batch (the book's number stays hidden until the end); differences listed with their money before anything is saved; the count survives closing the page for three days; a batch sold from meanwhile is refused and asked again
 - [x] Not selling: medicines on the shelf with no sale for 60, 90 or 180 days, most money first, with the total sitting in them; new deliveries are not counted
 - [x] Stock screen opens on the money and the search: the nine lists and tools moved into one drawer
+- [x] Find a batch (Stock → Lists, orders and tools, or tap a batch number): for a recall, or a question about a box: what is left of it, the supplier, how much was sold, and who still has it with the phone number to call and the receipts; what was brought back is left out
 - [x] The till's offline list holds every medicine (it stopped at 500), a day's sales are listed completely (stopped at 200), and a long credit book can be opened further back (stopped at the last 100 lines without saying so)
 - [x] Long lists are read completely: the run-out forecast, buy list, holiday history, refills and item lists now read past the first 1000 rows (a busy pharmacy's forecast used only part of its sales)
 - [x] What the sales earned (Reports → week or month, owners and managers): sales minus what those exact batches cost, sales without a known cost kept apart, stock lost by reason (expired, damaged, lost, count), medicines sold at a loss and the ten that earned the most
