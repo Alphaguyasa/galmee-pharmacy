@@ -31,9 +31,18 @@ export function isKeepable(path: string): boolean {
   return !/\.[a-z0-9]{2,5}$/i.test(path);
 }
 
+// "/visits/7/certificate" is under "/visits/*/certificate"; "/visits/7" is not.
+export function isUnder(path: string, pattern: string): boolean {
+  const parts = path.split("/");
+  return pattern.split("/").every((want, i) => parts[i] !== undefined && (want === "*" ? parts[i] !== "" : parts[i] === want));
+}
+
 export type KeeperOptions = {
   /** Main screens to keep even if they were not opened yet, e.g. ["/", "/sell"]. */
   always: readonly string[];
+  // Screens never fetched a second time because opening them is recorded (a patient's card), with everything under
+  // them. A star stands for one part of the path: "/patients/*", "/visits/*/certificate".
+  skip?: readonly string[];
   target?: () => Messenger | null;
   now?: () => number;
   isOnline?: () => boolean;
@@ -44,6 +53,7 @@ export type KeeperOptions = {
 /** Decides which screens the worker should fetch now. One keeper per tab. */
 export function createPageKeeper({
   always,
+  skip = [],
   target = worker,
   now = Date.now,
   isOnline = () => navigator.onLine,
@@ -58,7 +68,7 @@ export function createPageKeeper({
       const wanted = savesData() ? always : [current, ...always];
       const paths = [...new Set(wanted)].filter((p) => {
         const last = keptAt.get(p);
-        return isKeepable(p) && (last === undefined || now() - last >= KEEP_AGAIN_MS);
+        return isKeepable(p) && !skip.some((s) => isUnder(p, s)) && (last === undefined || now() - last >= KEEP_AGAIN_MS);
       });
       if (paths.length === 0) return [];
       to.postMessage({ type: "keep-pages", paths });

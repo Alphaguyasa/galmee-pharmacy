@@ -53,6 +53,16 @@ describe("which screens are kept", () => {
   });
 });
 
+it("never fetches a screen again whose opening is recorded", () => {
+  const post = vi.fn();
+  const keeper = createPageKeeper({ always: ["/"], skip: ["/patients/*", "/visits/*/certificate"], target: () => ({ postMessage: post }), now: () => 0, isOnline: () => true, savesData: () => false });
+  expect(keeper.keep("/patients/1f0c")).toEqual(["/"]);
+  expect(keeper.keep("/patients/1f0c/edit")).toEqual([]);
+  expect(keeper.keep("/visits/7/certificate")).toEqual([]);
+  expect(keeper.keep("/visits/7")).toEqual(["/visits/7"]);
+  expect(keeper.keep("/patients")).toEqual(["/patients"]);
+});
+
 describe("whose pages they are", () => {
   it("notices another person's login, not the first one or the same one", () => {
     const m = new Map<string, string>();

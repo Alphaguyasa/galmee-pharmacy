@@ -8,9 +8,9 @@ import { claimPages, createPageKeeper, forgetPages } from "@/lib/galmee/page-cac
  * Mount once inside the signed-in frame: keeps the screens a person opens (and the `always` ones) on the phone for
  * use without a network, and first removes those of anyone who was logged in on this phone before.
  */
-export function PageKeeper({ userId, always }: { userId: string; always: readonly string[] }) {
+export function PageKeeper({ userId, always, skip }: { userId: string; always: readonly string[]; skip?: readonly string[] }) {
   const pathname = usePathname();
-  const [keeper] = useState(() => createPageKeeper({ always }));
+  const [keeper] = useState(() => createPageKeeper({ always, skip }));
 
   useEffect(() => {
     let live = true;
