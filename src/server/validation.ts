@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isIsoDay } from "@/lib/ethiopian-date";
 import { DOSE_UNITS, FOOD_RELATIONS } from "@/lib/galmee/dose-label";
 import { ITEM_UNITS } from "@/lib/item-units";
 import { ADJUST_REASONS } from "@/lib/medicine";
@@ -134,6 +135,18 @@ export const customerSchema = z.object({
   phone: z.union([z.literal(""), phoneSchema]).transform((v) => v || undefined),
   creditLimit: z.number().finite().min(0).max(10_000_000).optional(),
   notes: z.string().trim().max(500).optional().transform((v) => v || undefined),
+});
+
+/** Goods taken on credit from a supplier, or money paid to him. */
+export const supplierEntrySchema = z.object({
+  supplier: z.uuid(),
+  kind: z.enum(["bill", "payment"]),
+  clientRef: z.uuid(),
+  amount: typed(z.coerce.number().positive().max(100_000_000).multipleOf(0.01)),
+  day: z.string().refine(isIsoDay),
+  due: z.union([z.literal(""), z.string().refine(isIsoDay)]).transform((v) => v || null),
+  method: z.union([z.literal(""), z.enum(["cash", "telebirr", "cbe_birr", "bank"])]).transform((v) => v || null),
+  note: z.string().trim().max(200).transform((v) => v || null),
 });
 
 export const PAY_METHODS = ["cash", "telebirr", "cbe_birr", "bank"] as const;

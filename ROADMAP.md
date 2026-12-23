@@ -209,3 +209,7 @@
 - [x] The sale as a text message or shared: number, total, what is on credit and what is owed in all, without what was bought
 - [x] Shelf labels by scanning along the shelf, with the camera or a scanner; "/" jumps to the search on the sell screen
 - [x] Amounts with a comma are read the way they were meant (1,250 and 12,5) in every form
+
+## M-suppliers: what the pharmacy owes
+
+- [ ] A book per supplier (owner and managers): goods taken on credit with the day to pay by, money paid, what is owed now, whom to pay first and what is late; the debt of a delivery is offered right after receiving it; a wrong line is struck out with a reason; also in the Excel export (built; appears when the database update is live)

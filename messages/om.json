@@ -618,7 +618,8 @@
       "suppliers": "Dhiyeessitoota",
       "orders": "Ajaja bittaa",
       "orderLines": "Sararoota bittaa",
-      "walkouts": "Gaaffii hin argamne"
+      "walkouts": "Gaaffii hin argamne",
+      "supplierBook": "Galmee dhiyeessitootaa"
     },
     "col": {
       "id": "Eenyummeessa",
@@ -668,7 +669,9 @@
       "expected": "Kan eegamu",
       "orderId": "Eenyummeessa ajajaa",
       "receivedQty": "Baay'ina galfame",
-      "asked": "Kan gaafatame"
+      "asked": "Kan gaafatame",
+      "day": "Guyyaa",
+      "voidReason": "Sababa haqameef"
     },
     "about": {
       "field": "Mata duree",
@@ -1287,5 +1290,49 @@
     "empty": "Namni liqii qabu hin jiru; yaadachiisni ergamus hin jiru.",
     "capped": "Kan turan 5,000 qofatu tarreeffame.",
     "back": "Maamiltoota"
+  },
+  "supplierDebts": {
+    "title": "Liqaa dhiyeessitootaa",
+    "owedTo": "{count, plural, =0 {Liqaan dhiyeessaa hin jiru} other {Dhiyeessitoota # liqaa qabdu}}",
+    "aheadTotal": "Dursanii kan kaffalame: {amount}. Ida'ama olii irraa hin hir'anne.",
+    "ahead": "{amount} dursa",
+    "late": "Hanga {date} kaffalamuu qaba ture: tureera",
+    "payBy": "Hanga {date} kaffalama",
+    "since": "Erga {date} hin kaffalamne",
+    "owedNow": "Liqaa isin irra jiru",
+    "aheadNow": "Kan dursitanii kaffaltan",
+    "bill": "Meeshaa liqaan fudhatame",
+    "payment": "Dhiyeessaaf kan kaffalame",
+    "billAmount": "Gatii meeshaa",
+    "paymentAmount": "Hanga kaffalame",
+    "payAll": "Liqaa jiru hunda",
+    "billDay": "Guyyaa meeshaan gale",
+    "paymentDay": "Guyyaa kaffaltii",
+    "due": "Guyyaa kaffaltii (yoo waliigaltan)",
+    "entryNote": "Yaadannoo, fakkeenyaaf lakkoofsa nagahee",
+    "saveBill": "Meeshaa galmeessi",
+    "savePayment": "Kaffaltii galmeessi",
+    "book": "Galmee",
+    "bookEmpty": "Hanga ammaatti wanti galmaa'e hin jiru.",
+    "after": "Ergasii liqaa {amount}",
+    "mistake": "Dogoggoraan barreeffame?",
+    "strikeOutTitle": "Sarara kana haqi",
+    "strikeOutHint": "Sararri kun haqamee, sababa keessan waliin galmee keessa tura. Liqaan keessan isa malee lakkaa'ama.",
+    "strikeOut": "Haqi",
+    "reason": "Sababa",
+    "struckOut": "Haqameera: {reason}",
+    "errorAmount": "Hanga 0 ol ta'e galchaa; tuqaa booda lakkoofsa lama hin caalin.",
+    "errorDay": "Guyyaa waggaa darbe keessaa, har'a kan hin caalle filadhaa.",
+    "errorDue": "Guyyaan kaffaltii guyyaa meeshaan gale dura ta'uu hin danda'u.",
+    "errorReason": "Sababa gabaabaa barreessaa.",
+    "errorReused": "Kun hanga biraatiin galmaa'eera. Dhiyeessaa irra deebi'aa banaatii galmee ilaalaa.",
+    "errorLocked": "Hanga kaffaltiin raawwatutti appichi ilaaluuf qofa.",
+    "errorRole": "Kana gochuu kan danda'an abbaa qabeenyaa fi hoggantoota qofa.",
+    "errorSave": "Olkaa'uun hin danda'amne. Irra deebi'aa yaalaa.",
+    "dueAdd": "Guyyaa deebisu dabali",
+    "dueRemove": "Guyyaa deebisu malee",
+    "onCredit": "Hanga ammaatti hin kaffalamne? Liqaa isaa galmeessaa",
+    "method": "Haala kaffaltii",
+    "owedList": "Dura eenyuuf akka kaffalamu"
   }
 }

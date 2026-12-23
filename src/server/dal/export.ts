@@ -17,6 +17,7 @@ type Table =
   | "credit_ledger"
   | "profiles"
   | "ph_suppliers"
+  | "ph_supplier_entries"
   | "ph_purchase_orders"
   | "ph_purchase_lines"
   | "ph_walkouts"
@@ -24,7 +25,7 @@ type Table =
 
 type Query = {
   order(column: string): Query;
-  range(from: number, to: number): PromiseLike<{ data: unknown[] | null; error: { message: string } | null }>;
+  range(from: number, to: number): PromiseLike<{ data: unknown[] | null; error: { message: string; code?: string } | null }>;
 };
 
 export type ExportTable = { rows: Record<string, unknown>[]; truncated: boolean };
@@ -45,6 +46,7 @@ export type TenantExportDTO = {
   orderLines: ExportTable;
   walkouts: ExportTable;
   receipts: ExportTable;
+  supplierBook?: ExportTable;
 };
 
 export type ExportResult = { ok: true; data: TenantExportDTO } | { ok: false; code: "forbidden" | "generic" };
@@ -68,7 +70,7 @@ export async function exportTenantData(): Promise<ExportResult> {
     for (let from = 0; from < EXPORT_ROW_CAP; from += PAGE) {
       const to = Math.min(from + PAGE, EXPORT_ROW_CAP) - 1;
       const { data, error } = await sorted(db.from(table).select(columns)).range(from, to);
-      if (error) throw new Error(`export_${table}`);
+      if (error) throw new Error(`export_${table}`, { cause: error.code });
       const page = (data ?? []) as unknown as Record<string, unknown>[];
       rows.push(...page);
       if (page.length < to - from + 1) return { rows, truncated: false };
@@ -79,7 +81,7 @@ export async function exportTenantData(): Promise<ExportResult> {
   }
 
   try {
-    const [items, batches, customers, balances, sales, saleLines, payments, ledger, staff, suppliers, orders, orderLines, walkouts, receipts] =
+    const [items, batches, customers, balances, sales, saleLines, payments, ledger, staff, suppliers, orders, orderLines, walkouts, receipts, supplierBook] =
       await Promise.all([
         readAll("items", "id, sku, name_en, name_am, name_om, unit, category, price, cost, reorder_level, tracks_expiry, active, created_at", "created_at"),
         readAll("stock_batches", "id, item_id, batch_no, qty, cost, expiry_date, received_at", "received_at"),
@@ -95,6 +97,11 @@ export async function exportTenantData(): Promise<ExportResult> {
         readAll("ph_purchase_lines", "id, po_id, item_id, qty, received_qty, unit_cost, batch_no, expiry_date", "created_at"),
         readAll("ph_walkouts", "id, created_at, label, item_id, qty", "created_at"),
         readAll("ph_sale_receipts", "sale_id, receipt_no", "sale_id"),
+        // Newer than some databases: the sheet is left out where the table is not known.
+        readAll("ph_supplier_entries", "id, day, supplier_id, kind, amount, due_date, method, note, created_at, void_reason, client_ref", "created_at").catch((e: unknown) => {
+          if (e instanceof Error && (e.cause === "PGRST205" || e.cause === "42P01")) return undefined;
+          throw e;
+        }),
       ]);
     return {
       ok: true,
@@ -114,6 +121,7 @@ export async function exportTenantData(): Promise<ExportResult> {
         orderLines,
         walkouts,
         receipts,
+        supplierBook,
       },
     };
   } catch {

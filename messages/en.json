@@ -618,7 +618,8 @@
       "suppliers": "Suppliers",
       "orders": "Purchase orders",
       "orderLines": "Purchase lines",
-      "walkouts": "Walk-outs"
+      "walkouts": "Walk-outs",
+      "supplierBook": "Supplier book"
     },
     "col": {
       "id": "ID",
@@ -668,7 +669,9 @@
       "expected": "Expected",
       "orderId": "Order ID",
       "receivedQty": "Quantity received",
-      "asked": "Asked for"
+      "asked": "Asked for",
+      "day": "Day",
+      "voidReason": "Struck out because"
     },
     "about": {
       "field": "Item",
@@ -1287,5 +1290,49 @@
     "empty": "Nobody owes you anything and no reminder is due.",
     "capped": "Only the 5,000 oldest are listed.",
     "back": "Customers"
+  },
+  "supplierDebts": {
+    "title": "What you owe",
+    "owedTo": "{count, plural, =0 {You owe no supplier} one {You owe # supplier} other {You owe # suppliers}}",
+    "aheadTotal": "Paid ahead: {amount}. It is not taken off the sum above.",
+    "ahead": "{amount} ahead",
+    "late": "To pay by {date}: late",
+    "payBy": "To pay by {date}",
+    "since": "Open since {date}",
+    "owedNow": "You owe",
+    "aheadNow": "You paid ahead",
+    "bill": "Goods taken on credit",
+    "payment": "Paid to the supplier",
+    "billAmount": "What the goods cost",
+    "paymentAmount": "Amount paid",
+    "payAll": "All that is owed",
+    "billDay": "Day the goods came",
+    "paymentDay": "Day of the payment",
+    "due": "To pay by (if agreed)",
+    "entryNote": "Note, for example the bill number",
+    "saveBill": "Write down the goods",
+    "savePayment": "Write down the payment",
+    "book": "Book",
+    "bookEmpty": "Nothing written down yet.",
+    "after": "Then owed {amount}",
+    "mistake": "Written by mistake?",
+    "strikeOutTitle": "Strike out this line",
+    "strikeOutHint": "The line stays in the book, crossed out, with your reason. What you owe is counted without it.",
+    "strikeOut": "Strike out",
+    "reason": "Reason",
+    "struckOut": "Struck out: {reason}",
+    "errorAmount": "Enter an amount above 0, with at most two decimals.",
+    "errorDay": "Choose a day in the last year, not after today.",
+    "errorDue": "The day to pay by cannot be before the goods came.",
+    "errorReason": "Write a short reason.",
+    "errorReused": "This was already saved with another amount. Open the supplier again and look at the book.",
+    "errorLocked": "The app is read-only until the subscription is paid.",
+    "errorRole": "Only the owner and managers can do this.",
+    "errorSave": "It could not be saved. Try again.",
+    "dueAdd": "Add a day to pay by",
+    "dueRemove": "No pay-back day",
+    "onCredit": "Not paid yet? Write down what you owe",
+    "method": "Way of paying",
+    "owedList": "Whom to pay first"
   }
 }

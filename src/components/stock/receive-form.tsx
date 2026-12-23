@@ -44,6 +44,7 @@ export function ReceiveForm({
   mode = "delivery",
   initialLines = [],
   initialItemId,
+  supplierBook = false,
 }: {
   suppliers: SupplierDTO[];
   items: ReceivableItemDTO[];
@@ -52,6 +53,8 @@ export function ReceiveForm({
   initialLines?: { item: ReceivableItemDTO; qty: number }[];
   /** The medicine already picked (coming from its own page). */
   initialItemId?: string;
+  /** What is owed to suppliers is kept here too: after a delivery the debt can be written down. */
+  supplierBook?: boolean;
 }) {
   const initialItem = initialItemId ? (items.find((it) => it.id === initialItemId) ?? null) : null;
   const t = useTranslations("receive");
@@ -60,6 +63,7 @@ export function ReceiveForm({
   const ordering = mode === "order";
   const [expectedDate, setExpectedDate] = useState("");
   const tStock = useTranslations("stock");
+  const tDebts = useTranslations("supplierDebts");
   const locale = useLocale() as Locale;
   const [suppliers, setSuppliers] = useState(initialSuppliers);
   const [supplierId, setSupplierId] = useState("");
@@ -84,6 +88,8 @@ export function ReceiveForm({
   const [clientRef, setClientRef] = useState(() => crypto.randomUUID());
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  /** What the goods just received cost, for the supplier book. */
+  const [received, setReceived] = useState<{ supplier: string; amount: number } | null>(null);
   const [priceAlerts, setPriceAlerts] = useState<PriceAlertRow[]>([]);
   const [pending, startTransition] = useTransition();
 
@@ -204,6 +210,7 @@ export function ReceiveForm({
         setPriceAlerts(
           pricesAfterDelivery(lines.map((l) => ({ id: l.item.id, names: l.item.names, price: l.item.price, cost: l.unitCost })), usualMarkup(items)),
         );
+        setReceived({ supplier: supplierId, amount: lines.reduce((sum, l) => sum + Math.round(l.qty * l.unitCost * 100), 0) / 100 });
         setLines([]);
         setClientRef(crypto.randomUUID());
         setDone(true);
@@ -233,6 +240,14 @@ export function ReceiveForm({
               {t("another")}
             </Button>
           </div>
+          {supplierBook && received && received.amount > 0 ? (
+            <Link
+              href={`/stock/suppliers/${received.supplier}/entry?kind=bill&amount=${received.amount.toFixed(2)}`}
+              className={cn(buttonVariants({ size: "lg", variant: "outline" }), "h-auto min-h-12 whitespace-normal")}
+            >
+              {tDebts("onCredit")}
+            </Link>
+          ) : null}
         </div>
         <PriceAlerts rows={priceAlerts} />
       </div>

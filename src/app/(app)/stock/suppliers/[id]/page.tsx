@@ -11,6 +11,8 @@ import { addisToday, ethiopianMonthRange, formatEthiopianDate } from "@/lib/ethi
 import { formatBirr } from "@/lib/format";
 import { isShort, orderDelivery, summarizeSupplier } from "@/lib/supplier-history";
 import { listAllSuppliers, listHistoryOrders } from "@/server/dal/purchasing";
+import { SupplierBook } from "@/components/stock/supplier-book";
+import { getSupplierBook } from "@/server/dal/supplier-debts";
 import { getSession } from "@/server/dal/session";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -21,12 +23,13 @@ export default async function SupplierHistoryPage({ params }: { params: Promise<
   const { id } = await params;
   if (!UUID.test(id)) notFound();
 
-  const [suppliers, orders, t, to, locale] = await Promise.all([
+  const [suppliers, orders, t, to, locale, book] = await Promise.all([
     listAllSuppliers(),
     listHistoryOrders(id),
     getTranslations("supplierHistory"),
     getTranslations("orders"),
     getLocale() as Promise<Locale>,
+    getSupplierBook(id),
   ]);
   const supplier = suppliers.find((s) => s.id === id);
   if (!supplier) notFound();
@@ -52,6 +55,8 @@ export default async function SupplierHistoryPage({ params }: { params: Promise<
           </a>
         ) : null}
       </div>
+
+      {book ? <SupplierBook book={book} today={today} /> : null}
 
       <dl className="grid grid-cols-2 gap-3">
         <div className="grid gap-1 rounded-md border bg-card p-3">

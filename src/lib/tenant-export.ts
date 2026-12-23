@@ -21,6 +21,8 @@ export type TenantExportInput = {
   orderLines: Table;
   walkouts: Table;
   receipts: Table;
+  /** Left out while the database has no supplier book. */
+  supplierBook?: Table;
 };
 
 /** Translator for keys under `export` (sheet.*, col.*, about.*, yes, no). */
@@ -179,6 +181,18 @@ export function tenantExportSheets(data: TenantExportInput, t: ExportT, locale: 
       ],
     },
   ];
+  if (data.supplierBook) {
+    sheets.push({
+      key: "supplierBook",
+      table: data.supplierBook,
+      rows: [
+        head("id", "day", "supplier", "supplierId", "type", "amount", "due", "method", "notes", "created", "voidReason", "clientRef"),
+        ...data.supplierBook.rows.map((r) => [
+          text(r.id), text(r.day), text(suppliers.get(String(r.supplier_id))?.name), text(r.supplier_id), text(r.kind), money(r.amount), text(r.due_date), text(r.method), text(r.note), text(r.created_at), text(r.void_reason), text(r.client_ref),
+        ]),
+      ],
+    });
+  }
 
   const about: XlsxCell[][] = [
     [t("about.field"), t("about.value")],
