@@ -152,6 +152,7 @@
 - [x] Take a sale back from its receipt (owner and managers), all of it or some lines, with a reason: what the customer still owes from it comes off the debt first, the rest is given back by cash, Telebirr or bank; the boxes go back to the batches they came from, or not when they cannot be sold again. The sale and its receipt stay as they were
 - [x] Returns in the daily closing (money given back is off the drawer), week, month, CSV, Excel, earnings, customer statement and medicine history
 - [x] What came back is not counted as used: the buy list, the run-out days, the feast history and the refill pattern take it off the day it was sold
+- [ ] Take back a payment on credit written down by mistake (owner and managers), with a reason: the customer owes it again, the credit book shows both lines struck through, and the reports of that day no longer count it (screens built; switches on by itself with its table in the database)
 - [x] A record that does not exist shows the "not found" page inside the app, with the menu around it
 
 ## M-customers: the credit book stays right

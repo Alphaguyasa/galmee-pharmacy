@@ -18,6 +18,8 @@ import { getCustomerRepeats } from "@/server/dal/refills";
 import { itemName } from "@/lib/format";
 import { ShareTextButton } from "@/components/galmee/share-text-button";
 import { balanceShareText } from "@/lib/galmee/balance-share";
+import { countsForCustomer, voidStrings } from "@/lib/galmee/repayment-void";
+import { getStatementMarks } from "@/server/dal/repayment-voids";
 import { getSession } from "@/server/dal/session";
 
 export default async function CustomerPage({ params }: { params: Promise<{ id: string }> }) {
@@ -25,10 +27,11 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
   if (!parsed.success) notFound();
   const id = parsed.data;
 
-  const [customer, details, entries, repeats, reminders, t, tr, locale, session] = await Promise.all([
+  const [customer, details, entries, marks, repeats, reminders, t, tr, locale, session] = await Promise.all([
     getCustomer(id),
     getCustomerDetails(id),
     getStatement(id),
+    getStatementMarks(id),
     getCustomerRepeats(id).catch(() => []),
     getReminderState([id]),
     getTranslations("customers"),
@@ -38,6 +41,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
   ]);
   if (!customer) notFound();
   const canEdit = session.profile.role === "owner" || session.profile.role === "manager";
+  const words = voidStrings(locale);
   const limit = details?.creditLimit ?? null;
 
   return (
@@ -110,7 +114,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
                 business: session.tenant.name,
                 name: customer.name,
                 balance: customer.balance,
-                entries: entries.map((e) => ({ at: e.createdAt, kind: e.type === "debt" ? "debt" : "paid", amount: e.amount })),
+                entries: entries.filter((e) => countsForCustomer(marks?.get(e.id))).map((e) => ({ at: e.createdAt, kind: e.type === "debt" ? "debt" : "paid", amount: e.amount })),
               })}
             />
           ) : null}
@@ -119,24 +123,36 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
           <p className="rounded-md border border-dashed p-5 text-center">{t("noEntries")}</p>
         ) : (
           <ListSheet>
-            {entries.map((entry) => (
-              <ListRow
-                key={entry.id}
-                title={t(entry.type === "debt" ? "debt" : entry.isReturn ? "returned" : "repayment")}
-                sub={<span className="num">{formatEthiopianDate(entry.createdAt, locale)}</span>}
-                right={
-                  <>
-                    <span className={cn("num font-bold", entry.type === "debt" ? "text-owed" : "text-money-in")}>
-                      {entry.type === "debt" ? "+" : "-"}
-                      {formatBirr(entry.amount, locale)}
-                    </span>
-                    <span className="num text-sm text-muted-foreground">
-                      {t("balanceAfter", { amount: formatBirr(entry.balanceAfter, locale) })}
-                    </span>
-                  </>
-                }
-              />
-            ))}
+            {entries.map((entry) => {
+              const mark = marks?.get(entry.id);
+              const undone = mark?.kind === "voided" || mark?.kind === "correction";
+              const title = undone ? words[mark.kind] : t(entry.type === "debt" ? "debt" : entry.isReturn ? "returned" : "repayment");
+              return (
+                <ListRow
+                  key={entry.id}
+                  title={title}
+                  href={canEdit && mark?.kind === "repayment" ? `/customers/${customer.id}/repayments/${mark.paymentId}` : undefined}
+                  sub={
+                    <>
+                      <span className="num">{formatEthiopianDate(entry.createdAt, locale)}</span>
+                      {mark?.kind === "correction" ? <span className="break-words">{[mark.reason, mark.by ? words.by(mark.by) : null].filter(Boolean).join(" · ")}</span> : null}
+                      {canEdit && mark?.kind === "repayment" ? <span className="underline underline-offset-4">{words.correct}</span> : null}
+                    </>
+                  }
+                  right={
+                    <>
+                      <span className={cn("num font-bold", undone ? "text-muted-foreground line-through" : entry.type === "debt" ? "text-owed" : "text-money-in")}>
+                        {entry.type === "debt" ? "+" : "-"}
+                        {formatBirr(entry.amount, locale)}
+                      </span>
+                      <span className="num text-sm text-muted-foreground">
+                        {t("balanceAfter", { amount: formatBirr(entry.balanceAfter, locale) })}
+                      </span>
+                    </>
+                  }
+                />
+              );
+            })}
           </ListSheet>
         )}
       </section>
