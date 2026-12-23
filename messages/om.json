@@ -349,7 +349,23 @@
     "voiceHeard": "Kan dhaga'e: {qty} × {name}. Dabaluuf gadii filadhaa.",
     "voiceUnclear": "Hin hubanne. Irra deebi'aa dubbadhaa, yookaan barreessaa.",
     "voiceOverCap": "Sagaleen har'aa dhumateera. Maaloo barreessaa.",
-    "voiceFailed": "Sagaleen amma hin hojjenne. Maaloo barreessaa."
+    "voiceFailed": "Sagaleen amma hin hojjenne. Maaloo barreessaa.",
+    "hold": "Tursi",
+    "heldDone": "Kaa'ameera. Hanga maamilli deebi'utti gubbaa irra eega.",
+    "heldTitle": "Gurgurtaa kaa'ame {count}",
+    "heldDrop": "Gurgurtaa sa'aatii {time} dhiisi",
+    "heldDropAsk": "Gurgurtaan kun haa dhiifamuu? Wanti galmaa'e hin jiru.",
+    "heldKeep": "Haa turu",
+    "heldDropYes": "Dhiisi",
+    "heldGone": "Kuusaa keessa hin jiran, gurgurtaa kana irraa baafamaniiru: {names}.",
+    "heldChanged": "Erga sanaa gatiin ykn kuusaan jijjiirameera: maallaqa fudhachuu dura ida'ama ilaalaa.",
+    "unanswered": "Gurgurtaan kun ergameera garuu deebiin hin dhufne. Ammas galmeessaa: yeroo lama hin galmaa'u.",
+    "change": {
+      "given": "Maallaqa kenname (filannoo)",
+      "birr": "qarshii",
+      "back": "Deebii",
+      "missing": "{amount} hir'ata"
+    }
   },
   "reports": {
     "title": "Cufiinsa guyyaa",

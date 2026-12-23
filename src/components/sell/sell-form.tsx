@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Minus, Plus, Printer, Search, Trash2 } from "lucide-react";
+import { Minus, PauseCircle, Plus, Printer, Search, Trash2 } from "lucide-react";
 import { findSellable, loadSellCatalogue, sell } from "@/actions/sales";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -13,7 +13,9 @@ import { Label } from "@/components/ui/label";
 import { BarcodeScanner } from "./barcode-scanner";
 import { MicButton } from "@/components/galmee/mic-button";
 import { readSpokenSale } from "@/actions/voice";
+import { CashGiven } from "./cash-given";
 import { CourseCalculator } from "./course-calculator";
+import { HeldSales } from "./held-sales";
 import { rememberCourses, type Course } from "@/lib/course-memory";
 import { WalkoutButton } from "@/components/walkouts/walkout-button";
 import type { Locale } from "@/i18n/config";
@@ -24,10 +26,11 @@ import { getOffline } from "@/lib/offline";
 import { loadCatalogue, saveCatalogue, searchCatalogue, type SellCatalogue } from "@/lib/sell-catalogue";
 import { sendSaleOrQueue, type QueuedSaleResult, type SaleInput } from "@/lib/offline-sale";
 import { pickOnEnter } from "@/lib/sell-enter";
+import { EMPTY, freshLines, MAX_HELD, readTill, saleTotal, writeTill, type HeldSale, type TillLine, type TillSale } from "@/lib/till-memory";
 
 const PAYMENTS = ["cash", "telebirr", "cbe_birr", "bank", "credit"] as const;
 type Payment = (typeof PAYMENTS)[number];
-type CartLine = { item: SellableItemDTO; qty: number };
+type CartLine = TillLine;
 type SearchState = "idle" | "loading" | "done" | "error";
 
 function blockReason(item: SellableItemDTO): "expiredStock" | "outOfStock" | "noPrice" | null {
@@ -38,10 +41,13 @@ function blockReason(item: SellableItemDTO): "expiredStock" | "outOfStock" | "no
 }
 
 export function SellForm({
+  userId,
   customers,
   canOverride,
   voice = false,
 }: {
+  /** Whose till this is: what is on it is remembered on the phone per login. */
+  userId: string;
   customers: { id: string; name: string }[];
   /** Owners and managers may sell on credit past a customer's limit with a reason. */
   canOverride: boolean;
@@ -83,8 +89,14 @@ export function SellForm({
   const [pending, startTransition] = useTransition();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const latestSearch = useRef(0);
+  // Sales put aside while the customer fetches money or a prescription.
+  const [held, setHeld] = useState<HeldSale[]>([]);
+  // False until this phone's memory was read, so the empty first screen never overwrites it.
+  const [remembered, setRemembered] = useState(false);
   // The phone's copy of the sellable list, for searching when the network drops.
   const catalogue = useRef<SellCatalogue | null>(null);
+  // What to do with the sale on the till when a fresh list arrives (a remembered one may carry an old price).
+  const onFreshList = useRef<(items: readonly SellableItemDTO[]) => void>(() => undefined);
   // Set while the results come from that copy: when its stock figures were taken.
   const [offlineAt, setOfflineAt] = useState<number | null>(null);
 
@@ -102,13 +114,101 @@ export function SellForm({
       loadSellCatalogue()
         .then((items) => saveCatalogue(items))
         .then((c) => {
-          if (live) catalogue.current = c;
+          if (!live) return;
+          catalogue.current = c;
+          onFreshList.current(c.items);
         })
         .catch(() => fromPhone());
     return () => {
       live = false;
     };
   }, []);
+
+  /** Puts a remembered sale on the till, with the prices and stock of now unless it must be sent again as it was. */
+  function putOnTill(sale: TillSale, at: number) {
+    // A list older than the sale knows less than the sale itself.
+    const list = !sale.unanswered && catalogue.current && catalogue.current.savedAt > at ? catalogue.current.items : null;
+    setCart(sale.lines);
+    setPayment((PAYMENTS as readonly string[]).includes(sale.payment) ? (sale.payment as Payment) : "cash");
+    setCustomerId(customers.some((c) => c.id === sale.customerId) ? sale.customerId : "");
+    setCourses(sale.courses);
+    setClientRef(sale.clientRef);
+    setLocked(sale.unanswered);
+    setLastSaleId(null);
+    clearOver();
+    setMessage(sale.unanswered ? { tone: "error", text: t("unanswered") } : null);
+    if (list) takeNow(sale.lines, list);
+  }
+
+  /** Brings lines to today's price and stock and says so when anything changed. */
+  function takeNow(lines: readonly TillLine[], items: readonly SellableItemDTO[]) {
+    const fresh = freshLines(lines, items);
+    if (fresh.gone.length === 0 && !fresh.changed) return;
+    setCart(fresh.lines);
+    clearOver();
+    setMessage({
+      tone: "error",
+      text: fresh.gone.length > 0 ? t("heldGone", { names: fresh.gone.map((l) => itemName(l.item.names, locale)).join(", ") }) : t("heldChanged"),
+    });
+  }
+
+  const onTill = (unanswered: boolean): TillSale => ({ lines: cart, payment, customerId, clientRef, courses, unanswered });
+
+  // What was on the till when this screen was left (a tap on Stock, a closed browser) comes back.
+  useEffect(() => {
+    let live = true;
+    const start = async () => {
+      let memory = EMPTY;
+      try {
+        memory = readTill(window.localStorage, userId, Date.now());
+      } catch {
+        // storage switched off in this browser
+      }
+      await Promise.resolve();
+      if (!live) return;
+      setHeld(memory.held);
+      if (memory.current) putOnTill(memory.current, memory.at);
+      setRemembered(true);
+    };
+    void start();
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the till opens
+  }, [userId]);
+
+  useEffect(() => {
+    if (!remembered) return;
+    const current = cart.length > 0 ? { lines: cart, payment, customerId, clientRef, courses, unanswered: locked || pending } : null;
+    try {
+      writeTill(window.localStorage, userId, { current, held }, Date.now());
+    } catch {
+      // storage switched off in this browser
+    }
+  }, [remembered, userId, cart, payment, customerId, clientRef, courses, locked, pending, held]);
+
+  useEffect(() => {
+    onFreshList.current = (items) => {
+      if (cart.length > 0 && !locked && !pending) takeNow(cart, items);
+    };
+  });
+
+  function hold() {
+    if (cart.length === 0 || locked || held.length >= MAX_HELD) return;
+    setHeld((h) => [...h, { sale: onTill(false), at: Date.now() }]);
+    reset();
+    setLastSaleId(null);
+    setMessage({ tone: "ok", text: t("heldDone") });
+  }
+
+  /** Opens a sale put aside; the one on the till takes its place. */
+  function openHeld(index: number) {
+    const next = held[index];
+    if (!next || locked) return;
+    const rest = held.filter((_, i) => i !== index);
+    setHeld(cart.length > 0 ? [...rest, { sale: onTill(false), at: Date.now() }] : rest);
+    putOnTill(next.sale, next.at);
+  }
 
   /** Searches the phone's copy; false when there is none yet. */
   function searchOffline(value: string): SellableItemDTO[] | null {
@@ -372,7 +472,7 @@ export function SellForm({
           : null;
 
   // Display only: the database prices the sale and returns the total that is shown afterwards.
-  const total = cart.reduce((sum, l) => sum + Math.round(l.item.price * 100) * l.qty, 0) / 100;
+  const total = saleTotal(cart);
   const unitLabel = (unit: string) => (tStock.has(`units.${unit}`) ? tStock(`units.${unit}`) : unit);
 
   return (
@@ -467,7 +567,22 @@ export function SellForm({
       </section>
 
       <section aria-label={t("cartHeading")} className="grid gap-4 rounded-md border p-3">
-        <h2 className="font-semibold">{t("cartHeading")}</h2>
+        <div className="flex min-h-11 items-center justify-between gap-3">
+          <h2 className="font-semibold">{t("cartHeading")}</h2>
+          {cart.length > 0 && !locked && held.length < MAX_HELD ? (
+            <Button type="button" variant="outline" size="sm" className="h-auto min-h-11 whitespace-normal" disabled={pending} onClick={hold}>
+              <PauseCircle aria-hidden />
+              {t("hold")}
+            </Button>
+          ) : null}
+        </div>
+        <HeldSales
+          held={held}
+          locale={locale}
+          disabled={locked || pending}
+          onOpen={openHeld}
+          onDrop={(index) => setHeld((h) => h.filter((_, i) => i !== index))}
+        />
         {cart.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("cartEmpty")}</p>
         ) : (
@@ -566,6 +681,8 @@ export function SellForm({
             </div>
           )
         ) : null}
+
+        {payment === "cash" && cart.length > 0 ? <CashGiven key={clientRef} total={total} locale={locale} /> : null}
 
         {over !== null && canOverride && payment === "credit" ? (
           <div className="grid gap-2 rounded-md border border-owed/40 bg-owed/5 p-3">

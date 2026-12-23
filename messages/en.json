@@ -349,7 +349,23 @@
     "voiceHeard": "Heard: {qty} × {name}. Pick it below to add it.",
     "voiceUnclear": "I didn't catch that. Say it again, or type it.",
     "voiceOverCap": "Voice is used up for today. Please type.",
-    "voiceFailed": "Voice didn't work just now. Please type."
+    "voiceFailed": "Voice didn't work just now. Please type.",
+    "hold": "Put aside",
+    "heldDone": "Put aside. It waits above until the customer is back.",
+    "heldTitle": "{count, plural, one {# sale put aside} other {# sales put aside}}",
+    "heldDrop": "Drop the sale of {time}",
+    "heldDropAsk": "Drop this sale? Nothing was recorded.",
+    "heldKeep": "Keep",
+    "heldDropYes": "Drop",
+    "heldGone": "No longer in stock, taken off this sale: {names}.",
+    "heldChanged": "A price or the stock has changed since: check the total before you take the money.",
+    "unanswered": "This sale was sent but no answer came. Tap Record sale again: it is never recorded twice.",
+    "change": {
+      "given": "Cash given (optional)",
+      "birr": "birr",
+      "back": "Give back",
+      "missing": "{amount} is missing"
+    }
   },
   "reports": {
     "title": "Daily closing",

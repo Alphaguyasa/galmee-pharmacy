@@ -16,6 +16,8 @@ import { axeViolations } from "@/lib/galmee/a11y-check";
 import { CustomerForm } from "./customers/customer-form";
 import { RepaymentForm } from "./customers/repayment-form";
 import { ReceiveOrderForm } from "./orders/receive-order-form";
+import { CashGiven } from "./sell/cash-given";
+import { HeldSales } from "./sell/held-sales";
 import { ItemForm } from "./stock/item-form";
 import { WalkoutQuickLog } from "./walkouts/walkout-quick-log";
 
@@ -33,6 +35,16 @@ const cases: [string, () => ReactElement][] = [
   ["CustomerForm", () => createElement(CustomerForm)],
   ["RepaymentForm", () => createElement(RepaymentForm, { customerId: "c1" })],
   ["ItemForm", () => createElement(ItemForm)],
+  [
+    "Till: cash given and sales put aside",
+    () =>
+      createElement("div", null,
+        createElement(HeldSales, {
+          held: [{ at: 0, sale: { lines: [{ item: { itemId: "i1", names: { en: "ORS", am: null, om: null }, sku: null, unit: "sachet", price: 15, qtyOnHand: 9, daysLeft: 90 }, qty: 2 }], payment: "cash", customerId: "", clientRef: "r1", courses: {}, unanswered: false } }],
+          locale: "en", disabled: false, onOpen: () => undefined, onDrop: () => undefined,
+        }),
+        createElement(CashGiven, { total: 47.5, locale: "en" })),
+  ],
   ["WalkoutQuickLog", () => createElement(WalkoutQuickLog)],
   [
     "ReceiveOrderForm",
