@@ -24,7 +24,7 @@ The owner also gets an evening summary on Telegram (sales, cash vs Telebirr, exp
 - Next.js (App Router) + TypeScript + Tailwind CSS, shadcn-style primitives in `src/components/ui`, Galmee design components in `src/components/galmee`
 - Supabase (shared Galmee project): Postgres with row-level security per business, Auth (email + password), Edge Functions for Telegram and SMS
 - next-intl with the locale in a cookie (no URL prefix); all visible text in `messages/{am,om,en}.json`
-- Offline: a service worker (`public/sw.js`) for the app shell, an IndexedDB queue for sales (each with a `client_ref`, so a retry never records a sale twice) and a saved drug list for searching without a network
+- Offline: a service worker (`public/sw.js`) that keeps the app shell and the screens each person opened (removed on log out), an IndexedDB queue for sales (each with a `client_ref`, so a retry never records a sale twice) and a saved drug list for searching without a network
 
 ## Run it locally
 

@@ -44,7 +44,7 @@
 
 - [x] Demo tenant "Galmee Pharmacy Demo" with data: 40 common Ethiopian pharmacy items (paracetamol, amoxicillin, ORS, etc.) with batches and expiries; 15 credit customers
 - [x] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
-- [ ] 5-minute demo path works on a phone in airplane mode for the main action
+- [x] 5-minute demo path works in airplane mode for the main action ([docs/DEMO.md](docs/DEMO.md)): the till opens cold from its kept copy, a sale waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
 - [ ] Amharic and Afaan Oromo text reviewed by a native speaker (a sheet of every text in the three languages, new ones marked, is ready for corrections)
 
 ## M5: Client ready
@@ -154,6 +154,12 @@
 - [x] What came back is not counted as used: the buy list, the run-out days, the feast history and the refill pattern take it off the day it was sold
 - [ ] Take back a payment on credit written down by mistake (owner and managers), with a reason: the customer owes it again, the credit book shows both lines struck through, and the reports of that day no longer count it (screens built; switches on by itself with its table in the database)
 - [x] A record that does not exist shows the "not found" page inside the app, with the menu around it
+
+## M-offline: a phone that opens anywhere, and a phone that is shared
+
+- [x] Every screen a person opened by tapping also opens without a network, with its scripts; the till and home are kept even before they are opened. Until now only a screen loaded whole (the first one, or after a reload) was kept, so the till could answer "no internet" in the middle of a power cut
+- [x] Log out removes the kept screens from the phone, also those of anyone who was logged in before; until now the next person could open the last one's customers and takings in airplane mode
+- [x] Log out waits until sales recorded without a network are sent, so they never go out under the next person's name
 
 ## M-customers: the credit book stays right
 
