@@ -217,8 +217,8 @@
   @page {
     margin: 0;
   }
-  body:has([data-printing]) > *:not(:has([data-printing])),
-  body:has([data-printing]) .galmee-receipt:not([data-printing]) {
+  /* Only the marked paper, what is in it and what holds it: the title, buttons and other receipts of the page stay off. */
+  body:has([data-printing]) :not(:has([data-printing])):not([data-printing]):not([data-printing] *) {
     display: none !important;
   }
   .galmee-receipt[data-printing] {
@@ -273,9 +273,6 @@
 /* Exam-day pack (kit exam-pack.tsx): only the marked pack prints; the manifest on A4 landscape,
    then each student's cover sheet on its own A4 page. */
 @media print {
-  body:has(.galmee-exam-pack[data-printing]) :not(:has([data-printing])):not([data-printing]):not([data-printing] *) {
-    display: none !important;
-  }
   /* Inside a flex or grid box the browser gives every page the same width; as blocks, the landscape
      list and the portrait cover sheets each fill their own page. */
   body:has(.galmee-exam-pack[data-printing]) :has([data-printing]),
