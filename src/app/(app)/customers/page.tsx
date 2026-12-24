@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
-import { Camera, HandCoins, MessageSquareText, Repeat, Search, UserPlus } from "lucide-react";
+import { Camera, FileText, HandCoins, MessageSquareText, Repeat, Search, UserPlus } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
@@ -11,6 +11,7 @@ import type { Locale } from "@/i18n/config";
 import { daysBetween } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { proformaStrings } from "@/lib/galmee/proforma";
 import { canImport } from "@/lib/galmee/notebook-import";
 import { CUSTOMER_PAGE_LIMIT, getCreditTotals, listCustomers } from "@/server/dal/customers";
 import { getSession } from "@/server/dal/session";
@@ -65,6 +66,10 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
         <Link href="/customers/refills" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 flex-1 basis-40 whitespace-normal sm:flex-none sm:basis-auto")}>
           <Repeat className="size-5" aria-hidden />
           {t("refillsLink")}
+        </Link>
+        <Link href="/proforma" prefetch={false} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 flex-1 basis-40 whitespace-normal sm:flex-none sm:basis-auto")}>
+          <FileText className="size-5" aria-hidden />
+          {proformaStrings(locale).title}
         </Link>
         {canImport(session.profile.role) ? (
           <Link href="/customers/notebook" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 flex-1 basis-40 whitespace-normal sm:flex-none sm:basis-auto")}>
