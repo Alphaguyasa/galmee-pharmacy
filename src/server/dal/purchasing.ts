@@ -385,6 +385,7 @@ export async function getPurchaseOrder(id: string): Promise<OrderDetailDTO | nul
     : { data: [], error: null };
   if (itemsError) throw new Error("items_failed");
   const itemById = new Map(items.map((i) => [i.id, i]));
+  // read-ok: the order can still be shared without the number.
   const [names, { data: supplier }] = await Promise.all([
     supplierNames([order.supplier_id]),
     supabase.from("ph_suppliers").select("phone").eq("id", order.supplier_id).maybeSingle(),

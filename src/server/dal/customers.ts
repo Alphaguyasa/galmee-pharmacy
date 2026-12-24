@@ -119,8 +119,10 @@ async function phoneOwner(phone: string, exceptId?: string): Promise<{ id: strin
   const digits = phone.replace(/^(\+251|0)/, "");
   let query = supabase.from("customers").select("id, name").in("phone", [`0${digits}`, `+251${digits}`]).order("created_at").limit(1);
   if (exceptId) query = query.neq("id", exceptId);
-  const { data } = await query;
-  return data?.[0] ?? null;
+  const { data, error } = await query;
+  // "Nobody has this phone" must be true, or one buyer gets two books.
+  if (error) throw new Error("phone_check_failed");
+  return data[0] ?? null;
 }
 
 export type CustomerDetailsDTO = { id: string; name: string; phone: string | null; creditLimit: number | null; notes: string | null };

@@ -22,6 +22,7 @@ export async function getSaleReturns(saleId: string): Promise<SaleReturnsDTO> {
   const people = new Map<string, string>();
   if (rows.length > 0) {
     const found = await supabase.from("profiles").select("user_id, full_name").in("user_id", [...new Set(rows.map((r) => r.created_by))]);
+    // read-ok: only the names beside the figures; a line without one stays right.
     for (const p of found.data ?? []) people.set(p.user_id, p.full_name);
   }
   const returnedByLine = new Map<string, number>();

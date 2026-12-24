@@ -5,6 +5,7 @@ import { isRecentAuth } from "@/lib/galmee/reauth";
 /** True when this session's password was typed within the re-auth window (read from the verified token). */
 export async function hasRecentAuth(): Promise<boolean> {
   const supabase = await createClient();
+  // read-ok: without a valid login the answer is no.
   const { data } = await supabase.auth.getClaims();
   return isRecentAuth(data?.claims, Math.floor(Date.now() / 1000));
 }
@@ -16,6 +17,7 @@ export async function hasRecentAuth(): Promise<boolean> {
  */
 export async function confirmOwnPassword(password: string): Promise<"ok" | "wrong" | "generic"> {
   const supabase = await createClient();
+  // read-ok: without a valid login the answer is no.
   const { data } = await supabase.auth.getClaims();
   const email = typeof data?.claims?.email === "string" ? data.claims.email : "";
   if (!email) return "generic";

@@ -95,6 +95,7 @@ export async function getMedicine(id: string): Promise<MedicineDTO | null> {
 
 export async function memberNames(): Promise<Map<string, string>> {
   const supabase = await createClient();
+  // read-ok: only the names beside the figures; a line without one stays right.
   const { data } = await supabase.from("profiles").select("user_id, full_name");
   return new Map((data ?? []).map((p) => [p.user_id, p.full_name ?? ""]));
 }
