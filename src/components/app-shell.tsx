@@ -40,14 +40,14 @@ function TenantBadge({
 export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role, notice, children }: ShellProps) {
   const tCommon = await getTranslations("common");
   return (
-    <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr]">
+    <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr] print:block">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-3 focus:text-foreground"
       >
         {tCommon("skipToContent")}
       </a>
-      <aside className="hidden border-r bg-card md:flex md:flex-col md:gap-6 md:p-4">
+      <aside className="hidden print:!hidden border-r bg-card md:flex md:flex-col md:gap-6 md:p-4">
         <div className="flex items-center justify-between gap-2">
           <TenantBadge tenantName={tenantName} logoUrl={logoUrl} />
           <OfflineSync role={role} replays={false} />
@@ -65,7 +65,7 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role,
       </aside>
 
       <div className="flex min-w-0 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 bg-primary px-4 text-primary-foreground md:hidden">
+        <header className="print:hidden sticky top-0 z-30 flex h-16 items-center justify-between gap-2 bg-primary px-4 text-primary-foreground md:hidden">
           <TenantBadge tenantName={tenantName} logoUrl={logoUrl} inverse />
           <div className="flex items-center gap-1">
             {/* On a phone the header is tight: the chip shows only when something waits or was refused. */}
@@ -74,12 +74,14 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role,
             <LogoutButton variant="header" />
           </div>
         </header>
-        <OfflineBanner label={tCommon("offline")} />
-        {notice}
-        <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pt-4 pb-24 md:p-8">{children}</main>
+        <OfflineBanner label={tCommon("offline")} className="print:hidden" />
+        <div className="print:hidden">{notice}</div>
+        <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pt-4 pb-24 md:p-8 print:m-0 print:max-w-none print:p-0">{children}</main>
       </div>
 
-      <AppNav variant="bottom" />
+      <div className="print:hidden">
+        <AppNav variant="bottom" />
+      </div>
     </div>
   );
 }
