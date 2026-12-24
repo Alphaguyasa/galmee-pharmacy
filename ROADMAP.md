@@ -207,6 +207,8 @@
 - [x] Reminders to everyone who owes, from the pharmacy's own phone: longest first, the amount and since when in the reader's language, one tap opens the SMS app with the words filled in, and the list remembers who was written to this week
 - [x] Regular customers who said yes to reminders and have no Telegram get one too; it never names a medicine
 - [x] The sale as a text message or shared: number, total, what is on credit and what is owed in all, without what was bought
+- [x] Proforma (Credit → Proforma): the price offer a clinic, office or NGO asks for before it buys, with the pharmacy's own medicines found by typing, VAT, how long it is valid, in the three languages, on A4 or as a text
+- [x] What is printed is only the paper: a receipt, dose label or shelf label no longer takes the menu, the title and the buttons of its page along
 - [x] Shelf labels by scanning along the shelf, with the camera or a scanner; "/" jumps to the search on the sell screen
 - [x] Amounts with a comma are read the way they were meant (1,250 and 12,5) in every form
 
