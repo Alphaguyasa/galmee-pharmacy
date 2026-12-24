@@ -1,4 +1,3 @@
-import { notFound } from "next/navigation";
 import { getLocale } from "next-intl/server";
 import { recordMove, strikeOutMove } from "@/actions/cash-moves";
 import { CashMoveForm, CashMoveList } from "@/components/galmee/cash-moves-card";
@@ -19,7 +18,6 @@ export default async function MoneyOutPage() {
   const month = monthPeriod(today);
   const week = shiftDay(today, -LATE_DAYS);
   const moves = await listCashMoves(month.fromDay < week ? month.fromDay : week, today);
-  if (moves === null) notFound();
   const recent = moves.filter((m) => m.day >= week);
   const thisMonth = moves.filter((m) => m.day >= month.fromDay);
   const byCategory = expensesByCategory(thisMonth);

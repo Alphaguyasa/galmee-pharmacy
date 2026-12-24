@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Wallet } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { cashDayStrings, type CashDay } from "@/lib/galmee/cash-day";
+import { drawerCash, movesByPerson, moveStrings, moveTotals, type CashMove } from "@/lib/galmee/cash-moves";
 import { cn } from "@/lib/utils";
 
 const step = "grid size-12 place-items-center rounded-md hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring print:hidden";
@@ -10,6 +11,8 @@ const step = "grid size-12 place-items-center rounded-md hover:bg-accent focus-v
 /**
  * The day's money for closing the drawer: the cash that should be there, by method and by person, with signature
  * lines on paper. Owners and managers see everyone; for staff pass only their own payments and `mine`.
+ * With `moves` (money that left or entered the drawer without a sale) the one figure takes them off and says how; staff
+ * see their own payments and their own moves, so their figure is what they themselves should be holding.
  */
 export function CashDaySheet({
   lang,
@@ -24,6 +27,8 @@ export function CashDaySheet({
   currentLabel,
   birr,
   printButton,
+  moves = [],
+  movesHref,
 }: {
   lang: string;
   cash: CashDay;
@@ -41,8 +46,18 @@ export function CashDaySheet({
   currentLabel?: string;
   birr: (n: number) => string;
   printButton: React.ReactNode;
+  /** The moves of the same day that this person may see. */
+  moves?: readonly CashMove[];
+  /** The page where a move is written down. */
+  movesHref?: string;
 }) {
   const t = cashDayStrings(lang);
+  const s = moveStrings(lang);
+  const counted = moves.filter((m) => m.struckOut === null);
+  const moved = moveTotals(counted);
+  const drawer = drawerCash(cash.cash, moved);
+  const touched = moved.cashIn + moved.cashOut > 0;
+  const own = movesByPerson(counted);
   // Shown only when a method has old balances in it; otherwise all of it is for the day's own work.
   const split = (l: { current: number; repaid: number }) => (currentLabel && l.repaid > 0 ? `${currentLabel} ${birr(l.current)} · ${t.oldBalances} ${birr(l.repaid)}` : undefined);
 
@@ -70,25 +85,52 @@ export function CashDaySheet({
         )}
       </nav>
 
-      {cash.count === 0 ? (
+      {movesHref ? (
+        <Link href={movesHref} className="inline-flex min-h-11 w-fit items-center text-sm font-medium text-primary underline underline-offset-4 print:hidden">
+          {s.link}
+        </Link>
+      ) : null}
+      {cash.count === 0 && counted.length === 0 ? (
         <EmptyState icon={Wallet} message={t.empty} />
       ) : (
         <>
-          <MoneySummaryCard label={t.drawer} figure={birr(cash.cash)} sub={t.allMoney(birr(cash.total), cash.count)} tone="in" />
-          <Table
+          <MoneySummaryCard
+            label={t.drawer}
+            figure={birr(drawer)}
+            tone={drawer < 0 ? "warn" : "in"}
+            sub={
+              <>
+                {touched ? <span className="block">{s.drawerHow(birr(cash.cash), birr(moved.cashIn), birr(moved.cashOut))}</span> : null}
+                {drawer < 0 ? <span className="block font-semibold text-foreground">{s.drawerMinus}</span> : null}
+                <span className="block">{t.allMoney(birr(cash.total), cash.count)}</span>
+              </>
+            }
+          />
+          {cash.count > 0 ? <Table
             title={t.byMethod}
             heads={[t.method, t.total]}
             rows={cash.methods.map((m) => ({ key: m.key, sub: split(m), cells: [methodName(m.key) ?? t.otherMethod, birr(m.total)] }))}
             foot={[t.total, birr(cash.total)]}
-          />
-          {mine ? null : (
+          /> : null}
+          {mine || cash.count === 0 ? null : (
             <Table
               title={t.byPerson}
               heads={[t.person, t.cashHeld, t.total]}
-              rows={cash.people.map((p) => ({ key: p.key, cells: [names.get(p.key) ?? t.noName, birr(p.cash), birr(p.total)] }))}
+              rows={cash.people.map((p) => ({ key: p.key, sub: own.has(p.key) ? s.drawerHow(birr(p.cash), birr(own.get(p.key)!.cashIn), birr(own.get(p.key)!.cashOut)) : undefined, cells: [names.get(p.key) ?? t.noName, birr(p.cash), birr(p.total)] }))}
               foot={[t.total, birr(cash.cash), birr(cash.total)]}
             />
           )}
+          {counted.length > 0 ? (
+            <Table
+              title={s.title}
+              heads={[s.what, s.amount]}
+              rows={counted.map((m) => ({
+                key: m.id,
+                sub: [m.note, m.method !== "cash" ? (methodName(m.method) ?? t.otherMethod) : null, m.byName].filter(Boolean).join(" · ") || undefined,
+                cells: [m.category ? s.categories[m.category] : s.kind[m.kind], `${m.kind === "float" ? "+" : "−"}${birr(m.amount)}`],
+              }))}
+            />
+          ) : null}
           <p className="text-sm text-muted-foreground">{t.note}</p>
           <div className="hidden grid-cols-2 gap-8 pt-14 print:grid">
             <p className="border-t border-foreground pt-1 text-sm">{t.handedBy}</p>
@@ -101,7 +143,7 @@ export function CashDaySheet({
   );
 }
 
-function Table({ title, heads, rows, foot }: { title: string; heads: string[]; rows: { key: string; sub?: string; cells: string[] }[]; foot: string[] }) {
+function Table({ title, heads, rows, foot }: { title: string; heads: string[]; rows: { key: string; sub?: string; cells: string[] }[]; foot?: string[] }) {
   return (
     <section className="grid grid-cols-1 gap-2">
       <h2 className="text-lg font-bold">{title}</h2>
@@ -131,7 +173,7 @@ function Table({ title, heads, rows, foot }: { title: string; heads: string[]; r
               </tr>
             ))}
           </tbody>
-          <tfoot>
+          {foot ? <tfoot>
             <tr className="font-bold">
               <th scope="row" className="px-2 py-2.5 text-left">
                 {foot[0]}
@@ -142,7 +184,7 @@ function Table({ title, heads, rows, foot }: { title: string; heads: string[]; r
                 </td>
               ))}
             </tr>
-          </tfoot>
+          </tfoot> : null}
         </table>
       </div>
     </section>

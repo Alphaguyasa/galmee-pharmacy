@@ -317,6 +317,76 @@ export type Database = {
           },
         ]
       }
+      cash_moves: {
+        Row: {
+          amount: number
+          business_date: string
+          category: string | null
+          client_ref: string | null
+          created_at: string
+          created_by: string
+          created_by_name: string | null
+          id: string
+          kind: string
+          method: Database["public"]["Enums"]["pay_method"]
+          note: string | null
+          tenant_id: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          business_date: string
+          category?: string | null
+          client_ref?: string | null
+          created_at?: string
+          created_by?: string
+          created_by_name?: string | null
+          id?: string
+          kind: string
+          method?: Database["public"]["Enums"]["pay_method"]
+          note?: string | null
+          tenant_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          amount?: number
+          business_date?: string
+          category?: string | null
+          client_ref?: string | null
+          created_at?: string
+          created_by?: string
+          created_by_name?: string | null
+          id?: string
+          kind?: string
+          method?: Database["public"]["Enums"]["pay_method"]
+          note?: string | null
+          tenant_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cash_moves_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ph_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "cash_moves_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       credit_ledger: {
         Row: {
           amount: number
@@ -1106,6 +1176,13 @@ export type Database = {
             foreignKeyName: "ph_purchase_orders_tenant_id_supplier_id_fkey"
             columns: ["tenant_id", "supplier_id"]
             isOneToOne: false
+            referencedRelation: "ph_supplier_balances"
+            referencedColumns: ["tenant_id", "supplier_id"]
+          },
+          {
+            foreignKeyName: "ph_purchase_orders_tenant_id_supplier_id_fkey"
+            columns: ["tenant_id", "supplier_id"]
+            isOneToOne: false
             referencedRelation: "ph_suppliers"
             referencedColumns: ["tenant_id", "id"]
           },
@@ -1557,6 +1634,90 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
+          },
+        ]
+      }
+      ph_supplier_entries: {
+        Row: {
+          amount: number
+          client_ref: string
+          created_at: string
+          created_by: string
+          day: string
+          due_date: string | null
+          id: string
+          kind: string
+          method: Database["public"]["Enums"]["pay_method"] | null
+          note: string | null
+          supplier_id: string
+          tenant_id: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          client_ref: string
+          created_at?: string
+          created_by?: string
+          day: string
+          due_date?: string | null
+          id?: string
+          kind: string
+          method?: Database["public"]["Enums"]["pay_method"] | null
+          note?: string | null
+          supplier_id: string
+          tenant_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          amount?: number
+          client_ref?: string
+          created_at?: string
+          created_by?: string
+          day?: string
+          due_date?: string | null
+          id?: string
+          kind?: string
+          method?: Database["public"]["Enums"]["pay_method"] | null
+          note?: string | null
+          supplier_id?: string
+          tenant_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ph_supplier_entries_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ph_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "ph_supplier_entries_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ph_supplier_entries_tenant_id_supplier_id_fkey"
+            columns: ["tenant_id", "supplier_id"]
+            isOneToOne: false
+            referencedRelation: "ph_supplier_balances"
+            referencedColumns: ["tenant_id", "supplier_id"]
+          },
+          {
+            foreignKeyName: "ph_supplier_entries_tenant_id_supplier_id_fkey"
+            columns: ["tenant_id", "supplier_id"]
+            isOneToOne: false
+            referencedRelation: "ph_suppliers"
+            referencedColumns: ["tenant_id", "id"]
           },
         ]
       }
@@ -2341,6 +2502,36 @@ export type Database = {
         ComputedFields: never
         Relationships: []
       }
+      ph_supplier_balances: {
+        Row: {
+          active: boolean | null
+          balance: number | null
+          last_day: string | null
+          name: string | null
+          next_due: string | null
+          oldest_open_day: string | null
+          phone: string | null
+          supplier_id: string | null
+          tenant_id: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "ph_suppliers_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ph_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "ph_suppliers_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       adjust_stock: {
@@ -2380,6 +2571,33 @@ export type Database = {
         }[]
       }
       bot_revoke_link: { Args: { p_link: string }; Returns: undefined }
+      cash_move_record: {
+        Args: {
+          p_amount: number
+          p_category?: string
+          p_client_ref?: string
+          p_day?: string
+          p_kind: string
+          p_method?: Database["public"]["Enums"]["pay_method"]
+          p_note?: string
+        }
+        Returns: string
+      }
+      cash_move_void: {
+        Args: { p_move: string; p_reason: string }
+        Returns: undefined
+      }
+      cash_moves_by_day: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          cash_in: number
+          cash_out: number
+          day: string
+          expenses: number
+          taken_by_owner: number
+          to_bank: number
+        }[]
+      }
       create_tenant: {
         Args: {
           p_full_name: string
@@ -2490,6 +2708,7 @@ export type Database = {
         Args: { p_item?: string; p_label: string; p_qty?: number }
         Returns: string
       }
+      ph_part_payment_on: { Args: Record<PropertyKey, never>; Returns: boolean }
       ph_queue_refill_reminder: {
         Args: { p_body: string; p_customer: string; p_item: string }
         Returns: Json
@@ -2522,6 +2741,8 @@ export type Database = {
           p_customer?: string
           p_lines: Json
           p_override_reason?: string
+          p_paid?: number
+          p_paid_method?: string
           p_payment: string
         }
         Returns: {
@@ -2630,6 +2851,23 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      ph_supplier_entry: {
+        Args: {
+          p_amount: number
+          p_client_ref: string
+          p_day?: string
+          p_due?: string
+          p_kind: string
+          p_method?: Database["public"]["Enums"]["pay_method"]
+          p_note?: string
+          p_supplier: string
+        }
+        Returns: string
+      }
+      ph_supplier_void: {
+        Args: { p_entry: string; p_reason: string }
+        Returns: string
       }
       ph_toggle_dose_preset: {
         Args: { p_active: boolean; p_id: string }

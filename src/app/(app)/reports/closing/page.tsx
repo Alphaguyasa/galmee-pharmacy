@@ -25,7 +25,7 @@ export default async function ClosingSlipPage({ searchParams }: { searchParams: 
     getLocale() as Promise<Locale>,
   ]);
   // Staff see only their own moves, so for them the drawer is what the sales brought in, as on the closing screen.
-  const moved = moveTotals(profile.role === "staff" ? [] : (cashMoves ?? []));
+  const moved = moveTotals(profile.role === "staff" ? [] : cashMoves);
   const s = moveStrings(locale);
 
   return (

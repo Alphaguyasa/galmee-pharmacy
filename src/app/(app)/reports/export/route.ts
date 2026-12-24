@@ -1,8 +1,10 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
 import { addisToday } from "@/lib/ethiopian-date";
+import { cashMoveSheet } from "@/lib/galmee/cash-moves";
 import { tenantExportSheets } from "@/lib/tenant-export";
 import { buildXlsx } from "@/lib/xlsx";
+import { listCashMoves } from "@/server/dal/cash-moves";
 import { EXPORT_ROW_CAP, exportTenantData } from "@/server/dal/export";
 import { hasRecentAuth } from "@/server/dal/reauth";
 
@@ -24,7 +26,7 @@ export async function GET() {
   }
 
   const sheets = tenantExportSheets(result.data, (key, values) => t(key, values), locale, new Date().toISOString(), EXPORT_ROW_CAP);
-  const file = buildXlsx(sheets);
+  const file = buildXlsx([...sheets, cashMoveSheet(await listCashMoves("2020-01-01", addisToday()), locale)]);
 
   return new Response(file.buffer as ArrayBuffer, {
     headers: {

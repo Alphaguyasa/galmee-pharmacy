@@ -84,6 +84,13 @@ export function moveTotals(moves: readonly CashMove[]): MoveTotals {
   return { cashOut: t.cashOut / 100, cashIn: t.cashIn / 100, expenses: t.expenses / 100, owner: t.owner / 100, bank: t.bank / 100, count: t.count };
 }
 
+/** Cash each person put in or gave out, by their id: it went through their hands, not only through the drawer. */
+export function movesByPerson(moves: readonly CashMove[]): Map<string, Pick<MoveTotals, "cashIn" | "cashOut">> {
+  const people = new Map<string, CashMove[]>();
+  for (const m of moves) if (m.byId && m.struckOut === null && m.method === "cash") people.set(m.byId, [...(people.get(m.byId) ?? []), m]);
+  return new Map([...people].map(([id, own]) => [id, moveTotals(own)]));
+}
+
 /** What should be in the drawer: the cash taken in, what was put in, less what left. Can be below zero when a move was forgotten. */
 export function drawerCash(takenIn: number, moves: Pick<MoveTotals, "cashIn" | "cashOut">): number {
   return (cents(takenIn) + cents(moves.cashIn) - cents(moves.cashOut)) / 100;
@@ -167,6 +174,8 @@ export type MoveStrings = {
   drawer: string;
   drawerHow: (taken: string, putIn: string, out: string) => string;
   drawerMinus: string;
+  by: string;
+  why: string;
   month: string;
   monthNone: string;
   total: string;
@@ -201,6 +210,8 @@ export const MOVE_STRINGS: Record<"am" | "om" | "en", MoveStrings> = {
     drawer: "Should be in the drawer",
     drawerHow: (taken, putIn, out) => `${taken} taken in + ${putIn} put in − ${out} out`,
     drawerMinus: "More left the drawer than came in. Was change from the day before not written down?",
+    by: "Written down by",
+    why: "Struck out because",
     month: "Expenses this month",
     monthNone: "No expense this month yet.",
     total: "Total",
@@ -242,6 +253,8 @@ export const MOVE_STRINGS: Record<"am" | "om" | "en", MoveStrings> = {
     drawer: "በመሳቢያው ውስጥ መኖር ያለበት",
     drawerHow: (taken, putIn, out) => `${taken} የገባ + ${putIn} የተጨመረ − ${out} የወጣ`,
     drawerMinus: "ከገባው በላይ ወጥቷል። ከትናንት የቀረ ዝርዝር ሳይጻፍ ቀርቷል?",
+    by: "የጻፈው",
+    why: "የተሰረዘበት ምክንያት",
     month: "የዚህ ወር ወጪዎች",
     monthNone: "በዚህ ወር ገና ወጪ የለም።",
     total: "ድምር",
@@ -283,6 +296,8 @@ export const MOVE_STRINGS: Record<"am" | "om" | "en", MoveStrings> = {
     drawer: "Sanduuqa keessa jiraachuu kan qabu",
     drawerHow: (taken, putIn, out) => `${taken} kan gale + ${putIn} kan dabalame − ${out} kan ba'e`,
     drawerMinus: "Kan gale caalaa ba'eera. Maallaqni kaleessa hafe utuu hin barreeffamin hafee?",
+    by: "Kan barreesse",
+    why: "Sababa haqameef",
     month: "Baasii ji'a kanaa",
     monthNone: "Ji'a kana ammaaf baasiin hin jiru.",
     total: "Ida'ama",
@@ -301,4 +316,19 @@ export const MOVE_STRINGS: Record<"am" | "om" | "en", MoveStrings> = {
 
 export function moveStrings(lang: string): MoveStrings {
   return MOVE_STRINGS[lang as keyof typeof MOVE_STRINGS] ?? MOVE_STRINGS.en;
+}
+
+/** Every move as one sheet for the owner's Excel copy; what went out is below zero, and what was struck out keeps its reason. */
+export function cashMoveSheet(moves: readonly CashMove[], lang: string): { name: string; rows: (string | number | null)[][] } {
+  const s = moveStrings(lang);
+  return {
+    name: s.title.slice(0, 31),
+    rows: [
+      [s.day, s.what, s.category, s.amount, s.method, s.note, s.by, s.why],
+      ...moves.map((m) => [
+        m.day, s.kind[m.kind], m.category ? s.categories[m.category] : null, m.kind === "float" ? m.amount : -m.amount,
+        m.method in s.methods ? s.methods[m.method as MoveMethod] : m.method, m.note, m.byName, m.struckOut,
+      ]),
+    ],
+  };
 }

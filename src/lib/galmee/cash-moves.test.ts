@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  MOVE_STRINGS, drawerCash, expensesByCategory, mayStrikeOut, moveProblem, moveTotals, readMove, toMoves, type CashMove, type CashMoveRow,
+  MOVE_STRINGS, cashMoveSheet, drawerCash, expensesByCategory, mayStrikeOut, moveProblem, moveTotals, movesByPerson, readMove, toMoves, type CashMove, type CashMoveRow,
 } from "./cash-moves";
 
 const move = (over: Partial<CashMove>): CashMove => ({
@@ -19,6 +19,16 @@ describe("adding up moves", () => {
   it("says what should be in the drawer, also below zero", () => {
     expect(drawerCash(5000.1, moveTotals(moves))).toBe(2499.8);
     expect(drawerCash(0, { cashIn: 0, cashOut: 20 })).toBe(-20);
+  });
+  it("keeps the cash that went through each person's hands apart", () => {
+    const own = movesByPerson([move({ amount: 50 }), move({ amount: 20, struckOut: "x" }), move({ amount: 5, method: "telebirr", byId: "b" }), move({ kind: "float", category: null, amount: 300, byId: "c" }), move({ byId: null })]);
+    expect([...own].map(([id, t]) => [id, t.cashIn, t.cashOut])).toEqual([["me", 0, 50], ["c", 300, 0]]);
+  });
+  it("writes a sheet with money out below zero", () => {
+    const { name, rows } = cashMoveSheet([move({ amount: 12.5, note: "tea" }), move({ kind: "float", category: null, amount: 300, struckOut: "twice" })], "en");
+    expect(name).toBe("Money out of the drawer");
+    expect(rows.slice(1)).toEqual([["2026-12-23", "Paid for something", "Food and tea", -12.5, "Cash", "tea", "Me", null], ["2026-12-23", "Put into the drawer", null, 300, "Cash", null, "Me", "twice"]]);
+    for (const lang of ["am", "om"]) expect(cashMoveSheet([], lang).name.length).toBeLessThanOrEqual(31);
   });
   it("puts the biggest kind of expense first", () => {
     expect(expensesByCategory(moves)).toEqual([{ category: "rent", amount: 700.2, count: 2 }, { category: "food", amount: 0.1, count: 1 }]);

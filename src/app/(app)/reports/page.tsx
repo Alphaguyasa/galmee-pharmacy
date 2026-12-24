@@ -45,7 +45,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   // Null while the database has no such table: then the closing counts as before.
   const s = moveStrings(locale);
   // Staff see only their own moves, so for them the whole drawer cannot be worked out: they get the link alone.
-  const moved = moveTotals(session.profile.role === "staff" ? [] : (cashMoves ?? []));
+  const moved = moveTotals(session.profile.role === "staff" ? [] : cashMoves);
   const drawer = drawerCash(closing.cashIn, moved);
   const credit = closing.rows.find((r) => r.method === "credit");
   const methodRows = closing.rows.filter(
@@ -110,12 +110,10 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
           )
         }
       />
-      {cashMoves !== null ? (
-        <Link href="/money-out" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-self-start whitespace-normal")}>
-          <HandCoins className="size-5" aria-hidden />
-          {s.link}
-        </Link>
-      ) : null}
+      <Link href="/money-out" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-self-start whitespace-normal")}>
+        <HandCoins className="size-5" aria-hidden />
+        {s.link}
+      </Link>
       <MoneySummaryCard
         tone={closing.creditGiven > 0 ? "owed" : "band"}
         size="md"
