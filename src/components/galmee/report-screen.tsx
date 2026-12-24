@@ -80,7 +80,7 @@ export function ReportScreen({
   if (!def) return null;
 
   return (
-    <section className="space-y-4" data-slot="report-screen">
+    <section className="galmee-report-paper space-y-4" data-slot="report-screen">
       <header className="hidden print:block">
         {business ? <p className="font-bold">{business}</p> : null}
         <p className="text-lg font-bold">{pickLang(def.title, lang)}</p>

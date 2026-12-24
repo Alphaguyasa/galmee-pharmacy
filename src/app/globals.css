@@ -390,3 +390,13 @@
     page: galmee-proforma;
   }
 }
+
+/* A printed report keeps margins, whatever the receipts of the app need. */
+@page galmee-report {
+  margin: 12mm;
+}
+@media print {
+  .galmee-report-paper {
+    page: galmee-report;
+  }
+}
