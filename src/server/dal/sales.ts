@@ -96,11 +96,3 @@ export async function recordSale(input: {
   }
   return { ok: true, saleId: data[0].sale_id, total: data[0].total };
 }
-
-/** Whether the database can split a sale into a part paid now and a part on credit. The till shows the field only then. */
-export async function partPaymentOn(): Promise<boolean> {
-  await getSession();
-  const supabase = await createClient();
-  const { data, error } = await supabase.rpc("ph_part_payment_on" as never);
-  return !error && (data as unknown) === true;
-}

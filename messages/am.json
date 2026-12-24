@@ -474,7 +474,8 @@
     "slipClosedBy": "የዘጋው፣ ፊርማ",
     "slipCheckedBy": "ያረጋገጠው፣ ፊርማ",
     "slipReturnedCash": "ለተመለሱ በጥሬ ገንዘብ የተመለሰ",
-    "slipReturnedOther": "ለተመለሱ በሌላ መንገድ የተመለሰ"
+    "slipReturnedOther": "ለተመለሱ በሌላ መንገድ የተመለሰ",
+    "supplierCash": "በዚህ ቀን {amount} ለአቅራቢዎች በጥሬ ገንዘብ ተከፍሏል። ከላይ አልተቀነሰም፦ ከዚህ መሳቢያ ከወጣ በዚያው መጠን ይቀንሳል።"
   },
   "walkouts": {
     "title": "የተጠየቁ ግን የሌሉ",
@@ -619,7 +620,8 @@
       "orders": "የግዢ ትዕዛዞች",
       "orderLines": "የግዢ መስመሮች",
       "walkouts": "ያልተገኙ ጥያቄዎች",
-      "supplierBook": "የአቅራቢዎች መዝገብ"
+      "supplierBook": "የአቅራቢዎች መዝገብ",
+      "repaymentVoids": "የተመለሱ ክፍያዎች"
     },
     "col": {
       "id": "መለያ",
@@ -671,7 +673,8 @@
       "receivedQty": "የገባ ብዛት",
       "asked": "የተጠየቀው",
       "day": "ቀን",
-      "voidReason": "የተሰረዘበት ምክንያት"
+      "voidReason": "የተሰረዘበት ምክንያት",
+      "by": "የመለሰው"
     },
     "about": {
       "field": "ርዕስ",

@@ -17,6 +17,7 @@ import { addisToday, formatEthiopianDate, isIsoDay, shiftIsoDay } from "@/lib/et
 import { formatAddisTime, formatBirr } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { listCashMoves } from "@/server/dal/cash-moves";
+import { supplierCashPaid } from "@/server/dal/supplier-debts";
 import { getSession } from "@/server/dal/session";
 import { getClosingByStaff, getCreditOverrides, getDailyClosing, getSalesForDay, type ClosingRowDTO } from "@/server/dal/reports";
 
@@ -29,20 +30,20 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
     .object({ day: z.string().refine((d) => isIsoDay(d) && d <= today).catch(today) })
     .parse({ day: today, ...(await searchParams) });
 
-  const [session, closing, sellers, overrides, daySales, cashMoves, t, tFind, tx, locale] = await Promise.all([
+  const [session, closing, sellers, overrides, daySales, cashMoves, supplierCash, t, tFind, tx, locale] = await Promise.all([
     getSession(),
     getDailyClosing(day),
     getClosingByStaff(day),
     getCreditOverrides(day),
     getSalesForDay(day),
     listCashMoves(day, day),
+    supplierCashPaid(day, day),
     getTranslations("reports"),
     getTranslations("findSale"),
     getTranslations("export"),
     getLocale() as Promise<Locale>,
   ]);
   const isToday = day === today;
-  // Null while the database has no such table: then the closing counts as before.
   const s = moveStrings(locale);
   // Staff see only their own moves, so for them the whole drawer cannot be worked out: they get the link alone.
   const moved = moveTotals(session.profile.role === "staff" ? [] : cashMoves);
@@ -110,6 +111,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
           )
         }
       />
+      {supplierCash > 0 ? <p className="num rounded-md border border-warn/40 bg-warn/10 p-3 text-sm md:max-w-md">{t("supplierCash", { amount: formatBirr(supplierCash, locale) })}</p> : null}
       <Link href="/money-out" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-self-start whitespace-normal")}>
         <HandCoins className="size-5" aria-hidden />
         {s.link}

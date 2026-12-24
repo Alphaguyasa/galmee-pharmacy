@@ -18,7 +18,7 @@ import { formatBirr, formatQty, itemName } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { getPurchaseOrder } from "@/server/dal/purchasing";
 import { getPriceCheck } from "@/server/dal/shelf";
-import { hasSupplierBook } from "@/server/dal/supplier-debts";
+import { mayUseSuppliers } from "@/server/dal/supplier-debts";
 import { getSession } from "@/server/dal/session";
 
 export default async function OrderPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ arrived?: string }> }) {
@@ -35,7 +35,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
     getTranslations({ locale: "am", namespace: "stock" }),
     getTranslations({ locale: "om", namespace: "stock" }),
     getTranslations({ locale: "en", namespace: "stock" }),
-    hasSupplierBook(),
+    mayUseSuppliers(),
     getTranslations("supplierDebts"),
     searchParams,
   ]);

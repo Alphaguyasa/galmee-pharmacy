@@ -1883,6 +1883,79 @@ export type Database = {
           },
         ]
       }
+      repayment_voids: {
+        Row: {
+          amount: number
+          created_at: string
+          created_by: string
+          created_by_name: string | null
+          customer_id: string
+          id: string
+          payment_id: string
+          reason: string
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          created_by: string
+          created_by_name?: string | null
+          customer_id: string
+          id?: string
+          payment_id: string
+          reason: string
+          tenant_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          created_by?: string
+          created_by_name?: string | null
+          customer_id?: string
+          id?: string
+          payment_id?: string
+          reason?: string
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "repayment_voids_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customer_balances"
+            referencedColumns: ["customer_id"]
+          },
+          {
+            foreignKeyName: "repayment_voids_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "repayment_voids_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: true
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "repayment_voids_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ph_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "repayment_voids_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sale_lines: {
         Row: {
           id: string
@@ -2918,6 +2991,10 @@ export type Database = {
           p_method?: Database["public"]["Enums"]["pay_method"]
           p_paid?: number
         }
+        Returns: string
+      }
+      repayment_void: {
+        Args: { p_payment: string; p_reason: string }
         Returns: string
       }
       sign_out_everywhere: { Args: { p_user?: string }; Returns: number }

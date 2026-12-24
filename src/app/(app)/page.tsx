@@ -33,7 +33,8 @@ export default async function HomePage() {
     getTranslations("reports"),
     getTranslations("customers"),
     getLocale() as Promise<Locale>,
-    listSupplierBalances(),
+    // The home screen still opens when only this could not be read.
+    listSupplierBalances().catch(() => null),
     getTranslations("supplierDebts"),
   ]);
   const due = dueCounts(suppliers ?? [], addisToday, shiftIsoDay(addisToday, SOON_DAYS));

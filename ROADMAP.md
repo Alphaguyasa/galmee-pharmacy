@@ -118,7 +118,7 @@
 - [x] The sale on the till survives leaving the screen, closing the browser or a dead battery (kept per login on the phone for half a day); a sale that got no answer comes back unchanged under the same number, so it is never rung up twice
 - [x] Put a sale aside for the next customer (up to eight, each with its time, medicines and total) and open it again with the prices and stock of now; what sold out meanwhile is taken off and named
 - [x] Change at the till: what the customer hands over (the likely sums are one tap) and what to give back, or what is missing; nothing of it is recorded
-- [ ] Part of a sale paid now and the rest on credit, in one sale: the receipt shows both and the credit limit counts only the credit part (built; switches on by itself with its change in the database)
+- [x] Part of a sale paid now and the rest on credit, in one sale: the receipt shows both and the credit limit counts only the credit part
 
 ## M-repeat: customers who come back
 
@@ -153,11 +153,11 @@
 
 ## M-returns: putting a sale right
 
-- [ ] Money out of the drawer: expenses by kind, what the owner took, what went to the bank and change put in, written down by whoever it happens to; the daily closing says what should be in the drawer, and the month's expenses add up per kind (screens built; switches on by itself with its table in the database)
+- [x] Money out of the drawer: expenses by kind, what the owner took, what went to the bank and change put in, written down by whoever it happens to; the daily closing says what should be in the drawer, and the month's expenses add up per kind
 - [x] Take a sale back from its receipt (owner and managers), all of it or some lines, with a reason: what the customer still owes from it comes off the debt first, the rest is given back by cash, Telebirr or bank; the boxes go back to the batches they came from, or not when they cannot be sold again. The sale and its receipt stay as they were
 - [x] Returns in the daily closing (money given back is off the drawer), week, month, CSV, Excel, earnings, customer statement and medicine history
 - [x] What came back is not counted as used: the buy list, the run-out days, the feast history and the refill pattern take it off the day it was sold
-- [ ] Take back a payment on credit written down by mistake (owner and managers), with a reason: the customer owes it again, the credit book shows both lines struck through, and the reports of that day no longer count it (screens built; switches on by itself with its table in the database)
+- [x] Take back a payment on credit written down by mistake (owner and managers), with a reason: the customer owes it again, the credit book shows both lines struck through, and the reports of that day no longer count it
 - [x] A record that does not exist shows the "not found" page inside the app, with the menu around it
 
 ## M-offline: a phone that opens anywhere, and a phone that is shared
@@ -212,4 +212,5 @@
 
 ## M-suppliers: what the pharmacy owes
 
-- [ ] A book per supplier (owner and managers): goods taken on credit with the day to pay by, money paid, what is owed now, whom to pay first and what is late; the debt of a delivery is offered right after receiving it; a wrong line is struck out with a reason; also in the Excel export (built; appears when the database update is live)
+- [x] A book per supplier (owner and managers): goods taken on credit with the day to pay by, money paid, what is owed now, whom to pay first and what is late; the debt of a delivery is offered right after receiving it; a wrong line is struck out with a reason; also in the Excel export
+- [x] Cash paid to suppliers that day is named beside the drawer on the daily closing, so a count that is short by it is understood

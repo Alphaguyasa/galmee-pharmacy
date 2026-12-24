@@ -115,7 +115,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
                 business: session.tenant.name,
                 name: customer.name,
                 balance: customer.balance,
-                entries: entries.filter((e) => countsForCustomer(marks?.get(e.id))).map((e) => ({ at: e.createdAt, kind: e.type === "debt" ? "debt" : "paid", amount: e.amount })),
+                entries: entries.filter((e) => countsForCustomer(marks.get(e.id))).map((e) => ({ at: e.createdAt, kind: e.type === "debt" ? "debt" : "paid", amount: e.amount })),
               })}
             />
           ) : null}
@@ -125,7 +125,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
         ) : (
           <ListSheet>
             {entries.map((entry) => {
-              const mark = marks?.get(entry.id);
+              const mark = marks.get(entry.id);
               const undone = mark?.kind === "voided" || mark?.kind === "correction";
               const title = undone ? words[mark.kind] : t(entry.type === "debt" ? "debt" : entry.isReturn ? "returned" : "repayment");
               return (

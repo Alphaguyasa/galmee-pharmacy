@@ -21,8 +21,8 @@ export type TenantExportInput = {
   orderLines: Table;
   walkouts: Table;
   receipts: Table;
-  /** Left out while the database has no supplier book. */
-  supplierBook?: Table;
+  supplierBook: Table;
+  repaymentVoids: Table;
 };
 
 /** Translator for keys under `export` (sheet.*, col.*, about.*, yes, no). */
@@ -180,9 +180,7 @@ export function tenantExportSheets(data: TenantExportInput, t: ExportT, locale: 
         ...data.walkouts.rows.map((r) => [text(r.created_at), text(r.label), medicine(r.item_id), text(r.item_id), num(r.qty)]),
       ],
     },
-  ];
-  if (data.supplierBook) {
-    sheets.push({
+    {
       key: "supplierBook",
       table: data.supplierBook,
       rows: [
@@ -191,8 +189,16 @@ export function tenantExportSheets(data: TenantExportInput, t: ExportT, locale: 
           text(r.id), text(r.day), text(suppliers.get(String(r.supplier_id))?.name), text(r.supplier_id), text(r.kind), money(r.amount), text(r.due_date), text(r.method), text(r.note), text(r.created_at), text(r.void_reason), text(r.client_ref),
         ]),
       ],
-    });
-  }
+    },
+    {
+      key: "repaymentVoids",
+      table: data.repaymentVoids,
+      rows: [
+        head("id", "created", "customer", "customerId", "refId", "voidReason", "by"),
+        ...data.repaymentVoids.rows.map((r) => [text(r.id), text(r.created_at), customer(r.customer_id), text(r.customer_id), text(r.payment_id), text(r.reason), text(r.created_by_name)]),
+      ],
+    },
+  ];
 
   const about: XlsxCell[][] = [
     [t("about.field"), t("about.value")],

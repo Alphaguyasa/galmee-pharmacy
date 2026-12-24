@@ -474,7 +474,8 @@
     "slipClosedBy": "Closed by, signature",
     "slipCheckedBy": "Checked by, signature",
     "slipReturnedCash": "Given back in cash for returns",
-    "slipReturnedOther": "Given back another way for returns"
+    "slipReturnedOther": "Given back another way for returns",
+    "supplierCash": "{amount} was paid to suppliers in cash this day. It is not taken off above: if it came out of this drawer, that much less is in it."
   },
   "walkouts": {
     "title": "Asked for, not in stock",
@@ -619,7 +620,8 @@
       "orders": "Purchase orders",
       "orderLines": "Purchase lines",
       "walkouts": "Walk-outs",
-      "supplierBook": "Supplier book"
+      "supplierBook": "Supplier book",
+      "repaymentVoids": "Payments taken back"
     },
     "col": {
       "id": "ID",
@@ -671,7 +673,8 @@
       "receivedQty": "Quantity received",
       "asked": "Asked for",
       "day": "Day",
-      "voidReason": "Struck out because"
+      "voidReason": "Struck out because",
+      "by": "Taken back by"
     },
     "about": {
       "field": "Item",

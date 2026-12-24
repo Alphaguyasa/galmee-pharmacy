@@ -474,7 +474,8 @@
     "slipClosedBy": "Kan cufe, mallattoo",
     "slipCheckedBy": "Kan mirkaneesse, mallattoo",
     "slipReturnedCash": "Kan deebi'eef callaan kenname",
-    "slipReturnedOther": "Kan deebi'eef karaa biraan kenname"
+    "slipReturnedOther": "Kan deebi'eef karaa biraan kenname",
+    "supplierCash": "Guyyaa kana {amount} dhiyeessitootaaf callaan kaffalameera. Olitti hin hir'ifamne: saanduqa kana keessaa yoo ba'e, hanga sana hir'ata."
   },
   "walkouts": {
     "title": "Gaafatame, hin jiru",
@@ -619,7 +620,8 @@
       "orders": "Ajaja bittaa",
       "orderLines": "Sararoota bittaa",
       "walkouts": "Gaaffii hin argamne",
-      "supplierBook": "Galmee dhiyeessitootaa"
+      "supplierBook": "Galmee dhiyeessitootaa",
+      "repaymentVoids": "Kaffaltii deebi'an"
     },
     "col": {
       "id": "Eenyummeessa",
@@ -671,7 +673,8 @@
       "receivedQty": "Baay'ina galfame",
       "asked": "Kan gaafatame",
       "day": "Guyyaa",
-      "voidReason": "Sababa haqameef"
+      "voidReason": "Sababa haqameef",
+      "by": "Kan deebise"
     },
     "about": {
       "field": "Mata duree",

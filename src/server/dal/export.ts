@@ -18,6 +18,7 @@ type Table =
   | "profiles"
   | "ph_suppliers"
   | "ph_supplier_entries"
+  | "repayment_voids"
   | "ph_purchase_orders"
   | "ph_purchase_lines"
   | "ph_walkouts"
@@ -46,7 +47,8 @@ export type TenantExportDTO = {
   orderLines: ExportTable;
   walkouts: ExportTable;
   receipts: ExportTable;
-  supplierBook?: ExportTable;
+  supplierBook: ExportTable;
+  repaymentVoids: ExportTable;
 };
 
 export type ExportResult = { ok: true; data: TenantExportDTO } | { ok: false; code: "forbidden" | "generic" };
@@ -81,7 +83,7 @@ export async function exportTenantData(): Promise<ExportResult> {
   }
 
   try {
-    const [items, batches, customers, balances, sales, saleLines, payments, ledger, staff, suppliers, orders, orderLines, walkouts, receipts, supplierBook] =
+    const [items, batches, customers, balances, sales, saleLines, payments, ledger, staff, suppliers, orders, orderLines, walkouts, receipts, supplierBook, repaymentVoids] =
       await Promise.all([
         readAll("items", "id, sku, name_en, name_am, name_om, unit, category, price, cost, reorder_level, tracks_expiry, active, created_at", "created_at"),
         readAll("stock_batches", "id, item_id, batch_no, qty, cost, expiry_date, received_at", "received_at"),
@@ -97,11 +99,8 @@ export async function exportTenantData(): Promise<ExportResult> {
         readAll("ph_purchase_lines", "id, po_id, item_id, qty, received_qty, unit_cost, batch_no, expiry_date", "created_at"),
         readAll("ph_walkouts", "id, created_at, label, item_id, qty", "created_at"),
         readAll("ph_sale_receipts", "sale_id, receipt_no", "sale_id"),
-        // Newer than some databases: the sheet is left out where the table is not known.
-        readAll("ph_supplier_entries", "id, day, supplier_id, kind, amount, due_date, method, note, created_at, void_reason, client_ref", "created_at").catch((e: unknown) => {
-          if (e instanceof Error && (e.cause === "PGRST205" || e.cause === "42P01")) return undefined;
-          throw e;
-        }),
+        readAll("ph_supplier_entries", "id, day, supplier_id, kind, amount, due_date, method, note, created_at, void_reason, client_ref", "created_at"),
+        readAll("repayment_voids", "id, payment_id, customer_id, reason, created_by_name, created_at", "created_at"),
       ]);
     return {
       ok: true,
@@ -122,6 +121,7 @@ export async function exportTenantData(): Promise<ExportResult> {
         walkouts,
         receipts,
         supplierBook,
+        repaymentVoids,
       },
     };
   } catch {

@@ -46,7 +46,6 @@ export function SellForm({
   userId,
   customers,
   canOverride,
-  partPayment = false,
   voice = false,
 }: {
   /** Whose till this is: what is on it is remembered on the phone per login. */
@@ -54,8 +53,6 @@ export function SellForm({
   customers: { id: string; name: string }[];
   /** Owners and managers may sell on credit past a customer's limit with a reason. */
   canOverride: boolean;
-  /** A credit customer may pay part of the sale at once (the database can record it). */
-  partPayment?: boolean;
   /** Show the hold-to-talk button (the deployment has voice switched on; each recording is capped per business). */
   voice?: boolean;
 }) {
@@ -412,7 +409,7 @@ export function SellForm({
       setMessage({ tone: "error", text: t("errorCustomer") });
       return;
     }
-    const paidNow = partPayment && payment === "credit" && paidText.trim() !== "" ? parseAmount(paidText) : undefined;
+    const paidNow = payment === "credit" && paidText.trim() !== "" ? parseAmount(paidText) : undefined;
     if (paidNow === null) {
       setMessage({ tone: "error", text: t("paidNow.wrong") });
       return;
@@ -721,7 +718,7 @@ export function SellForm({
           )
         ) : null}
 
-        {partPayment && payment === "credit" && customers.length > 0 && cart.length > 0 ? (
+        {payment === "credit" && customers.length > 0 && cart.length > 0 ? (
           <PaidNow
             total={total}
             text={paidText}

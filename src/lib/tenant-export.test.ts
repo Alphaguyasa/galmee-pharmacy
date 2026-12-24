@@ -32,6 +32,8 @@ const data: TenantExportInput = {
   orderLines: table([{ id: "ol1", po_id: "o1", item_id: "i1", qty: 40, received_qty: 40, unit_cost: 1.2, batch_no: "A12", expiry_date: "2027-01-31" }]),
   walkouts: table([{ id: "w1", created_at: "2026-11-04T10:00:00Z", label: "Insulin pen", item_id: null, qty: 1 }], true),
   receipts: table([{ sale_id: "s1", receipt_no: "PS-000001" }]),
+  supplierBook: table([{ id: "e1", day: "2026-12-01", supplier_id: "sup1", kind: "bill", amount: "1500", due_date: "2026-12-20" }]),
+  repaymentVoids: table([{ id: "v1", payment_id: "p1", customer_id: "c1", reason: "Wrong amount", created_by_name: "Tigist", created_at: "2026-12-02" }]),
 };
 
 const sheets = tenantExportSheets(data, t, "am", "2026-11-26T12:00:00Z", 50000);
@@ -40,8 +42,7 @@ const sheet = (name: string) => sheets.find((s) => s.name === name)!.rows;
 describe("tenantExportSheets", () => {
   it("starts with an About sheet, then one sheet per kind of record", () => {
     expect(sheets.map((s) => s.name)).toEqual([
-      "About", "Medicines", "Stock batches", "Customers", "Sales", "Sale lines", "Payments", "Credit ledger", "Suppliers", "Purchase orders", "Purchase lines", "Walk-outs",
-    ]);
+      "About", "Medicines", "Stock batches", "Customers", "Sales", "Sale lines", "Payments", "Credit ledger", "Suppliers", "Purchase orders", "Purchase lines", "Walk-outs", "Supplier book", "Payments taken back"]);
     const about = sheet("About");
     expect(about[1]).toEqual(["Pharmacy", "Abebe Pharmacy"]);
     expect(about).toContainEqual(["Customers", 2, null]);

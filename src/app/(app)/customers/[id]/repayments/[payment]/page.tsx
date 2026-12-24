@@ -10,7 +10,7 @@ import { addisToday, formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/format";
 import { voidStrings } from "@/lib/galmee/repayment-void";
 import { getCustomer } from "@/server/dal/customers";
-import { getRepayment, getStatementMarks } from "@/server/dal/repayment-voids";
+import { getRepayment } from "@/server/dal/repayment-voids";
 import { getSession } from "@/server/dal/session";
 
 /** One repayment, and the way to take it back when it was written down by mistake (owner and managers). */
@@ -18,10 +18,10 @@ export default async function RepaymentPage({ params }: { params: Promise<{ id: 
   const parsed = z.object({ id: z.uuid(), payment: z.uuid() }).safeParse(await params);
   if (!parsed.success) notFound();
   const { id, payment } = parsed.data;
-  const [{ profile }, customer, repayment, marks, t, tm, locale] = await Promise.all([
-    getSession(), getCustomer(id), getRepayment(id, payment), getStatementMarks(id), getTranslations("customers"), getTranslations("reports.methods"), getLocale() as Promise<Locale>,
+  const [{ profile }, customer, repayment, t, tm, locale] = await Promise.all([
+    getSession(), getCustomer(id), getRepayment(id, payment), getTranslations("customers"), getTranslations("reports.methods"), getLocale() as Promise<Locale>,
   ]);
-  if (!customer || !repayment || !marks) notFound();
+  if (!customer || !repayment) notFound();
   if (profile.role !== "owner" && profile.role !== "manager") redirect(`/customers/${id}`);
   const s = voidStrings(locale);
 
