@@ -37,6 +37,7 @@ export function ReportScreen({
   initial = { kind: "today" },
   onPeriodChange,
   actions,
+  business,
 }: {
   defs: ReportDef[];
   lang: string;
@@ -48,6 +49,8 @@ export function ReportScreen({
   onPeriodChange?: (choice: PeriodChoice, period: PickedPeriod) => void;
   /** Extra buttons next to Print (Export CSV, 80 mm summary). */
   actions?: (ctx: { def: ReportDef; period: PickedPeriod; rows: ReportRow[] }) => React.ReactNode;
+  /** Named at the top of the printed report. */
+  business?: string;
 }) {
   const [choice, setChoice] = useState<PeriodChoice>(initial);
   const [defKey, setDefKey] = useState(defs[0]?.key);
@@ -78,16 +81,23 @@ export function ReportScreen({
 
   return (
     <section className="space-y-4" data-slot="report-screen">
-      <PeriodPicker
-        lang={lang}
-        today={today}
-        value={choice}
-        extras={extras}
-        onChange={(c, p) => {
-          setChoice(c);
-          onPeriodChange?.(c, p);
-        }}
-      />
+      <header className="hidden print:block">
+        {business ? <p className="font-bold">{business}</p> : null}
+        <p className="text-lg font-bold">{pickLang(def.title, lang)}</p>
+        <p>{period.label}</p>
+      </header>
+      <div className="print:hidden">
+        <PeriodPicker
+          lang={lang}
+          today={today}
+          value={choice}
+          extras={extras}
+          onChange={(c, p) => {
+            setChoice(c);
+            onPeriodChange?.(c, p);
+          }}
+        />
+      </div>
       {defs.length > 1 ? (
         <div role="tablist" className="-mx-1 flex gap-1 overflow-x-auto border-b px-1 print:hidden">
           {defs.map((d) => (
