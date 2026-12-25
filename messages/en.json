@@ -621,7 +621,11 @@
       "orderLines": "Purchase lines",
       "walkouts": "Walk-outs",
       "supplierBook": "Supplier book",
-      "repaymentVoids": "Payments taken back"
+      "repaymentVoids": "Payments taken back",
+      "returns": "Sales taken back",
+      "returnLines": "Lines taken back",
+      "doseLabels": "Dose labels",
+      "creditOverrides": "Over the credit limit"
     },
     "col": {
       "id": "ID",
@@ -674,7 +678,19 @@
       "asked": "Asked for",
       "day": "Day",
       "voidReason": "Struck out because",
-      "by": "Taken back by"
+      "by": "Taken back by",
+      "returnId": "Return ID",
+      "moneyBack": "Money given back (birr)",
+      "offDebt": "Taken off the debt (birr)",
+      "reason": "Reason",
+      "recordedBy": "Recorded by",
+      "restocked": "Back in stock",
+      "patient": "Patient",
+      "dose": "Dose",
+      "timesPerDay": "Times a day",
+      "days": "Days",
+      "food": "Food",
+      "amountOver": "Over the limit (birr)"
     },
     "about": {
       "field": "Item",

@@ -621,7 +621,11 @@
       "orderLines": "የግዢ መስመሮች",
       "walkouts": "ያልተገኙ ጥያቄዎች",
       "supplierBook": "የአቅራቢዎች መዝገብ",
-      "repaymentVoids": "የተመለሱ ክፍያዎች"
+      "repaymentVoids": "የተመለሱ ክፍያዎች",
+      "returns": "የተመለሱ ሽያጮች",
+      "returnLines": "የተመለሱ መስመሮች",
+      "doseLabels": "የአወሳሰድ መለያዎች",
+      "creditOverrides": "ከዱቤ ገደብ በላይ"
     },
     "col": {
       "id": "መለያ",
@@ -674,7 +678,19 @@
       "asked": "የተጠየቀው",
       "day": "ቀን",
       "voidReason": "የተሰረዘበት ምክንያት",
-      "by": "የመለሰው"
+      "by": "የመለሰው",
+      "returnId": "የተመላሽ መለያ",
+      "moneyBack": "የተመለሰ ገንዘብ (ብር)",
+      "offDebt": "ከዕዳ የተቀነሰ (ብር)",
+      "reason": "ምክንያት",
+      "recordedBy": "የመዘገበው",
+      "restocked": "ወደ ክምችት የተመለሰ",
+      "patient": "ታካሚ",
+      "dose": "መጠን በአንድ ጊዜ",
+      "timesPerDay": "በቀን ስንት ጊዜ",
+      "days": "ቀናት",
+      "food": "ምግብ",
+      "amountOver": "ከገደብ በላይ (ብር)"
     },
     "about": {
       "field": "ርዕስ",

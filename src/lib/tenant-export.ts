@@ -23,6 +23,10 @@ export type TenantExportInput = {
   receipts: Table;
   supplierBook: Table;
   repaymentVoids: Table;
+  returns: Table;
+  returnLines: Table;
+  doseLabels: Table;
+  creditOverrides: Table;
 };
 
 /** Translator for keys under `export` (sheet.*, col.*, about.*, yes, no). */
@@ -56,6 +60,7 @@ export function tenantExportSheets(data: TenantExportInput, t: ExportT, locale: 
   const staff = index(data.staff.rows, "user_id");
   const suppliers = index(data.suppliers.rows, "id");
   const receipts = index(data.receipts.rows, "sale_id");
+  const saleLines = index(data.saleLines.rows, "id");
 
   const medicine = (id: unknown): XlsxCell => {
     const item = id === null || id === undefined ? undefined : items.get(String(id));
@@ -63,6 +68,7 @@ export function tenantExportSheets(data: TenantExportInput, t: ExportT, locale: 
     return itemName({ en: String(item.name_en ?? ""), am: (item.name_am as string | null) ?? null, om: (item.name_om as string | null) ?? null }, locale);
   };
   const customer = (id: unknown): XlsxCell => (id ? text(customers.get(String(id))?.name) : null);
+  const person = (id: unknown): XlsxCell => (id ? text(staff.get(String(id))?.full_name) : null);
   const head = (...keys: string[]) => keys.map((k) => t(`col.${k}`));
 
   const sheets: { key: string; table: Table; rows: XlsxCell[][] }[] = [
@@ -196,6 +202,46 @@ export function tenantExportSheets(data: TenantExportInput, t: ExportT, locale: 
       rows: [
         head("id", "created", "customer", "customerId", "refId", "voidReason", "by"),
         ...data.repaymentVoids.rows.map((r) => [text(r.id), text(r.created_at), customer(r.customer_id), text(r.customer_id), text(r.payment_id), text(r.reason), text(r.created_by_name)]),
+      ],
+    },
+    {
+      key: "returns",
+      table: data.returns,
+      rows: [
+        head("id", "created", "saleId", "receiptNo", "customer", "customerId", "total", "moneyBack", "offDebt", "method", "reason", "recordedBy", "clientRef"),
+        ...data.returns.rows.map((r) => [
+          text(r.id), text(r.created_at), text(r.sale_id), text(receipts.get(String(r.sale_id))?.receipt_no), customer(r.customer_id), text(r.customer_id),
+          money(r.total), money(r.money_back), money(r.off_debt), text(r.method), text(r.reason), person(r.created_by), text(r.client_ref),
+        ]),
+      ],
+    },
+    {
+      key: "returnLines",
+      table: data.returnLines,
+      rows: [
+        head("returnId", "medicine", "itemId", "qty", "price", "restocked"),
+        ...data.returnLines.rows.map((r) => [text(r.return_id), medicine(r.item_id), text(r.item_id), num(r.qty), money(r.price), yesNo(r.restocked)]),
+      ],
+    },
+    {
+      key: "doseLabels",
+      table: data.doseLabels,
+      rows: [
+        head("saleId", "created", "patient", "medicine", "dose", "timesPerDay", "days", "food", "notes", "recordedBy"),
+        ...data.doseLabels.rows.map((r) => [
+          text(r.sale_id), text(r.created_at), text(r.patient_name), medicine(saleLines.get(String(r.sale_line_id))?.item_id), text(`${r.dose_qty} ${r.dose_unit}`),
+          num(r.times_per_day), num(r.duration_days), text(r.food_relation), text(r.note), person(r.created_by),
+        ]),
+      ],
+    },
+    {
+      key: "creditOverrides",
+      table: data.creditOverrides,
+      rows: [
+        head("id", "created", "customer", "customerId", "saleId", "amountOver", "reason", "recordedBy"),
+        ...data.creditOverrides.rows.map((r) => [
+          text(r.id), text(r.created_at), customer(r.customer_id), text(r.customer_id), text(r.sale_id), money(r.amount_over), text(r.reason), person(r.created_by),
+        ]),
       ],
     },
   ];

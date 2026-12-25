@@ -621,7 +621,11 @@
       "orderLines": "Sararoota bittaa",
       "walkouts": "Gaaffii hin argamne",
       "supplierBook": "Galmee dhiyeessitootaa",
-      "repaymentVoids": "Kaffaltii deebi'an"
+      "repaymentVoids": "Kaffaltii deebi'an",
+      "returns": "Gurgurtaa deebi'e",
+      "returnLines": "Sararoota deebi'an",
+      "doseLabels": "Asxaa fudhannaa",
+      "creditOverrides": "Daangaa liqii ol"
     },
     "col": {
       "id": "Eenyummeessa",
@@ -674,7 +678,19 @@
       "asked": "Kan gaafatame",
       "day": "Guyyaa",
       "voidReason": "Sababa haqameef",
-      "by": "Kan deebise"
+      "by": "Kan deebise",
+      "returnId": "Eenyummeessa deebii",
+      "moneyBack": "Maallaqa deebi'e (qarshii)",
+      "offDebt": "Liqii irraa kan hir'ate (qarshii)",
+      "reason": "Sababa",
+      "recordedBy": "Kan galmeesse",
+      "restocked": "Kuusaatti kan deebi'e",
+      "patient": "Dhukkubsataa",
+      "dose": "Hanga yeroo tokkoo",
+      "timesPerDay": "Guyyaatti yeroo meeqa",
+      "days": "Guyyoota",
+      "food": "Nyaata",
+      "amountOver": "Daangaa ol (qarshii)"
     },
     "about": {
       "field": "Mata duree",

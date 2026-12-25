@@ -22,7 +22,11 @@ type Table =
   | "ph_purchase_orders"
   | "ph_purchase_lines"
   | "ph_walkouts"
-  | "ph_sale_receipts";
+  | "ph_sale_receipts"
+  | "ph_sale_returns"
+  | "ph_sale_return_lines"
+  | "ph_dose_labels"
+  | "ph_credit_overrides";
 
 type Query = {
   order(column: string): Query;
@@ -49,6 +53,10 @@ export type TenantExportDTO = {
   receipts: ExportTable;
   supplierBook: ExportTable;
   repaymentVoids: ExportTable;
+  returns: ExportTable;
+  returnLines: ExportTable;
+  doseLabels: ExportTable;
+  creditOverrides: ExportTable;
 };
 
 export type ExportResult = { ok: true; data: TenantExportDTO } | { ok: false; code: "forbidden" | "generic" };
@@ -84,7 +92,7 @@ export async function exportTenantData(): Promise<ExportResult> {
   }
 
   try {
-    const [items, batches, customers, balances, sales, saleLines, payments, ledger, staff, suppliers, orders, orderLines, walkouts, receipts, supplierBook, repaymentVoids] =
+    const [items, batches, customers, balances, sales, saleLines, payments, ledger, staff, suppliers, orders, orderLines, walkouts, receipts, supplierBook, repaymentVoids, returns, returnLines, doseLabels, creditOverrides] =
       await Promise.all([
         readAll("items", "id, sku, name_en, name_am, name_om, unit, category, price, cost, reorder_level, tracks_expiry, active, created_at", "created_at"),
         readAll("stock_batches", "id, item_id, batch_no, qty, cost, expiry_date, received_at", "received_at"),
@@ -102,6 +110,10 @@ export async function exportTenantData(): Promise<ExportResult> {
         readAll("ph_sale_receipts", "sale_id, receipt_no", "sale_id"),
         readAll("ph_supplier_entries", "id, day, supplier_id, kind, amount, due_date, method, note, created_at, void_reason, client_ref", "created_at"),
         readAll("repayment_voids", "id, payment_id, customer_id, reason, created_by_name, created_at", "created_at"),
+        readAll("ph_sale_returns", "id, sale_id, customer_id, total, money_back, off_debt, method, reason, created_by, created_at, client_ref", "created_at"),
+        readAll("ph_sale_return_lines", "id, return_id, sale_line_id, item_id, qty, price, restocked", "id"),
+        readAll("ph_dose_labels", "id, sale_id, sale_line_id, patient_name, dose_qty, dose_unit, times_per_day, duration_days, food_relation, note, created_by, created_at", "created_at"),
+        readAll("ph_credit_overrides", "id, sale_id, customer_id, amount_over, reason, created_by, created_at", "created_at"),
       ]);
     return {
       ok: true,
@@ -123,6 +135,10 @@ export async function exportTenantData(): Promise<ExportResult> {
         receipts,
         supplierBook,
         repaymentVoids,
+        returns,
+        returnLines,
+        doseLabels,
+        creditOverrides,
       },
     };
   } catch {

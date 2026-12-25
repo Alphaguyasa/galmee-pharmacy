@@ -34,6 +34,10 @@ const data: TenantExportInput = {
   receipts: table([{ sale_id: "s1", receipt_no: "PS-000001" }]),
   supplierBook: table([{ id: "e1", day: "2026-12-01", supplier_id: "sup1", kind: "bill", amount: "1500", due_date: "2026-12-20" }]),
   repaymentVoids: table([{ id: "v1", payment_id: "p1", customer_id: "c1", reason: "Wrong amount", created_by_name: "Tigist", created_at: "2026-12-02" }]),
+  returns: table([{ id: "rt1", sale_id: "s1", customer_id: "c1", total: "5.00", money_back: 0, off_debt: "5.00", method: null, reason: "Wrong strength", created_by: "u1", created_at: "2026-11-04T09:00:00Z", client_ref: "r9" }]),
+  returnLines: table([{ id: "rl1", return_id: "rt1", sale_line_id: "l1", item_id: "i1", qty: 2, price: 2.5, restocked: true }]),
+  doseLabels: table([{ id: "dl1", sale_id: "s1", sale_line_id: "l1", patient_name: "Sara", dose_qty: 1, dose_unit: "tablet", times_per_day: 3, duration_days: 5, food_relation: "after", note: null, created_by: "u1", created_at: "2026-11-03T10:01:00Z" }]),
+  creditOverrides: table([{ id: "co1", sale_id: "s1", customer_id: "c1", amount_over: "20", reason: "Pays Friday", created_by: "u1", created_at: "2026-11-03T10:00:00Z" }]),
 };
 
 const sheets = tenantExportSheets(data, t, "am", "2026-11-26T12:00:00Z", 50000);
@@ -42,7 +46,8 @@ const sheet = (name: string) => sheets.find((s) => s.name === name)!.rows;
 describe("tenantExportSheets", () => {
   it("starts with an About sheet, then one sheet per kind of record", () => {
     expect(sheets.map((s) => s.name)).toEqual([
-      "About", "Medicines", "Stock batches", "Customers", "Sales", "Sale lines", "Payments", "Credit ledger", "Suppliers", "Purchase orders", "Purchase lines", "Walk-outs", "Supplier book", "Payments taken back"]);
+      "About", "Medicines", "Stock batches", "Customers", "Sales", "Sale lines", "Payments", "Credit ledger", "Suppliers", "Purchase orders", "Purchase lines", "Walk-outs", "Supplier book", "Payments taken back",
+      "Sales taken back", "Lines taken back", "Dose labels", "Over the credit limit"]);
     const about = sheet("About");
     expect(about[1]).toEqual(["Pharmacy", "Abebe Pharmacy"]);
     expect(about).toContainEqual(["Customers", 2, null]);
@@ -66,6 +71,13 @@ describe("tenantExportSheets", () => {
     expect(sheet("Sale lines")[1]).toEqual(["s1", "ፓራሲታሞል 500 mg", "i1", 3, 2.5, 7.5]);
     expect(sheet("Purchase orders")[1][1]).toBe("Addis Drug Supply");
     expect(sheet("Walk-outs")[1][2]).toBeNull();
+  });
+
+  it("keeps sales taken back, so a sale is not read as money that stayed", () => {
+    expect(sheet("Sales taken back")[1].slice(2, 12)).toEqual(["s1", "PS-000001", "Kebede T.", "c1", 5, 0, 5, null, "Wrong strength", "Hana M."]);
+    expect(sheet("Lines taken back")[1]).toEqual(["rt1", "ፓራሲታሞል 500 mg", "i1", 2, 2.5, "Yes"]);
+    expect(sheet("Dose labels")[1].slice(2, 7)).toEqual(["Sara", "ፓራሲታሞል 500 mg", "1 tablet", 3, 5]);
+    expect(sheet("Over the credit limit")[1].slice(5, 8)).toEqual([20, "Pays Friday", "Hana M."]);
   });
 
   it("gives each customer their balance, 0 when they owe nothing", () => {
