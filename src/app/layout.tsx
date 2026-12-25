@@ -5,6 +5,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ServiceWorkerRegister } from "@/components/sw-register";
 import { parseTheme, THEME_COOKIE, themeColorFor } from "@/lib/galmee/theme";
 import { ethiopic, latin } from "./fonts";
+import { NewDay } from "@/components/galmee/new-day";
 import { NotSent } from "@/components/galmee/not-sent";
 import "./globals.css";
 
@@ -35,6 +36,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <body className="min-h-dvh">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
         <ServiceWorkerRegister />
+        <NewDay />
         <NotSent lang={locale} />
       </body>
     </html>
