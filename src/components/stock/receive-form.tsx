@@ -11,7 +11,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
-import { daysBetween, formatEthiopianDate, shiftIsoDay } from "@/lib/ethiopian-date";
+import { addisToday, daysBetween, formatEthiopianDate, shiftIsoDay } from "@/lib/ethiopian-date";
 import { formatBirr, formatQty, itemName } from "@/lib/format";
 import { pickOnEnter } from "@/lib/sell-enter";
 import { EthDayField } from "@/components/galmee/eth-day-field";
@@ -107,7 +107,7 @@ export function ReceiveForm({
   }, [items, query]);
   const qtyRef = useRef<HTMLInputElement>(null);
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = addisToday();
   const expiryDays = draft.expiryDate ? daysBetween(draft.expiryDate) : null;
 
   /** A code from the camera or a typing scanner: the drug with exactly that code (or the only match) is picked. */
