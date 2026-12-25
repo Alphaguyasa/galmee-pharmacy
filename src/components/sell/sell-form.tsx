@@ -15,11 +15,13 @@ import { MicButton } from "@/components/galmee/mic-button";
 import { readSpokenSale } from "@/actions/voice";
 import { CashGiven } from "@/components/galmee/cash-given";
 import { CourseCalculator } from "./course-calculator";
+import { CustomerPicker } from "./customer-picker";
 import { HeldSales } from "./held-sales";
 import { PaidNow, isPaidMethod, type PaidMethod } from "./paid-now";
 import { rememberCourses, type Course } from "@/lib/course-memory";
 import { WalkoutButton } from "@/components/walkouts/walkout-button";
 import type { Locale } from "@/i18n/config";
+import type { Buyer } from "@/lib/customer-pick";
 import { formatBirr, formatQty, itemName } from "@/lib/format";
 import type { SellableItemDTO } from "@/server/dal/sales";
 import { useBilling } from "@/lib/galmee/use-billing";
@@ -50,7 +52,7 @@ export function SellForm({
 }: {
   /** Whose till this is: what is on it is remembered on the phone per login. */
   userId: string;
-  customers: { id: string; name: string }[];
+  customers: Buyer[];
   /** Owners and managers may sell on credit past a customer's limit with a reason. */
   canOverride: boolean;
   /** Show the hold-to-talk button (the deployment has voice switched on; each recording is capped per business). */
@@ -695,26 +697,15 @@ export function SellForm({
               </Link>
             </p>
           ) : (
-            <div className="grid gap-1.5">
-              <Label htmlFor="sell-customer">{t("customer")}</Label>
-              <select
-                id="sell-customer"
-                className="h-12 w-full rounded-md border bg-background px-3"
-                disabled={locked}
-                value={customerId}
-                onChange={(e) => {
-                  setCustomerId(e.target.value);
-                  clearOver();
-                }}
-              >
-                <option value="">{t("chooseCustomer")}</option>
-                {customers.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <CustomerPicker
+              customers={customers}
+              value={customerId}
+              disabled={locked}
+              onChange={(id) => {
+                setCustomerId(id);
+                clearOver();
+              }}
+            />
           )
         ) : null}
 
