@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, Wallet } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
+import { UnsentDay } from "@/components/galmee/unsent-day";
 import { cashDayStrings, type CashDay } from "@/lib/galmee/cash-day";
 import { drawerCash, movesByPerson, moveStrings, moveTotals, type CashMove } from "@/lib/galmee/cash-moves";
 import { cn } from "@/lib/utils";
@@ -84,6 +85,7 @@ export function CashDaySheet({
           </Link>
         )}
       </nav>
+      <UnsentDay lang={lang} />
 
       {movesHref ? (
         <Link href={movesHref} className="inline-flex min-h-11 w-fit items-center text-sm font-medium text-primary underline underline-offset-4 print:hidden">

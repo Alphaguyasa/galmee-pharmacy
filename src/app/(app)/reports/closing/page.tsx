@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowLeft } from "lucide-react";
 import { z } from "zod";
+import { UnsentDay } from "@/components/galmee/unsent-day";
 import { ClosingSlip } from "@/components/reports/closing-slip";
 import type { Locale } from "@/i18n/config";
 import { addisToday, formatEthiopianDate, isIsoDay } from "@/lib/ethiopian-date";
@@ -37,6 +38,7 @@ export default async function ClosingSlipPage({ searchParams }: { searchParams: 
         </Link>
         <h1 className="text-[1.5625rem] leading-tight font-bold">{t("slipTitle")}</h1>
       </div>
+      <UnsentDay lang={locale} />
       <ClosingSlip
         data={{
           business: tenant.name,
