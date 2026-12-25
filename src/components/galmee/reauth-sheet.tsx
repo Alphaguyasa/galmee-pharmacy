@@ -78,7 +78,7 @@ export function ReauthSheet({
             {error}
           </p>
         ) : null}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-3">
           <Button type="button" variant="outline" size="lg" onClick={close}>
             {s.cancel}
           </Button>

@@ -155,7 +155,7 @@ export function NotebookCapture({
           </Button>
         </div>
       ) : url ? (
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-3">
           <Button size="lg" variant="outline" onClick={retake} disabled={busy}>
             <RotateCcw aria-hidden /> {t.retake}
           </Button>

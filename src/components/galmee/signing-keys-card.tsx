@@ -121,7 +121,7 @@ export function SigningKeysCard({
         {asking === "replace" ? (
           <div className="grid gap-4">
             <p>{s.replaceConfirm}</p>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-3">
               <Button type="button" variant="outline" size="lg" onClick={() => setAsking(null)}>
                 {s.cancel}
               </Button>
@@ -144,7 +144,7 @@ export function SigningKeysCard({
                 className="w-full min-w-0 rounded-md border border-input bg-card px-3 py-2 text-base"
               />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-3">
               <Button type="button" variant="outline" size="lg" onClick={() => setAsking(null)}>
                 {s.cancel}
               </Button>

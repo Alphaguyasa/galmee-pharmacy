@@ -161,7 +161,7 @@ export function NotebookImportFlow({
                       {formatEthDay(addisDay(new Date(page.createdAt)), ethLang, false)}
                     </time>
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-2">
                     <Button
                       variant="outline"
                       className="h-auto min-h-11 whitespace-normal"

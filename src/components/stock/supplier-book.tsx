@@ -52,7 +52,7 @@ export async function SupplierBook({ book: s, today }: { book: SupplierBookDTO; 
         figure={formatBirr(Math.abs(s.balance), locale)}
         sub={state && s.nextDue ? t(state === "late" ? "late" : "payBy", { date: formatEthiopianDate(s.nextDue, locale) }) : undefined}
       />
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-2">
         <Link href={`/stock/suppliers/${s.id}/entry?kind=payment`} prefetch={false} className={cn(buttonVariants({ size: "lg" }), wide)}>
           <HandCoins aria-hidden />
           {t("payment")}
