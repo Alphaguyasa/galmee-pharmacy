@@ -192,6 +192,7 @@
     "errorNumbers": "Gatiiwwanii fi sadarkaa ajajaa mirkaneessi.",
     "errorForbidden": "Qoricha dabaluu kan danda'an abbaa qabeenyaa ykn hoggantoota qofa.",
     "errorDuplicateSku": "Koodiin kun qoricha biraaf qabameera.",
+    "errorItemExists": "Kun maqaa kanaan duraanuu tarree kee irra jira. Osoo irra deebitee hin dabalin achi ilaali.",
     "errorGeneric": "Qoricha galmeessuun hin danda'amne. Quunnamtii kee mirkaneessii irra deebi'ii yaali.",
     "manyHint": "Qorichoota baay'ee dabaluuf jirtu?",
     "importLink": "Gabatee irraa galchaa",

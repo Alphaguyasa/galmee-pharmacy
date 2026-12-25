@@ -120,7 +120,7 @@ export async function cancelOrder(input: unknown): Promise<{ ok: boolean; code?:
   return result;
 }
 
-export type ItemFormState = { error?: "errorName" | "errorNumbers" | "errorForbidden" | "errorDuplicateSku" | "errorUnitLocked" | "errorGeneric" };
+export type ItemFormState = { error?: "errorName" | "errorNumbers" | "errorForbidden" | "errorDuplicateSku" | "errorItemExists" | "errorUnitLocked" | "errorGeneric" };
 
 /** Blank money fields must fail validation: Number("") would silently become 0. */
 function numberField(formData: FormData, name: string): string | number {
@@ -151,7 +151,7 @@ export async function addItem(_prev: ItemFormState, formData: FormData): Promise
   if (!parsed.success) return itemFormError(parsed.error.issues);
   if (!(await canManageStock())) return { error: "errorForbidden" };
   const result = await createItem(parsed.data);
-  if (!result.ok) return { error: result.code === "duplicateSku" ? "errorDuplicateSku" : "errorGeneric" };
+  if (!result.ok) return { error: result.code === "duplicateSku" ? "errorDuplicateSku" : result.code === "exists" ? "errorItemExists" : "errorGeneric" };
   revalidatePath("/stock");
   redirect("/stock/receive");
 }

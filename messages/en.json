@@ -192,6 +192,7 @@
     "errorNumbers": "Check the prices and the reorder level.",
     "errorForbidden": "Only the owner or a manager can add drugs.",
     "errorDuplicateSku": "Another drug already uses that code.",
+    "errorItemExists": "This is already on your list, with the same name. Look there before you add it again.",
     "errorGeneric": "Could not save the drug. Check your connection and try again.",
     "manyHint": "Many drugs to add?",
     "importLink": "Import them from a spreadsheet",

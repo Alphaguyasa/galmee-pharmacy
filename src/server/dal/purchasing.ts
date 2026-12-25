@@ -1,4 +1,5 @@
 import "server-only";
+import { sameName } from "@/lib/same-name";
 import { createClient } from "@/lib/supabase/server";
 import { chunks, readPages } from "@/lib/read-pages";
 import { getSession } from "./session";
@@ -143,8 +144,12 @@ export async function createItem(input: {
   cost: number;
   reorderLevel: number;
   tracksExpiry: boolean;
-}): Promise<{ ok: true } | { ok: false; code: "duplicateSku" | "generic" }> {
+}): Promise<{ ok: true } | { ok: false; code: "duplicateSku" | "exists" | "generic" }> {
   const supabase = await createClient();
+  // Sent again after a lost answer it would be there twice. The same name with another code or unit is another medicine.
+  const same = await supabase.from("items").select("name_en, sku, unit").ilike("name_en", input.nameEn.replace(/[\\%_]/g, "\\$&")).limit(50);
+  if (same.error) return { ok: false, code: "generic" };
+  if (same.data.some((i) => sameName(i.name_en, input.nameEn) && (i.sku ?? "") === (input.sku ?? "") && i.unit === input.unit)) return { ok: false, code: "exists" };
   const { error } = await supabase.from("items").insert({
     name_en: input.nameEn,
     name_am: input.nameAm ?? null,
