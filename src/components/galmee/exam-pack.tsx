@@ -105,9 +105,9 @@ export function ExamCoverSheet({ m, cover, titleId }: { m: ExamPackModel; cover:
         <Bi label={cover.title} />
       </h2>
       <div className="flex flex-wrap gap-4">
-        <dl className="grid min-w-[16rem] flex-1 gap-2 text-sm">
+        <dl className="grid min-w-[min(16rem,100%)] flex-1 gap-2 text-sm">
           {cover.fields.map((f) => (
-            <div key={f.label.text} className="grid grid-cols-[minmax(8rem,auto)_1fr] items-end gap-2">
+            <div key={f.label.text} className="grid grid-cols-[minmax(8rem,auto)_minmax(0,1fr)] items-end gap-2">
               <dt className="font-semibold"><Bi label={f.label} /></dt>
               <dd className="min-h-6 border-b border-black break-words">{f.value}</dd>
             </div>
