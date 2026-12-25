@@ -538,7 +538,7 @@
       "making": "Making the link…",
       "qrLabel": "Telegram link for receipts",
       "inviteSteps": "{name} scans this or opens the link, then taps Start in Telegram. Come back and send the receipt.",
-      "inviteExpiry": "The link works once and for 15 minutes.",
+      "inviteExpiry": "The link works once and for 10 minutes.",
       "errors": {
         "not_bound": "This customer is not on Telegram yet.",
         "no_number": "This sale has no receipt number, so it cannot be sent.",
@@ -733,7 +733,7 @@
     "qrLabel": "Telegram link to connect",
     "steps": "Scan this or open the link, then tap Start in Telegram. Come back and refresh this page.",
     "open": "Open in Telegram",
-    "expiry": "The link works once and for 15 minutes.",
+    "expiry": "The link works once and for 10 minutes.",
     "customersCount": "{count, plural, =0 {No customers get receipts on Telegram yet.} one {# customer gets receipts on Telegram.} other {# customers get receipts on Telegram.}}",
     "errors": {
       "too_many": "Too many open links. Wait 15 minutes and try again.",
