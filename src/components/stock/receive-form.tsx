@@ -11,9 +11,10 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
-import { daysBetween, formatEthiopianDate } from "@/lib/ethiopian-date";
+import { daysBetween, formatEthiopianDate, shiftIsoDay } from "@/lib/ethiopian-date";
 import { formatBirr, formatQty, itemName } from "@/lib/format";
 import { pickOnEnter } from "@/lib/sell-enter";
+import { EthDayField } from "@/components/galmee/eth-day-field";
 import { BarcodeScanner } from "@/components/sell/barcode-scanner";
 import { cn } from "@/lib/utils";
 import { PriceAlerts, type PriceAlertRow } from "@/components/stock/price-alerts";
@@ -61,7 +62,7 @@ export function ReceiveForm({
   const tOrders = useTranslations("orders");
   const router = useRouter();
   const ordering = mode === "order";
-  const [expectedDate, setExpectedDate] = useState("");
+  const dayForm = useRef<HTMLFormElement>(null);
   const tStock = useTranslations("stock");
   const tDebts = useTranslations("supplierDebts");
   const locale = useLocale() as Locale;
@@ -182,7 +183,7 @@ export function ReceiveForm({
         const result = await placeOrder({
           supplierId,
           clientRef,
-          expectedDate: expectedDate || undefined,
+          expectedDate: String((dayForm.current && new FormData(dayForm.current).get("expected")) || "") || undefined,
           lines: lines.map((line) => ({ itemId: line.item.id, qty: line.qty, unitCost: line.unitCost })),
         });
         if (result.ok) {
@@ -498,21 +499,10 @@ export function ReceiveForm({
       ) : null}
 
       {ordering ? (
-        <div className="grid gap-1.5">
-          <Label htmlFor="expected">{tOrders("expected")}</Label>
-          <Input
-            id="expected"
-            type="date"
-            className="num"
-            min={today}
-            aria-describedby="expected-note"
-            value={expectedDate}
-            onChange={(e) => setExpectedDate(e.target.value)}
-          />
-          <p id="expected-note" className="num text-sm text-muted-foreground">
-            {expectedDate ? formatEthiopianDate(expectedDate, locale) : tOrders("expectedHint")}
-          </p>
-        </div>
+        <form ref={dayForm} onSubmit={(e) => e.preventDefault()} className="grid gap-1.5">
+          <EthDayField name="expected" label={tOrders("expected")} lang={locale} min={today} max={shiftIsoDay(today, 366)} today={today} required={false} />
+          <p className="text-sm text-muted-foreground">{tOrders("expectedHint")}</p>
+        </form>
       ) : null}
 
       <p aria-live="polite" className={cn("text-sm font-semibold text-expiry-red", !error && "sr-only")}>

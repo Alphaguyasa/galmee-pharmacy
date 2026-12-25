@@ -87,7 +87,7 @@ export function PriceRow({
         ) : null}
         <div className="min-w-32 flex-1">
           <BirrInput
-            unitLabel="ETB"
+            unitLabel={locale === "am" ? "ብር" : "ETB"}
             aria-label={t("newPrice", { name })}
             value={text}
             maxLength={11}
