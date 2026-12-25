@@ -147,7 +147,7 @@ export async function createItem(input: {
 }): Promise<{ ok: true } | { ok: false; code: "duplicateSku" | "exists" | "generic" }> {
   const supabase = await createClient();
   // Sent again after a lost answer it would be there twice. The same name with another code or unit is another medicine.
-  const same = await supabase.from("items").select("name_en, sku, unit").ilike("name_en", input.nameEn.replace(/[\\%_]/g, "\\$&")).limit(50);
+  const same = await supabase.from("items").select("name_en, sku, unit").ilike("name_en", input.nameEn.trim().replace(/[\\%_]/g, "\\$&").replace(/\s+/g, "%")).limit(50);
   if (same.error) return { ok: false, code: "generic" };
   if (same.data.some((i) => sameName(i.name_en, input.nameEn) && (i.sku ?? "") === (input.sku ?? "") && i.unit === input.unit)) return { ok: false, code: "exists" };
   const { error } = await supabase.from("items").insert({
