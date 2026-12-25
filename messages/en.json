@@ -261,6 +261,7 @@
     "notesHint": "Only your staff see it, for example who else may collect.",
     "errorNotes": "The note is too long.",
     "errorPhoneTaken": "{name} already has this phone number.",
+    "errorSameName": "{name} is there already, also without a phone. Open that one, or write a phone or another word in the name.",
     "openOther": "Open that customer",
     "noLimit": "No credit limit",
     "noCredit": "No credit for this customer",

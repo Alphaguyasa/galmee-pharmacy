@@ -1,6 +1,7 @@
 import "server-only";
 import type { Buyer } from "@/lib/customer-pick";
 import { phoneSearch } from "@/lib/phone";
+import { sameName } from "@/lib/same-name";
 import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "./session";
@@ -122,7 +123,7 @@ export async function getStatement(customerId: string, limit: number = STATEMENT
 }
 
 export type CustomerInput = { name: string; phone?: string; creditLimit?: number; notes?: string };
-export type CustomerSaveResult = { ok: true; id: string } | { ok: false; code: "generic" } | { ok: false; code: "phoneTaken"; other: { id: string; name: string } };
+export type CustomerSaveResult = { ok: true; id: string } | { ok: false; code: "generic" } | { ok: false; code: "phoneTaken" | "sameName"; other: { id: string; name: string } };
 
 /** The customer who already has this phone, however it was written (0911..., +251911...), or null. */
 async function phoneOwner(phone: string, exceptId?: string): Promise<{ id: string; name: string } | null> {
@@ -134,6 +135,15 @@ async function phoneOwner(phone: string, exceptId?: string): Promise<{ id: strin
   // "Nobody has this phone" must be true, or one buyer gets two books.
   if (error) throw new Error("phone_check_failed");
   return data[0] ?? null;
+}
+
+/** A customer of this name who has no phone either, or null: two of them cannot be told apart, and one of them is the form sent twice. */
+async function nameWithoutPhone(name: string): Promise<{ id: string; name: string } | null> {
+  const supabase = await createClient();
+  const like = name.trim().replace(/[\\%_]/g, "\\$&").replace(/\s+/g, "%");
+  const { data, error } = await supabase.from("customers").select("id, name").is("phone", null).ilike("name", like).order("created_at").limit(50);
+  if (error) throw new Error("name_check_failed");
+  return data.find((c) => sameName(c.name, name)) ?? null;
 }
 
 export type CustomerDetailsDTO = { id: string; name: string; phone: string | null; creditLimit: number | null; notes: string | null };
@@ -163,8 +173,8 @@ export async function updateCustomer(id: string, input: CustomerInput): Promise<
 }
 
 export async function createCustomer(input: CustomerInput): Promise<CustomerSaveResult> {
-  const other = input.phone ? await phoneOwner(input.phone) : null;
-  if (other) return { ok: false, code: "phoneTaken", other };
+  const other = input.phone ? await phoneOwner(input.phone) : await nameWithoutPhone(input.name);
+  if (other) return { ok: false, code: input.phone ? "phoneTaken" : "sameName", other };
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("customers")

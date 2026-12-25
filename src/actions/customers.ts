@@ -9,8 +9,8 @@ import { getSession } from "@/server/dal/session";
 import { customerSchema, repaymentSchema } from "@/server/validation";
 
 export type CustomerFormState = {
-  error?: "errorName" | "errorPhone" | "errorLimit" | "errorNotes" | "errorGeneric" | "errorPhoneTaken";
-  /** Who already has the phone, for a link to that customer. */
+  error?: "errorName" | "errorPhone" | "errorLimit" | "errorNotes" | "errorGeneric" | "errorPhoneTaken" | "errorSameName";
+  /** Who already has the phone or the name, for a link to that customer. */
   other?: { id: string; name: string };
 };
 
@@ -28,7 +28,7 @@ function readCustomer(formData: FormData) {
 }
 
 const refused = (r: Exclude<CustomerSaveResult, { ok: true }>): CustomerFormState =>
-  r.code === "phoneTaken" ? { error: "errorPhoneTaken", other: r.other } : { error: "errorGeneric" };
+  r.code === "generic" ? { error: "errorGeneric" } : { error: r.code === "phoneTaken" ? "errorPhoneTaken" : "errorSameName", other: r.other };
 
 export async function addCustomer(_prev: CustomerFormState, formData: FormData): Promise<CustomerFormState> {
   const read = readCustomer(formData);

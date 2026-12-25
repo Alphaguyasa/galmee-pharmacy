@@ -261,6 +261,7 @@
     "notesHint": "Hojjettoota kee qofatu arga, fakkeenyaaf eenyu akka fudhachuu danda'u.",
     "errorNotes": "Yaadannoon baay'ee dheeraadha.",
     "errorPhoneTaken": "Lakkoofsi bilbilaa kun maqaa {name}tiin galmaa'eera.",
+    "errorSameName": "{name} bilbila malee duraanuu jira. Isa bani, yookaan bilbila yookaan maqaa irratti jecha biraa dabali.",
     "openOther": "Maamila sana bani",
     "noLimit": "Daangaan liqii hin jiru",
     "noCredit": "Maamila kanaaf liqiin hin kennamu",
