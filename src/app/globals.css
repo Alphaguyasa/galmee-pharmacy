@@ -227,6 +227,11 @@
     padding: 2mm;
     max-width: none;
   }
+  /* The label is hidden on the sale's screen and shown on paper only; without a width it would fill a whole A4 sheet. */
+  .galmee-dose-label[data-printing] {
+    width: 58mm;
+    max-width: 100%;
+  }
   .receipt-80 {
     width: 80mm;
     color: #000;
