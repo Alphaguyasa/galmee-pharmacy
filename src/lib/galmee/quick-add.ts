@@ -14,13 +14,14 @@ export type QuickAddEntry = { name: string; phone: string | null; amountSantim: 
 export type QuickAddField = keyof QuickAddDraft;
 export type QuickAddErrors = Partial<Record<QuickAddField, "required" | "invalid">>;
 
-export type QuickAddSaveResult = { ok: true } | { ok: false; code: "duplicate_name" | "not_allowed" | "offline" | "generic" };
+export type QuickAddSaveResult = { ok: true } | { ok: false; code: "duplicate_name" | "phone_of_other" | "not_allowed" | "offline" | "generic"; /** Whose phone it is already. */ who?: string };
 
 export type QuickAddRow = {
   ref: string;
   entry: QuickAddEntry;
   state: "saving" | "saved" | "failed";
   code?: Exclude<QuickAddSaveResult, { ok: true }>["code"];
+  who?: string;
 };
 
 export const EMPTY_DRAFT: QuickAddDraft = { name: "", phone: "", balance: "" };
@@ -72,7 +73,7 @@ export function addRow(rows: QuickAddRow[], ref: string, entry: QuickAddEntry): 
 
 export function settleRow(rows: QuickAddRow[], ref: string, result: QuickAddSaveResult): QuickAddRow[] {
   return rows.map((r) =>
-    r.ref !== ref ? r : result.ok ? { ref, entry: r.entry, state: "saved" } : { ref, entry: r.entry, state: "failed", code: result.code },
+    r.ref !== ref ? r : result.ok ? { ref, entry: r.entry, state: "saved" } : { ref, entry: r.entry, state: "failed", code: result.code, ...(result.who ? { who: result.who } : {}) },
   );
 }
 
@@ -135,6 +136,7 @@ type Strings = {
   saved: string;
   retry: string;
   addPhone: string;
+  correct: string;
   failed: Record<Exclude<QuickAddRow["code"], undefined>, string>;
   totals: (saved: number, amount: string) => string;
   pending: (n: number) => string;
@@ -159,8 +161,10 @@ export const QUICK_ADD_STRINGS: Record<EthLang, Strings> = {
     saved: "Saved",
     retry: "Try again",
     addPhone: "Add phone",
+    correct: "Correct",
     failed: {
       duplicate_name: "Two customers have this name. Add the phone number.",
+      phone_of_other: "This phone is already written for somebody else. The same shop? Then write the name the same way. Another one? Another phone, or none.",
       not_allowed: "Only the owner or a manager can add balances.",
       offline: "No connection.",
       generic: "Not saved.",
@@ -186,8 +190,10 @@ export const QUICK_ADD_STRINGS: Record<EthLang, Strings> = {
     saved: "ተቀምጧል",
     retry: "እንደገና ሞክር",
     addPhone: "ስልክ ጨምር",
+    correct: "አስተካክል",
     failed: {
       duplicate_name: "ይህ ስም ያላቸው ሁለት ደንበኞች አሉ። ስልክ ቁጥር ይጨምሩ።",
+      phone_of_other: "ይህ ስልክ በሌላ ሰው ስም ተመዝግቧል። ያው ደንበኛ ከሆነ ስሙን ልክ እንደዚያው ይጻፉ። ሌላ ከሆነ ሌላ ስልክ ይስጡ ወይም ባዶ ይተዉት።",
       not_allowed: "ዕዳ ማስገባት የሚችለው ባለቤቱ ወይም ሥራ አስኪያጁ ብቻ ነው።",
       offline: "ግንኙነት የለም።",
       generic: "አልተቀመጠም።",
@@ -213,8 +219,10 @@ export const QUICK_ADD_STRINGS: Record<EthLang, Strings> = {
     saved: "Kuufameera",
     retry: "Irra deebi'i",
     addPhone: "Bilbila dabali",
+    correct: "Sirreessi",
     failed: {
       duplicate_name: "Maamiltoota lama maqaa kana qabu. Lakkoofsa bilbilaa dabali.",
+      phone_of_other: "Bilbilli kun duraan maqaa nama biraatiin galmaa'eera. Maamila sanuma yoo ta'e maqaa akkuma sanatti barreessaa. Kan biraa yoo ta'e bilbila biraa kennaa ykn duwwaa dhiisaa.",
       not_allowed: "Liqii kan galchu abbaa qabeenyaa ykn hoggantaa qofa.",
       offline: "Walqunnamtiin hin jiru.",
       generic: "Hin kuufamne.",

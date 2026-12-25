@@ -224,7 +224,7 @@ export function QuickAddLoop({
               <span className="min-w-0 grow">
                 <span className="block truncate font-medium">{r.entry.name}</span>
                 {r.entry.phone ? <span className="num block text-sm text-muted-foreground">+{r.entry.phone}</span> : null}
-                {r.state === "failed" && r.code ? <span className="block text-sm text-destructive">{s.failed[r.code]}</span> : null}
+                {r.state === "failed" && r.code ? <span className="block text-sm break-words text-destructive">{r.who ? `${r.who}: ` : ""}{s.failed[r.code]}</span> : null}
               </span>
               <span className="num shrink-0 text-right">{formatAmount(r.entry.amountSantim)}</span>
               {r.state === "saving" ? (
@@ -237,10 +237,10 @@ export function QuickAddLoop({
                   variant="outline"
                   size="sm"
                   className="min-h-11 shrink-0"
-                  onClick={() => (r.code === "duplicate_name" ? fixWithPhone(r) : retry(r))}
+                  onClick={() => (r.code === "duplicate_name" || r.code === "phone_of_other" ? fixWithPhone(r) : retry(r))}
                 >
-                  {r.code === "duplicate_name" ? <Phone aria-hidden /> : <RotateCcw aria-hidden />}
-                  {r.code === "duplicate_name" ? s.addPhone : s.retry}
+                  {r.code === "duplicate_name" || r.code === "phone_of_other" ? <Phone aria-hidden /> : <RotateCcw aria-hidden />}
+                  {r.code === "duplicate_name" ? s.addPhone : r.code === "phone_of_other" ? s.correct : s.retry}
                 </Button>
               )}
             </li>
