@@ -1,4 +1,6 @@
 import "server-only";
+import type { Buyer } from "@/lib/customer-pick";
+import { phoneSearch } from "@/lib/phone";
 import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "./session";
@@ -31,7 +33,8 @@ export async function listCustomers(input: { q?: string; owing: boolean }): Prom
   await getSession();
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("ph_customer_list", {
-    p_q: input.q,
+    // A number is looked for without its 0 or +251, so both ways of writing it are found.
+    p_q: input.q && (phoneSearch(input.q) ?? input.q),
     p_owing: input.owing,
     p_limit: CUSTOMER_PAGE_LIMIT,
   });
@@ -43,6 +46,14 @@ export async function listCustomers(input: { q?: string; owing: boolean }): Prom
     balance: row.balance ?? 0,
     oldestDebtAt: row.oldest_debt_at,
   }));
+}
+
+/** Every customer by name, for the credit sale: somebody who owes nothing yet must be found there too. */
+export async function listBuyers(): Promise<Buyer[]> {
+  await getSession();
+  const supabase = await createClient();
+  const { rows } = await readPages((from, to) => supabase.from("customers").select("id, name, phone").order("name").order("id").range(from, to), 20_000);
+  return rows;
 }
 
 /** Everyone who owes something, the oldest credit first. The list on the customers screen stops at 200; reminders must not. */
