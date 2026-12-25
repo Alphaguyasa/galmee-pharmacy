@@ -3,7 +3,7 @@ import { sameName } from "@/lib/same-name";
 import { createClient } from "@/lib/supabase/server";
 import { chunks, readPages } from "@/lib/read-pages";
 import { getSession } from "./session";
-import type { ImportItem } from "@/lib/item-import";
+import { itemNameKey, type ImportItem } from "@/lib/item-import";
 import type { HistoryOrder } from "@/lib/supplier-history";
 import {
   orderTotals,
@@ -165,14 +165,14 @@ export async function createItem(input: {
   return { ok: false, code: error.code === "23505" ? "duplicateSku" : "generic" };
 }
 
-/** Codes already used in this business (lower-case), so an import reports clashes before saving. */
-export async function listItemSkus(): Promise<Set<string>> {
+/** Codes (lower-case) and names already used in this business, so an import reports clashes before saving. */
+export async function listKnownItems(): Promise<{ skus: Set<string>; names: Set<string> }> {
   const supabase = await createClient();
   const { rows } = await readPages(
-    (from, to) => supabase.from("items").select("sku").not("sku", "is", null).order("id").range(from, to),
+    (from, to) => supabase.from("items").select("sku, name_en, unit").order("id").range(from, to),
     20_000,
   );
-  return new Set(rows.map((r) => String(r.sku).toLowerCase()));
+  return { skus: new Set(rows.flatMap((r) => (r.sku ? [r.sku.toLowerCase()] : []))), names: new Set(rows.map((r) => itemNameKey(r.name_en, r.unit))) };
 }
 
 /** Creates all imported items in one insert: either every row is saved or none is. */

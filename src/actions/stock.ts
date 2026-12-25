@@ -9,7 +9,7 @@ import {
   createItems,
   createPurchaseOrder,
   createSupplier,
-  listItemSkus,
+  listKnownItems,
   receivePurchaseOrder,
   recordDelivery,
   type DeliveryResult,
@@ -293,7 +293,8 @@ export type ImportResult =
 export async function checkItemImport(text: unknown): Promise<ImportPreview | { ok: false; error: "forbidden" | "tooBig" }> {
   if (typeof text !== "string" || text.length > IMPORT_MAX_CHARS) return { ok: false, error: "tooBig" };
   if (!(await canManageStock())) return { ok: false, error: "forbidden" };
-  return previewItemImport(text, await listItemSkus());
+  const known = await listKnownItems();
+  return previewItemImport(text, known.skus, known.names);
 }
 
 /**
@@ -305,7 +306,8 @@ export async function importItems(text: unknown, expected: unknown): Promise<Imp
     return { ok: false, code: "invalid" };
   }
   if (!(await canManageStock())) return { ok: false, code: "forbidden" };
-  const preview = previewItemImport(text, await listItemSkus());
+  const known = await listKnownItems();
+  const preview = previewItemImport(text, known.skus, known.names);
   if (!preview.ok) return { ok: false, code: "invalid" };
   if (preview.items.length === 0) return { ok: false, code: "nothing" };
   if (preview.items.length !== expected) return { ok: false, code: "changed" };

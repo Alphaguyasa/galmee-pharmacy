@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { IMPORT_MAX_ROWS, itemImportTemplate, parseCsv, previewItemImport } from "./item-import";
+import { IMPORT_MAX_ROWS, itemImportTemplate, itemNameKey, parseCsv, previewItemImport } from "./item-import";
 
 describe("parseCsv", () => {
   it("reads quotes, doubled quotes, CRLF and a BOM", () => {
@@ -25,6 +25,13 @@ describe("previewItemImport", () => {
   it("accepts Amharic headers, plural units, Br prices and comma decimals", () => {
     const p = previewItemImport("ስም;መለኪያ;ዋጋ;የግዢ ዋጋ\nORS;sachets;Br 12,50;9\n");
     expect(p.ok && p.items[0].item).toMatchObject({ nameEn: "ORS", unit: "sachet", price: 12.5, cost: 9, reorderLevel: 0, tracksExpiry: true });
+  });
+
+  it("adds nothing when the same sheet comes a second time", () => {
+    const csv = "name,unit,price,cost\nZinc 20 mg,strip,10,8\nZinc 20 mg syrup,bottle,50,40\n";
+    const p = previewItemImport(csv, new Set(), new Set([itemNameKey("zinc  20 MG", "strip"), itemNameKey("Zinc 20 mg syrup", "sachet")]));
+    expect(p.ok && p.items.map((r) => r.item.nameEn)).toEqual(["Zinc 20 mg syrup"]);
+    expect(p.ok && p.problems).toEqual([{ line: 2, problem: "duplicate", text: "Zinc 20 mg" }]);
   });
 
   it("reports bad rows by line and keeps the good ones", () => {

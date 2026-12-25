@@ -84,12 +84,16 @@ function toNumber(raw: string): number {
   return /^\d+(\.\d+)?$/.test(v) ? Number(v) : Number.NaN;
 }
 
+/** One medicine by its name and unit: a strip and a single tablet of the same name are two. */
+export const itemNameKey = (name: string, unit: string): string => `${norm(name)}|${unit}`;
+
 /**
  * Checks a whole file before anything is saved: every good row becomes an item to create, every
  * other row gets a reason and its line number, so the owner can fix the sheet and try again.
- * `existingSkus` are the codes already in the shop (lower-case), reported instead of failing the save.
+ * `existingSkus` are the codes already in the shop (lower-case), reported instead of failing the save; `existing` the
+ * medicines there (`itemNameKey`), so the same sheet sent twice adds nothing the second time.
  */
-export function previewItemImport(text: string, existingSkus: ReadonlySet<string> = new Set()): ImportPreview {
+export function previewItemImport(text: string, existingSkus: ReadonlySet<string> = new Set(), existing: ReadonlySet<string> = new Set()): ImportPreview {
   const rows = parseCsv(text);
   if (rows.length === 0) return { ok: false, error: "empty" };
   const header = rows[0].map(norm);
@@ -133,7 +137,7 @@ export function previewItemImport(text: string, existingSkus: ReadonlySet<string
     }
     const nameKey = norm(parsed.data.nameEn);
     const skuKey = parsed.data.sku?.toLowerCase();
-    if (seenNames.has(nameKey) || (skuKey && seenSkus.has(skuKey))) {
+    if (seenNames.has(nameKey) || existing.has(itemNameKey(parsed.data.nameEn, unit)) || (skuKey && seenSkus.has(skuKey))) {
       return problems.push({ line, problem: "duplicate", text: label });
     }
     seenNames.add(nameKey);
