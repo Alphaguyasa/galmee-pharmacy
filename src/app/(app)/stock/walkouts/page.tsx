@@ -79,8 +79,8 @@ export default async function WalkoutsPage({ searchParams }: { searchParams: Pro
                 <li key={row.itemId ?? `t:${row.names.en.toLowerCase()}`} className="flex items-start gap-3 p-3">
                   <span className="num w-6 shrink-0 pt-0.5 text-right font-bold text-muted-foreground">{index + 1}</span>
                   <div className="grid min-w-0 flex-1 gap-0.5">
-                    <span className="flex items-baseline justify-between gap-3">
-                      <span className="font-semibold break-words">{name}</span>
+                    <span className="flex flex-wrap items-baseline justify-between gap-x-3">
+                      <span className="min-w-0 font-semibold break-words">{name}</span>
                       {row.lostValue !== null ? (
                         <span className="num font-semibold whitespace-nowrap">{formatBirr(row.lostValue, locale)}</span>
                       ) : null}

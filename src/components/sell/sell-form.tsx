@@ -785,11 +785,11 @@ export function SellForm({
           {readOnly ? <p id="sell-read-only" className="rounded-md bg-urgent/10 p-3 text-sm font-semibold text-urgent">{t("errorlocked")}</p> : null}
 
           {/* Labels may wrap to two lines (Afaan Oromo ones are long): the row must never push the page wider than the phone. */}
-          <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button type="button" variant="outline" size="lg" className="h-auto min-h-12 px-4 py-2 leading-tight whitespace-normal" disabled={pending || (cart.length === 0 && !locked)} onClick={() => { reset(); setMessage(null); }}>
               {t("clear")}
             </Button>
-            <Button type="button" size="lg" className="h-auto min-h-12 py-2 leading-tight whitespace-normal" disabled={pending || readOnly || cart.length === 0} aria-busy={pending} aria-describedby={readOnly ? "sell-read-only" : undefined} onClick={() => submit()}>
+            <Button type="button" size="lg" className="h-auto min-h-12 flex-1 py-2 leading-tight whitespace-normal" disabled={pending || readOnly || cart.length === 0} aria-busy={pending} aria-describedby={readOnly ? "sell-read-only" : undefined} onClick={() => submit()}>
               {t("confirm")}
             </Button>
           </div>

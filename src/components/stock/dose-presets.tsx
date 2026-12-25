@@ -59,7 +59,7 @@ export function DosePresetsScreen({ presets }: { presets: DosePreset[] }) {
     return (
       <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 border-t py-3 first:border-t-0">
         <span className={cn("min-w-0 flex-1 break-words", !p.active && "text-muted-foreground")}>{sentence}</span>
-        <span className="flex gap-2">
+        <span className="flex flex-wrap gap-2">
           {p.active ? (
             <>
               <Button type="button" variant="outline" size="icon" className="size-11" disabled={pending || i === 0}
