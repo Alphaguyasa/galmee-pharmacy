@@ -198,7 +198,7 @@
 - [x] Profit on the monthly Excel download, so the owner's accountant gets the same figures: a summary, each day and each medicine, for the week or any Ethiopian month
 - [x] Demo pharmacy reset to its starting state from the staff page (owner of the demo only)
 - [x] The pharmacy's own subscription page (owner and manager): plan, state, price and payments sent; a note on every screen in the last week of the trial and when a payment is due
-- [ ] Payment steps and the "I have paid" form on that page (shown once the number to pay to is set)
+- [x] Payment steps and the "I have paid" form on that page
 - [x] An unpaid pharmacy becomes read-only after the grace days, on the server and in the offline till: the till says why, sales already waiting on the phone are held (not refused) and go by themselves once it is paid
 - [x] After receiving a delivery (or an order), the medicines whose price no longer covers what was just paid are shown right there, each with the suggested price and a field to change it
 
