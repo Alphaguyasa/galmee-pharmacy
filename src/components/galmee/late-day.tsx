@@ -8,7 +8,7 @@ const MOST = 200;
 const SHOWN = 20;
 
 /** Reads the entries that reached the server on a later day than they were taken. None while the database does not keep them yet. */
-async function readLate(day: string): Promise<{ rows: LateRow[]; names: Map<string, string> }> {
+export async function readLate(day: string): Promise<{ rows: LateRow[]; names: Map<string, string> }> {
   const db = (await createClient()) as unknown as SupabaseClient;
   const [from, to] = [dayStartUtc(day), dayStartUtc(shiftDay(day, 1))];
   const cols = "ref_table, client_ref, amount, taken_at, arrived_at, on_taken_day, reason, user_id";

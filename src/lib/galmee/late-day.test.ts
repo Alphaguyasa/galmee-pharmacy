@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lateClock, lateDay, lateDayStrings, lateMoment, type LateRow } from "./late-day";
+import { lateClock, lateDay, lateDayStrings, lateMoment, lateSum, type LateRow } from "./late-day";
 
 const row = (over: Partial<LateRow>): LateRow => ({ ref_table: "payments", client_ref: "a", amount: "10.00", taken_at: "2026-12-26T17:00:00Z", arrived_at: "2026-12-27T05:10:00Z", on_taken_day: true, reason: null, user_id: "u", ...over });
 
@@ -21,6 +21,14 @@ describe("lateDay", () => {
     const rows = [row({ client_ref: "b", taken_at: "2026-12-26T20:59:00Z" }), row({ client_ref: "c", taken_at: "2026-12-26T21:01:00Z" }), row({ client_ref: "a", taken_at: "2026-12-26T06:00:00Z" })];
     expect(lateDay(rows, "2026-12-26").cameLater.map((e) => e.key)).toEqual(["a", "b"]);
     expect(lateDay(rows, "2026-12-27").cameLater.map((e) => e.key)).toEqual(["c"]);
+  });
+});
+
+describe("lateSum", () => {
+  it("adds to the cent and leaves out what has no amount", () => {
+    const { cameLater } = lateDay([row({ client_ref: "a", amount: "0.10" }), row({ client_ref: "b", amount: 0.2 }), row({ client_ref: "c", amount: null })], "2026-12-26");
+    expect(lateSum(cameLater)).toBe(0.3);
+    expect(lateSum([])).toBe(0);
   });
 });
 

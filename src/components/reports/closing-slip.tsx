@@ -20,6 +20,8 @@ export type SlipData = {
   returned: SlipLine[];
   moves: SlipLine[];
   drawer: number;
+  /** Written down without internet and counted here although sent on another day: why this strip may differ from an earlier one. */
+  late: SlipLine[];
   sellers: { name: string; salesCount: number; total: number }[];
 };
 
@@ -85,6 +87,13 @@ export function ClosingSlip({ data }: { data: SlipData }) {
           <Row label={t("slipCounted")} value={value === null ? "............" : birr(value)} />
           <Row label={t("slipDifference")} value={diff === null ? "............" : diff === 0 ? birr(0) : `${diff > 0 ? "+" : "−"}${birr(Math.abs(diff))}`} bold={diff !== null && diff !== 0} />
         </dl>
+        {data.late.length > 0 ? (
+          <dl className="grid gap-1 border-t pt-2">
+            {data.late.map((l) => (
+              <Row key={l.label} label={l.label} value={birr(l.amount)} />
+            ))}
+          </dl>
+        ) : null}
         {data.sellers.length > 1 ? (
           <section className="grid gap-1 border-t pt-2">
             <h3 className="font-bold">{t("bySeller")}</h3>

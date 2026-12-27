@@ -612,6 +612,61 @@ export type Database = {
           },
         ]
       }
+      late_entries: {
+        Row: {
+          amount: number | null
+          arrived_at: string
+          client_ref: string
+          on_taken_day: boolean
+          reason: string | null
+          ref_id: string
+          ref_table: string
+          taken_at: string
+          tenant_id: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount?: number | null
+          arrived_at?: string
+          client_ref: string
+          on_taken_day: boolean
+          reason?: string | null
+          ref_id: string
+          ref_table: string
+          taken_at: string
+          tenant_id?: string
+          user_id?: string | null
+        }
+        Update: {
+          amount?: number | null
+          arrived_at?: string
+          client_ref?: string
+          on_taken_day?: boolean
+          reason?: string | null
+          ref_id?: string
+          ref_table?: string
+          taken_at?: string
+          tenant_id?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "late_entries_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ph_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "late_entries_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notifications: {
         Row: {
           attempts: number
@@ -2996,6 +3051,15 @@ export type Database = {
       repayment_void: {
         Args: { p_payment: string; p_reason: string }
         Returns: string
+      }
+      replay_entry: {
+        Args: {
+          p_args: Json
+          p_rpc: string
+          p_sent_at?: string
+          p_taken_at: string
+        }
+        Returns: undefined
       }
       sign_out_everywhere: { Args: { p_user?: string }; Returns: number }
       signing_request_rotation: {

@@ -2,11 +2,13 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowLeft } from "lucide-react";
 import { z } from "zod";
+import { readLate } from "@/components/galmee/late-day";
 import { UnsentDay } from "@/components/galmee/unsent-day";
 import { ClosingSlip } from "@/components/reports/closing-slip";
 import type { Locale } from "@/i18n/config";
 import { addisToday, formatEthiopianDate, isIsoDay } from "@/lib/ethiopian-date";
 import { drawerCash, moveStrings, moveTotals } from "@/lib/galmee/cash-moves";
+import { lateDay, lateDayStrings, lateSum } from "@/lib/galmee/late-day";
 import { listCashMoves } from "@/server/dal/cash-moves";
 import { getClosingByStaff, getDailyClosing } from "@/server/dal/reports";
 import { getSession } from "@/server/dal/session";
@@ -17,17 +19,20 @@ export default async function ClosingSlipPage({ searchParams }: { searchParams: 
   const { day } = z
     .object({ day: z.string().refine((d) => isIsoDay(d) && d <= today).catch(today) })
     .parse({ day: today, ...(await searchParams) });
-  const [{ profile, tenant }, closing, sellers, cashMoves, t, locale] = await Promise.all([
+  const [{ profile, tenant }, closing, sellers, cashMoves, late, t, locale] = await Promise.all([
     getSession(),
     getDailyClosing(day),
     getClosingByStaff(day),
     listCashMoves(day, day),
+    readLate(day),
     getTranslations("reports"),
     getLocale() as Promise<Locale>,
   ]);
   // Staff see only their own moves, so for them the drawer is what the sales brought in, as on the closing screen.
   const moved = moveTotals(profile.role === "staff" ? [] : cashMoves);
   const s = moveStrings(locale);
+  const { cameLater, fromEarlier } = lateDay(late.rows, day);
+  const words = lateDayStrings(locale);
 
   return (
     <div className="grid gap-5">
@@ -57,6 +62,10 @@ export default async function ClosingSlipPage({ searchParams }: { searchParams: 
             ...(moved.cashOut > 0 ? [{ label: s.title, amount: moved.cashOut, minus: true }] : []),
           ],
           drawer: drawerCash(closing.cashIn, moved),
+          late: [
+            ...(cameLater.length > 0 ? [{ label: words.cameLater(cameLater.length), amount: lateSum(cameLater) }] : []),
+            ...(fromEarlier.length > 0 ? [{ label: words.fromEarlier(fromEarlier.length), amount: lateSum(fromEarlier) }] : []),
+          ],
           sellers: sellers.map((p) => ({ name: p.name, salesCount: p.salesCount, total: p.salesTotal })),
         }}
       />

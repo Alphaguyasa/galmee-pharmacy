@@ -37,6 +37,9 @@ export function lateDay(rows: readonly LateRow[], day: string): { cameLater: Lat
   };
 }
 
+/** What the entries were worth together, to the cent. */
+export const lateSum = (entries: readonly LateEntry[]) => entries.reduce((sum, e) => sum + Math.round((e.amount ?? 0) * 100), 0) / 100;
+
 const CLOCK = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Addis_Ababa" });
 export const lateClock = (iso: string) => CLOCK.format(new Date(iso));
 export const lateMoment = (iso: string, lang: EthLang) => `${formatEthDay(addisDay(new Date(iso)), lang, false)} ${lateClock(iso)}`;
