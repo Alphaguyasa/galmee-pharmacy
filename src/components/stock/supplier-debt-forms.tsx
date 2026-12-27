@@ -4,6 +4,7 @@ import { startTransition, useActionState, useState, type FormEvent, type ReactNo
 import { useLocale, useTranslations } from "next-intl";
 import { TriangleAlert } from "lucide-react";
 import { saveSupplierEntry, strikeOutEntry, type SupplierDebtState } from "@/actions/supplier-debts";
+import { ClientRefInput } from "@/components/galmee/client-ref-input";
 import { EthDayField } from "@/components/galmee/eth-day-field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -54,7 +55,7 @@ export function SupplierEntryForm({ supplierId, kind, owed, today, amount: start
     <Frame action={saveSupplierEntry} submit={t(kind === "bill" ? "saveBill" : "savePayment")}>
       <input type="hidden" name="supplier" value={supplierId} />
       <input type="hidden" name="kind" value={kind} />
-      <input type="hidden" name="clientRef" value={clientRef} suppressHydrationWarning />
+      <ClientRefInput value={clientRef} />
       <div className="grid gap-2">
         <Label htmlFor="amount">{t(kind === "bill" ? "billAmount" : "paymentAmount")}</Label>
         <Input id="amount" name="amount" value={amount} onChange={(e) => setAmount(e.target.value)} required inputMode="decimal" autoComplete="off" className="num" />
