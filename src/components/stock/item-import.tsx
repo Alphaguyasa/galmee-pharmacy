@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useId, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { checkItemImport, importItems, type ImportResult } from "@/actions/stock";
+import { steadily } from "@/lib/galmee/steady";
 import type { ImportPreview } from "@/lib/item-import";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -30,12 +31,12 @@ export function ItemImport() {
     }
     const content = await file.text();
     setText(content);
-    start(async () => setChecked(await checkItemImport(content)));
+    start(steadily(async () => setChecked(await checkItemImport(content))));
   }
 
   function onImport(preview: Extract<ImportPreview, { ok: true }>) {
     if (text === null) return;
-    start(async () => setResult(await importItems(text, preview.items.length)));
+    start(steadily(async () => setResult(await importItems(text, preview.items.length))));
   }
 
   if (result?.ok) {
