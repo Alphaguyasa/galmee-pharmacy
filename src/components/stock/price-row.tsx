@@ -9,6 +9,7 @@ import { MarginLine } from "@/components/stock/item-form";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { formatBirr } from "@/lib/format";
+import { typedNumber } from "@/lib/galmee/typed-number";
 
 type ErrorKey = "errorPrice" | "errorChanged" | "errorForbidden" | "errorGeneric";
 
@@ -34,7 +35,7 @@ export function PriceRow({
   const [error, setError] = useState<ErrorKey | null>(null);
   const [pending, startTransition] = useTransition();
 
-  const typed = /^\d{1,8}([.,]\d{1,2})?$/.test(text.trim()) ? Number(text.trim().replace(",", ".")) : null;
+  const typed = typedNumber(text);
 
   function save(e: React.FormEvent) {
     e.preventDefault();

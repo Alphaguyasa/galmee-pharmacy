@@ -6,10 +6,11 @@ import { saveLevels } from "@/actions/stock";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { formatQty } from "@/lib/format";
+import { typedNumber } from "@/lib/galmee/typed-number";
 
 export type LevelRow = { id: string; name: string; unit: string; level: number; kind: "none" | "low" | "high"; suggested: number; perWeek: number };
 
-const read = (text: string) => (/^\d{1,6}([.,]\d{1,3})?$/.test(text.trim()) ? Number(text.trim().replace(",", ".")) : null);
+const read = (text: string) => typedNumber(text, 3);
 
 /** The suggested levels, each to keep, change or leave out, and one button that saves them all. */
 export function LevelList({ rows }: { rows: LevelRow[] }) {
