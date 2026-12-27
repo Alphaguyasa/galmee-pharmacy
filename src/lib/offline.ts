@@ -1,6 +1,7 @@
 "use client";
 
 import { createOfflineQueue, type OfflineQueue } from "@/lib/galmee/offline-queue";
+import { createLateReplay } from "@/lib/galmee/late-replay";
 import { createSyncEngine, type RpcCall, type SyncEngine } from "@/lib/galmee/offline-sync";
 import { createClient } from "@/lib/supabase/client";
 
@@ -24,7 +25,15 @@ export function getOffline(): { queue: OfflineQueue; engine: SyncEngine } {
     const { data, error, status } = await supabase.rpc(rpc as (typeof QUEUEABLE_RPCS)[number], args as never);
     return { data, error, status };
   };
+  // Money of an earlier day goes with the time it was taken, so it counts on that day.
+  const replay = createLateReplay({
+    call,
+    late: async (args) => {
+      const { data, error, status } = await supabase.rpc("replay_entry" as never, args as never);
+      return { data, error, status };
+    },
+  });
   const queue = createOfflineQueue({ dbName: "galmee-pharmacy-queue", rpcs: QUEUEABLE_RPCS });
-  instance = { queue, engine: createSyncEngine({ queue, call, isClosed: () => writeLocked() }) };
+  instance = { queue, engine: createSyncEngine({ queue, call, replay, isClosed: () => writeLocked() }) };
   return instance;
 }

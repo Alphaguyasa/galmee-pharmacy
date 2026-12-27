@@ -10,6 +10,7 @@ import { EthDayField } from "@/components/galmee/eth-day-field";
 import { ReauthLink } from "@/components/galmee/reauth-link";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
+import { LateDay } from "@/components/galmee/late-day";
 import { UnsentDay } from "@/components/galmee/unsent-day";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
@@ -94,6 +95,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
       </form>
 
       <UnsentDay lang={locale} />
+      <LateDay lang={locale} day={day} birr={(n) => formatBirr(n, locale)} />
       {/* One figure for the drawer: with moves written down it already takes them off, and says how it was worked out. */}
       <MoneySummaryCard
         tone={drawer < 0 ? "warn" : "in"}
