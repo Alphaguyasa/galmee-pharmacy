@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { formatBirr } from "@/lib/format";
+import { typedNumber } from "@/lib/galmee/typed-number";
 
 export type SlipLine = { label: string; amount: number; minus?: boolean };
 export type SlipData = {
@@ -39,8 +40,7 @@ export function ClosingSlip({ data }: { data: SlipData }) {
   const t = useTranslations("reports");
   const locale = useLocale() as Locale;
   const [counted, setCounted] = useState("");
-  const text = counted.replace(/[,\s]/g, "");
-  const value = /^\d{1,9}(\.\d{1,2})?$/.test(text) ? Number(text) : null;
+  const value = typedNumber(counted);
   const diff = value === null ? null : (Math.round(value * 100) - Math.round(data.drawer * 100)) / 100;
   const birr = (n: number) => formatBirr(n, locale);
   const signed = (l: SlipLine) => (l.minus ? `−${birr(l.amount)}` : birr(l.amount));
