@@ -4,6 +4,7 @@ import { phoneSearch } from "@/lib/phone";
 import { sameName } from "@/lib/same-name";
 import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
+import { owingSince } from "./owing-since";
 import { getSession } from "./session";
 
 export type CustomerRowDTO = {
@@ -40,12 +41,13 @@ export async function listCustomers(input: { q?: string; owing: boolean }): Prom
     p_limit: CUSTOMER_PAGE_LIMIT,
   });
   if (error) throw new Error("customers_failed");
+  const since = await owingSince(data);
   return data.map((row) => ({
     id: row.customer_id ?? "",
     name: row.name ?? "",
     phone: row.phone,
     balance: row.balance ?? 0,
-    oldestDebtAt: row.oldest_debt_at,
+    oldestDebtAt: since.get(row.customer_id ?? "") ?? null,
   }));
 }
 
@@ -65,14 +67,16 @@ export async function listOwing(): Promise<{ rows: CustomerRowDTO[]; capped: boo
     (from, to) =>
       supabase
         .from("customer_balances")
-        .select("customer_id, name, phone, balance, oldest_debt_at")
+        .select("customer_id, name, phone, balance")
         .gt("balance", 0)
         .order("oldest_debt_at", { ascending: true, nullsFirst: false })
         .order("customer_id")
         .range(from, to),
     5000,
   );
-  return { rows: rows.map((r) => ({ id: r.customer_id ?? "", name: r.name ?? "", phone: r.phone, balance: r.balance ?? 0, oldestDebtAt: r.oldest_debt_at })), capped };
+  const since = await owingSince(rows);
+  const owing = rows.map((r) => ({ id: r.customer_id ?? "", name: r.name ?? "", phone: r.phone, balance: r.balance ?? 0, oldestDebtAt: since.get(r.customer_id ?? "") ?? null }));
+  return { rows: owing.sort((a, b) => Date.parse(a.oldestDebtAt ?? "9999-12-31") - Date.parse(b.oldestDebtAt ?? "9999-12-31")), capped };
 }
 
 export async function getCreditTotals(): Promise<CreditTotalsDTO> {
@@ -88,7 +92,7 @@ export async function getCustomer(id: string): Promise<CustomerRowDTO | null> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("customer_balances")
-    .select("customer_id, name, phone, balance, oldest_debt_at")
+    .select("customer_id, name, phone, balance")
     .eq("customer_id", id)
     .maybeSingle();
   if (error) throw new Error("customer_failed");
@@ -98,7 +102,7 @@ export async function getCustomer(id: string): Promise<CustomerRowDTO | null> {
     name: data.name ?? "",
     phone: data.phone,
     balance: data.balance ?? 0,
-    oldestDebtAt: data.oldest_debt_at,
+    oldestDebtAt: (await owingSince([data])).get(id) ?? null,
   };
 }
 

@@ -21,7 +21,7 @@ const data: TenantExportInput = {
     { id: "c1", name: "Kebede T.", phone: "0911000000", credit_limit: 500, notes: "=cmd", created_at: "2026-11-01T09:00:00Z" },
     { id: "c2", name: "Almaz G.", phone: null, credit_limit: 0, notes: null, created_at: "2026-11-01T09:05:00Z" },
   ]),
-  balances: table([{ customer_id: "c1", balance: 120.456, oldest_debt_at: "2026-11-03T10:00:00Z" }]),
+  balances: table([{ customer_id: "c1", balance: 120.456 }]),
   sales: table([{ id: "s1", created_at: "2026-11-03T10:00:00Z", customer_id: "c1", method: "credit", total: 25, paid: 0, staff_id: "u1", client_ref: "r1" }]),
   saleLines: table([{ id: "l1", sale_id: "s1", item_id: "i1", qty: 3, price: 2.5 }]),
   payments: table([]),
