@@ -45,6 +45,8 @@ export function ReturnForm({
 
   const open = lines.filter((l) => openQty(l) > 0);
   const picks = open.map((l) => ({ line: l, qty: parseQty(qty[l.lineId] ?? "") ?? 0 }));
+  // Something stands there that is no number: left out, the customer would get too little back.
+  const unread = (l: Line) => (qty[l.lineId] ?? "").trim() !== "" && parseQty(qty[l.lineId] ?? "") === null;
   const tooMany = picks.some((p) => p.qty > openQty(p.line));
   const chosen = picks.filter((p) => p.qty > 0);
   const split = splitReturn({ picks: chosen.map((p) => ({ qty: p.qty, price: p.line.price })), onCredit: credit?.onCredit ?? 0, alreadyOffDebt: credit?.alreadyOffDebt ?? 0, balance: credit?.balance ?? 0 });
@@ -52,7 +54,7 @@ export function ReturnForm({
   function submit() {
     const text = reason === "other" ? other.trim() : reason ? t(`reasons.${reason}`) : "";
     if (tooMany) return setError("tooMany");
-    if (chosen.length === 0) return setError("nothing");
+    if (chosen.length === 0 || open.some(unread)) return setError("nothing");
     if (text.length < 3) return setError("reasonRequired");
     if (restock === null) return setError("restock");
     setError(null);
@@ -85,7 +87,7 @@ export function ReturnForm({
         </Button>
         <ul className="grid">
           {open.map((l) => {
-            const bad = (parseQty(qty[l.lineId] ?? "") ?? 0) > openQty(l);
+            const bad = unread(l) || (parseQty(qty[l.lineId] ?? "") ?? 0) > openQty(l);
             return (
               <li key={l.lineId} className="grid grid-cols-[minmax(0,1fr)_6rem] items-center gap-3 border-b py-3">
                 <Label htmlFor={`q-${l.lineId}`} className="grid gap-0.5">
