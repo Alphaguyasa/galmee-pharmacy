@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { login } from "@/actions/auth";
 import { AuthForm } from "@/components/auth-form";
+import { ForgotLink } from "@/components/galmee/password-forms";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default async function LoginPage() {
-  const t = await getTranslations("auth");
+  const [t, lang] = await Promise.all([getTranslations("auth"), getLocale()]);
   return (
     <Card>
       <CardHeader>
@@ -23,6 +24,7 @@ export default async function LoginPage() {
             { name: "password", label: t("password"), type: "password", autoComplete: "current-password" },
           ]}
         />
+        <ForgotLink lang={lang} />
         <p className="text-center text-sm text-muted-foreground">
           {t("noAccount")}{" "}
           <Link href="/signup" className="font-medium text-primary underline-offset-4 hover:underline">
